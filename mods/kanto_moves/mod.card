@@ -1,0 +1,17 @@
+return {
+  summary = "Rebalanced moves, 19 new ones, and new ways to learn them.",
+  author = "kanto_moves author",
+  tags = { "gameplay", "moves" },
+  differences = {
+    changed = {
+      "physical or special is set per move",
+      "power, accuracy, effects and learnsets across the game",
+      "Ghost is strong against Psychic, and frozen Pokemon can thaw",
+      "TM compatibility follows what each Pokemon is like",
+    },
+    added = { "19 moves", "TMs in every town", "a move tutor for each type" },
+    known = { "Metronome never picks a new move", "untested on Yellow" },
+  },
+  credits = { { who = "pret/pokered", for_ = "map, species and move names" } },
+  compat = { engine = ">=0.0.0-0 <2.0.0", modApi = 2 },
+}

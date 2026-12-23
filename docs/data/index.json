@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "categories": [
+    "GAMEPLAY"
+  ],
+  "mods": [
+    {
+      "id": "kanto_biomes",
+      "folder": "kanto_biomes",
+      "title": "Kanto Biomes",
+      "author": "ppoggi",
+      "version": "0.7.0",
+      "summary": "Groups Kanto's wild areas into biomes. Every area in a biome shares one pool of wild Pokemon.",
+      "categories": [
+        "GAMEPLAY"
+      ],
+      "tags": [],
+      "games": [
+        "gen1"
+      ],
+      "repo": "https://github.com/ppoggi/kanto-mods",
+      "downloadURL": "https://ppoggi.github.io/kanto-mods/download/kanto_biomes-0.7.0.zip",
+      "update_check": "off",
+      "api": 2,
+      "game_version": ">=0.0.0-0 <2.0.0",
+      "profile": "content",
+      "permissions": [
+        "engine_internals"
+      ],
+      "dependencies": [],
+      "conflicts": []
+    },
+    {
+      "id": "kanto_leaders",
+      "folder": "kanto_leaders",
+      "title": "Kanto Leaders",
+      "author": "ppoggi",
+      "version": "0.1.0",
+      "summary": "Gym leaders, the Elite Four and the Champion with better teams, moves and choices, and a Hard Mode above level 100.",
+      "categories": [
+        "GAMEPLAY"
+      ],
+      "tags": [],
+      "games": [
+        "gen1"
+      ],
+      "repo": "https://github.com/ppoggi/kanto-mods",
+      "downloadURL": "https://ppoggi.github.io/kanto-mods/download/kanto_leaders-0.1.0.zip",
+      "update_check": "off",
+      "api": 2,
+      "game_version": ">=0.0.0-0 <2.0.0",
+      "profile": "content",
+      "permissions": [
+        "engine_internals"
+      ],
+      "dependencies": [
+        "kanto_moves"
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "kanto_level_caps",
+      "folder": "kanto_level_caps",
+      "title": "Kanto Level Caps",
+      "author": "ppoggi",
+      "version": "0.1.2",
+      "summary": "A level cap that rises with each badge, with every wild area and trainer moved to match.",
+      "categories": [
+        "GAMEPLAY"
+      ],
+      "tags": [],
+      "games": [
+        "gen1"
+      ],
+      "repo": "https://github.com/ppoggi/kanto-mods",
+      "downloadURL": "https://ppoggi.github.io/kanto-mods/download/kanto_level_caps-0.1.2.zip",
+      "update_check": "off",
+      "api": 2,
+      "game_version": ">=0.0.0-0 <2.0.0",
+      "profile": "content",
+      "permissions": [
+        "engine_internals"
+      ],
+      "dependencies": [],
+      "conflicts": []
+    },
+    {
+      "id": "kanto_moves",
+      "folder": "kanto_moves",
+      "title": "Kanto Moves",
+      "author": "ppoggi",
+      "version": "0.2.0",
+      "summary": "Rebalanced moves, 19 new ones, new learnsets, TMs in every town and a move tutor for each type.",
+      "categories": [
+        "GAMEPLAY"
+      ],
+      "tags": [],
+      "games": [
+        "gen1"
+      ],
+      "repo": "https://github.com/ppoggi/kanto-mods",
+      "downloadURL": "https://ppoggi.github.io/kanto-mods/download/kanto_moves-0.2.0.zip",
+      "update_check": "off",
+      "api": 2,
+      "game_version": ">=0.0.0-0 <2.0.0",
+      "profile": "content",
+      "permissions": [
+        "engine_internals"
+      ],
+      "dependencies": [],
+      "conflicts": []
+    }
+  ]
+}

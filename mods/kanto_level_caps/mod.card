@@ -1,0 +1,18 @@
+return {
+  summary = "A level cap that rises with each badge, with the whole game rebalanced around it.",
+  author = "kanto_level_caps author",
+  tags = { "gameplay", "difficulty" },
+  differences = {
+    changed = {
+      "Pokemon stop leveling at a cap set by your badges",
+      "wild, trainer, gift and legendary levels span 1-100",
+      "experience is multiplied by 1.25 to 8, depending on badges",
+      "trainers' Pokemon are evolved to suit their levels",
+      "rods use the area's wild levels",
+    },
+    added = { "exports levels / capFor for other mods" },
+    known = { "taking gyms out of order means some fights above your cap" },
+  },
+  credits = { { who = "pret/pokered", for_ = "map, species and trainer names" } },
+  compat = { engine = ">=0.0.0-0 <2.0.0", modApi = 2 },
+}

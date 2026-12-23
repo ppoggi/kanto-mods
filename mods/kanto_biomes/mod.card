@@ -1,0 +1,29 @@
+return {
+  summary = "Groups Kanto's wild areas into biomes that share one pool of Pokemon.",
+  author = "kanto_biomes author",
+  tags = { "gameplay", "encounters" },
+  differences = {
+    changed = {
+      "wild species in grass, caves and water come from the area's biome",
+      "biome maps use a biome palette",
+      "the Good and Super Rods use the biome's water pool",
+      "Victory Road's wild levels are 40-48",
+    },
+    added = {
+      "12 biomes covering every route and wild dungeon",
+      "tall grass in six towns",
+      "battle backgrounds for every biome and for indoor battles",
+      "strong move sets in Victory Road and Cerulean Cave",
+      "wild Pokemon in the water of Cerulean Cave and Seafoam Islands",
+      "a banner when you enter a new biome",
+      "a BIOME row in the START menu listing what lives there",
+      "exports biomes / biomeOf for other mods",
+    },
+    known = {
+      "battle backgrounds do not show in the black-and-white color modes",
+      "biome colors only show in the SGB color mode (and OG YELLOW)",
+    },
+  },
+  credits = { { who = "pret/pokered", for_ = "map, species and palette names" } },
+  compat = { engine = ">=0.0.0-0 <2.0.0", modApi = 2 },
+}

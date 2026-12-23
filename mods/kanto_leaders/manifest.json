@@ -1,0 +1,17 @@
+{
+  "id": "kanto_leaders",
+  "name": "Kanto Leaders",
+  "version": "0.1.0",
+  "api": 2,
+  "entry": "main.lua",
+  "profile": "content",
+  "category": "GAMEPLAY",
+  "games": ["gen1"],
+  "game_version": ">=0.0.0-0 <2.0.0",
+  "priority": 210,
+  "dependencies": ["kanto_moves"],
+  "optional_dependencies": ["kanto_level_caps"],
+  "conflicts": [],
+  "permissions": ["engine_internals"],
+  "description": "Gym leaders, the Elite Four and the Champion with better teams, moves and choices, and a Hard Mode above level 100."
+}

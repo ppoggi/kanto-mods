@@ -1,0 +1,17 @@
+{
+  "id": "kanto_level_caps",
+  "name": "Kanto Level Caps",
+  "version": "0.1.2",
+  "api": 2,
+  "entry": "main.lua",
+  "profile": "content",
+  "category": "GAMEPLAY",
+  "games": ["gen1"],
+  "game_version": ">=0.0.0-0 <2.0.0",
+  "priority": 200,
+  "dependencies": [],
+  "optional_dependencies": ["kanto_biomes", "kanto_moves"],
+  "conflicts": [],
+  "permissions": ["engine_internals"],
+  "description": "A level cap that rises with each badge, with every wild area and trainer moved to match."
+}

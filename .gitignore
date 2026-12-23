@@ -1,0 +1,3 @@
+# the page generator needs data read from your own copy of the game
+site-src/
+__pycache__/

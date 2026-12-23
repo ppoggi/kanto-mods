@@ -1,0 +1,78 @@
+# Kanto Biomes
+
+Groups Kanto's wild areas into biomes, where every area in a biome shares one
+pool of wild Pokemon. For Red, Blue and Yellow.
+
+| Biome | Where |
+|---|---|
+| Grassland | Routes 1, 5-8, 22, Safari Zone West |
+| Forest | Routes 2, 24, 25, Viridian Forest, Safari Zone North |
+| Mountain | Routes 3, 4, 9, 10, 23 |
+| Cave | Mt. Moon, Diglett's Cave, Rock Tunnel |
+| Wetland | Routes 11-15, Safari Zone Center |
+| Coast | Routes 19-21 |
+| Savanna | Routes 16-18, Safari Zone East |
+| Ice Cavern | Seafoam Islands |
+| Haunted | Pokemon Tower, Pokemon Mansion |
+| Power Plant | Power Plant |
+| City | Viridian, Pewter, Cerulean, Vermilion, Celadon, Fuchsia |
+| Elite Cave | Victory Road, Cerulean Cave |
+
+The map decides how often Pokemon appear and the range of levels. The biome
+decides the species, and evolved forms only join in where the levels reach them,
+so a shared pool works on both early and late routes. Stronger Pokemon are
+rarer, down to 1% for Mew, Dragonite and the final starters.
+
+- **City**: the six towns get a patch of tall grass to find its Pokemon in.
+- **Elite Cave**: fully evolved Pokemon with strong move sets, which they keep
+  when caught. Some know Explosion or Selfdestruct. Victory Road's wild levels
+  are raised to 40-48. Mew is only in Cerulean Cave.
+- **Surfing**: Cerulean Cave and the bottom two Seafoam floors now have wild
+  Pokemon in their water, Lapras among them.
+- **Fishing**: the Good and Super Rods use the biome's water pool. The Old Rod
+  is unchanged.
+
+Every Pokemon lives in a biome except Bulbasaur, Charmander and Squirtle, whose
+evolutions do, and the four legendaries.
+
+Gifts, trainers and legendary encounters are unchanged.
+
+Kanto Level Caps is a companion mod that raises levels across the game. With it
+on, Pokemon that would have outgrown an area appear evolved.
+
+## Battle backgrounds
+
+Battles are fought in front of the place you are in: one scene per biome, plus
+the Mansion, open water (surfing, fishing and swimmers), gyms in each leader's
+color, the Elite Four, offices, the S.S. Anne and a plain room. They work in both
+battle layouts. The black-and-white color modes (OG, OG INV, CLASSIC) keep the
+original white field.
+
+The engine has no hook for this, so the mod wraps some of its battle drawing
+code and is marked as patching engine code. If an engine update changes that
+code, the backgrounds switch themselves off and everything else keeps working.
+
+## Try it
+
+```sh
+python3 tools/modkit.py validate mods/kanto_biomes
+luajit mods/kanto_biomes/tests/kanto_biomes_test.lua
+```
+
+Then start the game and check it is on in the F10 mod manager.
+
+## Options
+
+- **BIOME POKEMON**: ALWAYS, HALF or RARELY. How often the biome replaces the
+  map's own species.
+- **BIOME BANNER**: name the biome when you enter it.
+- **BIOME COLORS**: tint maps by biome. Only the SGB color mode (and OG YELLOW)
+  uses map palettes, so this has no effect in the other modes.
+
+- **BATTLE SCENES**: draw the battle backgrounds.
+
+## Changing the biomes
+
+Everything is in `biomes.lua`: move a map to another biome, edit a pool, or add
+a whole new biome. The format is described at the top of that file. Town grass is
+in `towns.lua`, and `scenes.lua` picks the battle backgrounds.

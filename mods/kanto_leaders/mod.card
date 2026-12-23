@@ -1,0 +1,16 @@
+return {
+  summary = "Tougher gym leaders, Elite Four and Champion, with a Hard Mode above level 100.",
+  author = "kanto_leaders author",
+  tags = { "gameplay", "difficulty", "trainers" },
+  differences = {
+    changed = {
+      "gym leaders after Brock, the Elite Four and the Champion have new moves",
+      "Bruno, Agatha and Lance have some new Pokemon",
+      "these trainers choose moves by the damage they would do",
+    },
+    added = { "a Hard Mode for the Elite Four and Champion, levels 101-112" },
+    known = { "Red and Blue only; Yellow's leaders have other teams" },
+  },
+  credits = { { who = "pret/pokered", for_ = "trainer and species names" } },
+  compat = { engine = ">=0.0.0-0 <2.0.0", modApi = 2 },
+}
