@@ -9,13 +9,14 @@ root = pathlib.Path(__file__).resolve().parent.parent
 site = "https://ppoggi.github.io/kanto-mods/"
 downloads = root / "docs" / "download"
 downloads.mkdir(parents=True, exist_ok=True)
-for old in downloads.glob("*.zip"):
-    old.unlink()
 
 mods = []
 for folder in sorted((root / "mods").iterdir()):
     info = json.loads((folder / "manifest.json").read_text())
-    name = f"{info['id']}-{info['version']}.zip"
+    # The name never changes: the launcher keeps its list for a day, and an old list
+    # must still lead to a file. Files with a version in the name are for lists saved
+    # before this, so leave them in place.
+    name = f"{info['id']}.zip"
     with zipfile.ZipFile(downloads / name, "w", zipfile.ZIP_DEFLATED) as pack:
         for file in sorted(folder.rglob("*")):
             if file.is_file():

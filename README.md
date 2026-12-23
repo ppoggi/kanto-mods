@@ -16,6 +16,9 @@ In the launcher, open **Mods**, **Search**, **Indexes**, **Add index**, and ente
 `ppoggi/kanto-mods`. Then install the mods from the list. Or download a `.zip` from [docs/download](docs/download) and use
 **Import mod .zip**.
 
+To update, choose **Refresh all** under **Indexes**, then **Update** in the **Search** list.
+To update from a `.zip`, delete the installed mod first.
+
 You need your own copy of the game. Nothing here contains game data.
 
 ## Making a change
