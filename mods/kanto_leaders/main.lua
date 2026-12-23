@@ -62,13 +62,15 @@ return function(mod)
     return out
   end
 
-  local hardLevels = {} -- class -> slot -> level
+  local function usual(row) return row[2] end
+  local hardTeams = {} -- class -> party -> its Hard Mode team
   for class, rows in pairs(teams.elite) do
     if trainers:get(class) then
       trainers:patch(class, { aiMods = { layer },
-        parties = { party(rows, function(row) return row[2] end) } })
-      hardLevels[class] = {}
-      for i, row in ipairs(rows) do hardLevels[class][i] = row.hard end
+        parties = { party(rows, usual) } })
+      local other = teams.hardTeams[class]
+      hardTeams[class] = { other and party(other, usual)
+        or party(rows, function(row) return row.hard end) }
     end
   end
 
@@ -84,7 +86,12 @@ return function(mod)
       end
     end
     trainers:patch(champion.class, { aiMods = { layer }, parties = parties })
-    hardLevels[champion.class] = champion.hard
+    hardTeams[champion.class] = {}
+    for i, rows in ipairs(champion.hard) do
+      local team = party(rows, usual)
+      for _, slot in ipairs(team) do slot.moves = champion.moves[slot.species] end
+      hardTeams[champion.class][i] = team
+    end
   end
 
   -- ------- Hard Mode gym leaders are one more party of the same trainer, so the
@@ -95,7 +102,7 @@ return function(mod)
     local trainer = trainers:get(rows.class)
     if trainer then
       local parties = copy(trainer.parties)
-      parties[#parties + 1] = party(rows, function(row) return row[2] end)
+      parties[#parties + 1] = party(rows, usual)
       local mods = teams.gyms[rows.class] and {} or copy(trainer.aiMods or {})
       mods[#mods + 1] = layer
       trainers:patch(rows.class, { parties = parties, aiMods = mods })
@@ -107,17 +114,18 @@ return function(mod)
   local isHard = hard(mod, rematches)
 
   mod.hooks:wrap("trainer.party", function(next, class, index, original)
-    if isRematch[class] == index then return original end -- no other mod moves its levels
+    -- no other mod moves the levels of a Hard Mode fight
+    if isRematch[class] == index then return original end
+    local harder = isHard() and hardTeams[class] and hardTeams[class][index]
+    if harder then return harder end
     local team = next(class, index, original)
     local grown = grownMoves[class] and grownMoves[class][index]
-    local levels = isHard() and hardLevels[class]
-    if not (grown or levels) then return team end
+    if not grown then return team end
     local out = {}
     for i, slot in ipairs(team) do
       out[i] = {}
       for key, value in pairs(slot) do out[i][key] = value end
-      out[i].moves = grown and grown[i] and grown[i][slot.species] or slot.moves
-      out[i].level = levels and levels[i] or slot.level
+      out[i].moves = grown[i] and grown[i][slot.species] or slot.moves
     end
     return out
   end, LAST)

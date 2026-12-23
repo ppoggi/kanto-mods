@@ -35,7 +35,7 @@
       "folder": "kanto_leaders",
       "title": "Kanto Leaders",
       "author": "ppoggi",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "summary": "Gym leaders, the Elite Four and the Champion with better teams, moves and choices, and a Hard Mode above level 100.",
       "categories": [
         "GAMEPLAY"
@@ -45,7 +45,7 @@
         "gen1"
       ],
       "repo": "https://github.com/ppoggi/kanto-mods",
-      "downloadURL": "https://ppoggi.github.io/kanto-mods/download/kanto_leaders-0.1.0.zip",
+      "downloadURL": "https://ppoggi.github.io/kanto-mods/download/kanto_leaders-0.2.0.zip",
       "update_check": "off",
       "api": 2,
       "game_version": ">=0.0.0-0 <2.0.0",

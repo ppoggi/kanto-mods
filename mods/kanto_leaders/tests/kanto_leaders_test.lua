@@ -58,8 +58,10 @@ for class, rows in pairs(teams.elite) do
   trainer(class, { filler(50) })
   for _, row in ipairs(rows) do species(row[1]) end
 end
-for _, rows in ipairs(teams.rematches) do
-  for _, row in ipairs(rows) do species(row[1]) end
+for _, list in ipairs({ teams.rematches, { teams.hardTeams.OPP_LORELEI } }) do
+  for _, rows in ipairs(list) do
+    for _, row in ipairs(rows) do species(row[1]) end
+  end
 end
 local champions = {}
 for id in pairs(teams.champion.moves) do
@@ -104,12 +106,30 @@ for class, rows in pairs(teams.elite) do
   T.eq(#data.trainers[class].parties[1], 5, class .. " has five Pokemon")
   for _, row in ipairs(rows) do
     checkMoves(class .. " " .. row[1], row[3])
-    T.check(row.hard > 100, row[1] .. " is above 100 in Hard Mode")
-    top = math.max(top, row.hard)
+    if not teams.hardTeams[class] then
+      T.check(row.hard > 100, row[1] .. " is above 100 in Hard Mode")
+      top = math.max(top, row.hard)
+    end
   end
 end
 for id, list in pairs(teams.champion.moves) do checkMoves(id, list) end
-T.eq(teams.champion.hard[6] > top, true, "the Champion is the strongest")
+for class, rows in pairs(teams.hardTeams) do
+  for _, row in ipairs(rows) do
+    checkMoves("Hard Mode " .. class .. " " .. row[1], row[3])
+    T.check(row[2] > 100, row[1] .. " is above 100 in Hard Mode")
+  end
+end
+for i, rows in ipairs(teams.champion.hard) do
+  local has = {}
+  for _, row in ipairs(rows) do
+    has[row[1]] = true
+    T.check(teams.champion.moves[row[1]], row[1] .. " has moves")
+  end
+  T.eq(#rows, 6, "Hard Mode Champion team " .. i .. " has six")
+  T.check(has.VENUSAUR and has.CHARIZARD and has.BLASTOISE, "with all three starters")
+  T.check(rows[6][2] > top, "and the strongest Pokemon")
+end
+T.eq(#teams.rematches, 8, "all eight gym leaders return")
 T.eq(data.trainers.OPP_BROCK.parties[1][1].level, 12, "Brock's first team is left alone")
 for _, rows in ipairs(teams.rematches) do
   local parties = data.trainers[rows.class].parties
@@ -132,7 +152,9 @@ T.eq(table.concat(koga[1].moves, " "), table.concat(teams.gyms.OPP_KOGA[1].as.WE
   "an evolved Koffing gets Weezing's moves")
 run.loader.modSave.kanto_leaders = { hard = true }
 T.eq(party("OPP_LANCE", 1)[5].level, 110, "higher in Hard Mode")
-T.eq(party("OPP_RIVAL3", 2)[6].level, 112, "for the Champion too")
+T.eq(party("OPP_LORELEI", 1)[5].species, "ARTICUNO", "Lorelei brings Articuno")
+T.eq(party("OPP_RIVAL3", 2)[6].species, "VENUSAUR", "the Champion ends with the right starter")
+T.eq(party("OPP_RIVAL3", 2)[6].level, 112, "at level 112")
 T.eq(party("OPP_MISTY", 1)[1].level, 21, "but not in the gyms")
 
 -- ------- the choice of moves
@@ -184,7 +206,7 @@ local function usesLayer(index)
   return not (seen.TREMOR and seen.TIDEBREAKER)
 end
 T.check(not usesLayer(1), "Brock chooses as he always did")
-if #teams.rematches > 0 then T.check(usesLayer(2), "but not in Hard Mode") end
+T.check(usesLayer(2), "but not in Hard Mode")
 
 -- ------- Hard Mode lasts one challenge
 

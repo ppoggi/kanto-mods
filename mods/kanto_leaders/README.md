@@ -16,13 +16,17 @@ Champion, and a Hard Mode above level 100. For Red and Blue. Needs Kanto Moves.
 
 After you become Champion, talk to the trainer beside the door to the Elite Four
 at the Indigo Plateau. The Elite Four and the Champion then use levels 101 to 112
-until you win, lose or leave.
+until you win, lose or leave. Lorelei adds Articuno, and the Champion has all three
+starters.
+
+The same trainer offers a battle with any of the eight gym leaders, as often as you
+like. Each has six Pokemon at levels 101 to 107, with Zapdos, Moltres, Mew and Mewtwo
+among them. Winning pays money but gives no second badge.
 
 With Kanto Level Caps, the usual levels follow its curve. Hard Mode is the same
 with or without it.
 
-Every team is in `teams.lua`. Hard Mode gym leaders go in its `rematches` list; the
-trainer offers them once there is at least one.
+Every team is in `teams.lua`.
 
 ## Try it
 
