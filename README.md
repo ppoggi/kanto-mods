@@ -12,8 +12,8 @@ and Blue. What each one changes, in full: https://ppoggi.github.io/kanto-mods/
 
 ## Install
 
-In the launcher, add `ppoggi/kanto-mods` as a mod index, then install the mods from
-the list. Or download a `.zip` from [docs/download](docs/download) and use
+In the launcher, open **Mods**, **Search**, **Indexes**, **Add index**, and enter
+`ppoggi/kanto-mods`. Then install the mods from the list. Or download a `.zip` from [docs/download](docs/download) and use
 **Import mod .zip**.
 
 You need your own copy of the game. Nothing here contains game data.
