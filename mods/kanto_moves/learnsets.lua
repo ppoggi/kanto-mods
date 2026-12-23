@@ -4,9 +4,9 @@ return {
   BULBASAUR = {
     start = { "TACKLE", "GROWL" },
     learn = {
-      { 4, "ABSORB" }, { 7, "LEECH_SEED" }, { 9, "ACID" }, { 11, "VINE_WHIP" },
-      { 20, "POISONPOWDER" }, { 24, "MEGA_DRAIN" }, { 28, "RAZOR_LEAF" },
-      { 30, "SLUDGE" }, { 34, "GROWTH" }, { 41, "SLEEP_POWDER" }, { 46, "SOLARBEAM" },
+      { 7, "LEECH_SEED" }, { 8, "ABSORB" }, { 9, "ACID" }, { 13, "VINE_WHIP" },
+      { 20, "POISONPOWDER" }, { 24, "MEGA_DRAIN" }, { 27, "RAZOR_LEAF" },
+      { 30, "SLUDGE" }, { 34, "GROWTH" }, { 41, "SLEEP_POWDER" }, { 48, "SOLARBEAM" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -15,11 +15,11 @@ return {
     },
   },
   IVYSAUR = {
-    start = { "TACKLE", "GROWL" },
+    start = { "TACKLE", "GROWL", "LEECH_SEED" },
     learn = {
-      { 4, "ABSORB" }, { 7, "LEECH_SEED" }, { 9, "ACID" }, { 11, "VINE_WHIP" },
+      { 7, "LEECH_SEED" }, { 8, "ABSORB" }, { 9, "ACID" }, { 13, "VINE_WHIP" },
       { 22, "POISONPOWDER" }, { 26, "MEGA_DRAIN" }, { 30, "RAZOR_LEAF" },
-      { 32, "SLUDGE" }, { 36, "GROWTH" }, { 43, "SLEEP_POWDER" }, { 48, "SOLARBEAM" },
+      { 32, "SLUDGE" }, { 38, "GROWTH" }, { 46, "SLEEP_POWDER" }, { 54, "SOLARBEAM" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -28,11 +28,11 @@ return {
     },
   },
   VENUSAUR = {
-    start = { "TACKLE", "GROWL" },
+    start = { "TACKLE", "GROWL", "LEECH_SEED", "VINE_WHIP" },
     learn = {
-      { 4, "ABSORB" }, { 7, "LEECH_SEED" }, { 9, "ACID" }, { 11, "VINE_WHIP" },
+      { 7, "LEECH_SEED" }, { 8, "ABSORB" }, { 9, "ACID" }, { 13, "VINE_WHIP" },
       { 22, "POISONPOWDER" }, { 26, "MEGA_DRAIN" }, { 30, "RAZOR_LEAF" },
-      { 32, "SLUDGE" }, { 38, "GROWTH" }, { 45, "SLEEP_POWDER" }, { 50, "SOLARBEAM" },
+      { 32, "SLUDGE" }, { 43, "GROWTH" }, { 55, "SLEEP_POWDER" }, { 65, "SOLARBEAM" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
@@ -44,9 +44,9 @@ return {
   CHARMANDER = {
     start = { "SCRATCH", "GROWL" },
     learn = {
-      { 7, "EMBER" }, { 15, "LEER" }, { 18, "FIRE_SPIN" }, { 24, "DRAGON_RAGE" },
-      { 34, "FIRE_PUNCH" }, { 36, "SLASH" }, { 40, "FLAMETHROWER" },
-      { 41, "BOILOVER" }, { 54, "FIRE_BLAST" },
+      { 9, "EMBER" }, { 15, "LEER" }, { 18, "FIRE_SPIN" }, { 22, "RAGE" },
+      { 24, "DRAGON_RAGE" }, { 30, "SLASH" }, { 34, "FIRE_PUNCH" },
+      { 38, "FLAMETHROWER" }, { 41, "BOILOVER" }, { 54, "FIRE_BLAST" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -57,10 +57,10 @@ return {
     },
   },
   CHARMELEON = {
-    start = { "SCRATCH", "GROWL" },
+    start = { "SCRATCH", "GROWL", "EMBER" },
     learn = {
-      { 7, "EMBER" }, { 15, "LEER" }, { 17, "RAGE" }, { 20, "FIRE_SPIN" },
-      { 26, "DRAGON_RAGE" }, { 36, "FIRE_PUNCH" }, { 38, "SLASH" },
+      { 9, "EMBER" }, { 15, "LEER" }, { 20, "FIRE_SPIN" }, { 24, "RAGE" },
+      { 26, "DRAGON_RAGE" }, { 33, "SLASH" }, { 36, "FIRE_PUNCH" },
       { 42, "FLAMETHROWER" }, { 43, "BOILOVER" }, { 50, "WYRM_BREATH" },
       { 54, "WYRM_WRATH" }, { 56, "FIRE_BLAST" },
     },
@@ -73,13 +73,12 @@ return {
     },
   },
   CHARIZARD = {
-    start = { "SCRATCH", "GROWL" },
+    start = { "SCRATCH", "GROWL", "EMBER", "LEER" },
     learn = {
-      { 7, "EMBER" }, { 15, "LEER" }, { 17, "RAGE" }, { 20, "FIRE_SPIN" },
-      { 26, "DRAGON_RAGE" }, { 36, "FIRE_PUNCH" }, { 38, "RAZOR_WIND" },
-      { 40, "SLASH" }, { 42, "BOILOVER" }, { 44, "FLAMETHROWER" },
-      { 52, "WYRM_BREATH" }, { 56, "WYRM_WRATH" }, { 58, "SKY_ATTACK" },
-      { 60, "FIRE_BLAST" },
+      { 9, "EMBER" }, { 15, "LEER" }, { 20, "FIRE_SPIN" }, { 24, "RAGE" },
+      { 26, "DRAGON_RAGE" }, { 36, "SLASH" }, { 36, "FIRE_PUNCH" }, { 38, "RAZOR_WIND" },
+      { 45, "BOILOVER" }, { 46, "FLAMETHROWER" }, { 52, "WYRM_BREATH" },
+      { 56, "WYRM_WRATH" }, { 58, "SKY_ATTACK" }, { 60, "FIRE_BLAST" },
     },
     machines = {
       "MEGA_PUNCH", "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "MEGA_KICK", "TOXIC",
@@ -92,10 +91,10 @@ return {
     },
   },
   SQUIRTLE = {
-    start = { "TACKLE", "BUBBLE", "TAIL_WHIP" },
+    start = { "TACKLE", "TAIL_WHIP" },
     learn = {
-      { 10, "WATER_GUN" }, { 22, "BITE" }, { 24, "BUBBLEBEAM" }, { 28, "WITHDRAW" },
-      { 42, "SKULL_BASH" }, { 54, "HYDRO_PUMP" },
+      { 8, "BUBBLE" }, { 15, "WATER_GUN" }, { 22, "BITE" }, { 24, "BUBBLEBEAM" },
+      { 28, "WITHDRAW" }, { 35, "SKULL_BASH" }, { 42, "HYDRO_PUMP" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -106,10 +105,10 @@ return {
     },
   },
   WARTORTLE = {
-    start = { "TACKLE", "BUBBLE", "TAIL_WHIP" },
+    start = { "TACKLE", "TAIL_WHIP", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 24, "BITE" }, { 26, "BUBBLEBEAM" }, { 30, "WITHDRAW" },
-      { 38, "SLASH" }, { 44, "SKULL_BASH" }, { 56, "HYDRO_PUMP" },
+      { 8, "BUBBLE" }, { 15, "WATER_GUN" }, { 24, "BITE" }, { 26, "BUBBLEBEAM" },
+      { 31, "WITHDRAW" }, { 38, "SLASH" }, { 39, "SKULL_BASH" }, { 47, "HYDRO_PUMP" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -120,11 +119,11 @@ return {
     },
   },
   BLASTOISE = {
-    start = { "TACKLE", "BUBBLE", "TAIL_WHIP" },
+    start = { "TACKLE", "TAIL_WHIP", "BUBBLE", "WATER_GUN" },
     learn = {
-      { 10, "WATER_GUN" }, { 24, "BITE" }, { 26, "BUBBLEBEAM" }, { 30, "WITHDRAW" },
-      { 40, "SLASH" }, { 46, "SKULL_BASH" }, { 50, "TIDEBREAKER" },
-      { 58, "HYDRO_PUMP" },
+      { 8, "BUBBLE" }, { 15, "WATER_GUN" }, { 24, "BITE" }, { 26, "BUBBLEBEAM" },
+      { 31, "WITHDRAW" }, { 40, "SLASH" }, { 42, "SKULL_BASH" }, { 50, "TIDEBREAKER" },
+      { 52, "HYDRO_PUMP" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -154,9 +153,9 @@ return {
   BUTTERFREE = {
     start = { "CONFUSION" },
     learn = {
-      { 14, "CONFUSION" }, { 17, "POISONPOWDER" }, { 19, "STUN_SPORE" },
-      { 21, "SLEEP_POWDER" }, { 23, "SCALE_DUST" }, { 25, "SUPERSONIC" },
-      { 28, "WHIRLWIND" }, { 30, "PSYBEAM" }, { 38, "RAZOR_WIND" },
+      { 12, "CONFUSION" }, { 15, "POISONPOWDER" }, { 16, "STUN_SPORE" },
+      { 17, "SLEEP_POWDER" }, { 21, "SUPERSONIC" }, { 23, "SCALE_DUST" },
+      { 26, "WHIRLWIND" }, { 28, "RAZOR_WIND" }, { 32, "PSYBEAM" },
     },
     machines = {
       "RAZOR_WIND", "WHIRLWIND", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
@@ -168,7 +167,7 @@ return {
   WEEDLE = {
     start = { "POISON_STING", "STRING_SHOT" },
     learn = {
-      { 20, "VENOM_LANCE" }, { 24, "PIN_MISSILE" }, { 30, "SLUDGE" },
+      { 12, "PIN_MISSILE" }, { 15, "VENOM_LANCE" }, { 20, "SLUDGE" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MIMIC",
@@ -186,12 +185,12 @@ return {
     },
   },
   BEEDRILL = {
-    start = { "POISON_STING" },
+    start = { "FURY_ATTACK" },
     learn = {
-      { 11, "POISON_STING" }, { 14, "RAGE" }, { 16, "FURY_ATTACK" },
-      { 18, "FOCUS_ENERGY" }, { 20, "TWINEEDLE" }, { 22, "VENOM_LANCE" },
-      { 24, "WING_ATTACK" }, { 26, "PIN_MISSILE" }, { 37, "AGILITY" },
-      { 40, "BODY_SLAM" }, { 42, "MANTIS_BLOW" },
+      { 11, "POISON_STING" }, { 12, "FURY_ATTACK" }, { 16, "FOCUS_ENERGY" },
+      { 20, "TWINEEDLE" }, { 22, "VENOM_LANCE" }, { 24, "WING_ATTACK" }, { 25, "RAGE" },
+      { 30, "PIN_MISSILE" }, { 33, "BODY_SLAM" }, { 35, "AGILITY" },
+      { 35, "MANTIS_BLOW" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -203,8 +202,8 @@ return {
   PIDGEY = {
     start = { "GUST", "TACKLE", "PECK" },
     learn = {
-      { 5, "SAND_ATTACK" }, { 8, "QUICK_ATTACK" }, { 19, "WHIRLWIND" },
-      { 22, "WING_ATTACK" }, { 34, "DRILL_PECK" }, { 36, "AGILITY" },
+      { 5, "SAND_ATTACK" }, { 12, "QUICK_ATTACK" }, { 19, "WHIRLWIND" },
+      { 28, "WING_ATTACK" }, { 34, "DRILL_PECK" }, { 36, "AGILITY" },
       { 44, "MIRROR_MOVE" }, { 56, "SKY_ATTACK" },
     },
     machines = {
@@ -214,11 +213,11 @@ return {
     },
   },
   PIDGEOTTO = {
-    start = { "GUST", "TACKLE", "PECK" },
+    start = { "GUST", "SAND_ATTACK", "TACKLE", "PECK" },
     learn = {
-      { 5, "SAND_ATTACK" }, { 8, "QUICK_ATTACK" }, { 21, "WHIRLWIND" },
-      { 24, "WING_ATTACK" }, { 36, "DRILL_PECK" }, { 38, "AGILITY" },
-      { 42, "BODY_SLAM" }, { 46, "MIRROR_MOVE" }, { 58, "SKY_ATTACK" },
+      { 5, "SAND_ATTACK" }, { 12, "QUICK_ATTACK" }, { 21, "WHIRLWIND" },
+      { 31, "WING_ATTACK" }, { 36, "DRILL_PECK" }, { 40, "AGILITY" },
+      { 42, "BODY_SLAM" }, { 49, "MIRROR_MOVE" }, { 58, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -228,11 +227,11 @@ return {
     },
   },
   PIDGEOT = {
-    start = { "GUST", "TACKLE", "PECK" },
+    start = { "GUST", "SAND_ATTACK", "QUICK_ATTACK", "TACKLE" },
     learn = {
-      { 5, "SAND_ATTACK" }, { 8, "QUICK_ATTACK" }, { 21, "WHIRLWIND" },
-      { 24, "WING_ATTACK" }, { 36, "DRILL_PECK" }, { 40, "AGILITY" },
-      { 44, "BODY_SLAM" }, { 48, "MIRROR_MOVE" }, { 60, "SKY_ATTACK" },
+      { 5, "SAND_ATTACK" }, { 12, "QUICK_ATTACK" }, { 21, "WHIRLWIND" },
+      { 31, "WING_ATTACK" }, { 36, "DRILL_PECK" }, { 44, "AGILITY" },
+      { 44, "BODY_SLAM" }, { 54, "MIRROR_MOVE" }, { 60, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -244,8 +243,8 @@ return {
   RATTATA = {
     start = { "TACKLE", "TAIL_WHIP" },
     learn = {
-      { 8, "QUICK_ATTACK" }, { 14, "HYPER_FANG" }, { 22, "SLAM" },
-      { 24, "FOCUS_ENERGY" }, { 34, "SUPER_FANG" }, { 40, "BODY_SLAM" },
+      { 7, "QUICK_ATTACK" }, { 14, "HYPER_FANG" }, { 22, "SLAM" },
+      { 23, "FOCUS_ENERGY" }, { 34, "SUPER_FANG" }, { 40, "BODY_SLAM" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "DIG", "MIMIC",
@@ -254,10 +253,10 @@ return {
     },
   },
   RATICATE = {
-    start = { "TACKLE", "TAIL_WHIP" },
+    start = { "TACKLE", "TAIL_WHIP", "QUICK_ATTACK" },
     learn = {
-      { 8, "QUICK_ATTACK" }, { 14, "HYPER_FANG" }, { 24, "SLAM" },
-      { 26, "FOCUS_ENERGY" }, { 36, "SUPER_FANG" }, { 42, "BODY_SLAM" },
+      { 7, "QUICK_ATTACK" }, { 14, "HYPER_FANG" }, { 24, "SLAM" },
+      { 27, "FOCUS_ENERGY" }, { 41, "SUPER_FANG" }, { 42, "BODY_SLAM" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE", "DIG",
@@ -266,11 +265,10 @@ return {
     },
   },
   SPEAROW = {
-    start = { "PECK", "TACKLE", "GROWL" },
+    start = { "PECK", "GROWL", "TACKLE" },
     learn = {
-      { 9, "LEER" }, { 13, "FURY_ATTACK" }, { 22, "MIRROR_MOVE" },
-      { 24, "WING_ATTACK" }, { 34, "DRILL_PECK" }, { 36, "AGILITY" },
-      { 40, "BODY_SLAM" }, { 56, "SKY_ATTACK" },
+      { 9, "LEER" }, { 15, "FURY_ATTACK" }, { 22, "MIRROR_MOVE" }, { 24, "WING_ATTACK" },
+      { 29, "DRILL_PECK" }, { 36, "AGILITY" }, { 40, "BODY_SLAM" }, { 56, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -280,11 +278,10 @@ return {
     },
   },
   FEAROW = {
-    start = { "PECK", "TACKLE", "GROWL" },
+    start = { "PECK", "GROWL", "LEER", "TACKLE" },
     learn = {
-      { 9, "LEER" }, { 13, "FURY_ATTACK" }, { 24, "MIRROR_MOVE" },
-      { 26, "WING_ATTACK" }, { 36, "DRILL_PECK" }, { 38, "AGILITY" },
-      { 42, "BODY_SLAM" }, { 58, "SKY_ATTACK" },
+      { 9, "LEER" }, { 15, "FURY_ATTACK" }, { 25, "MIRROR_MOVE" }, { 26, "WING_ATTACK" },
+      { 34, "DRILL_PECK" }, { 42, "BODY_SLAM" }, { 43, "AGILITY" }, { 58, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -294,10 +291,10 @@ return {
     },
   },
   EKANS = {
-    start = { "POISON_STING", "LEER" },
+    start = { "WRAP", "LEER" },
     learn = {
-      { 8, "WRAP" }, { 10, "ACID" }, { 20, "VENOM_LANCE" }, { 22, "BITE" },
-      { 24, "GLARE" }, { 30, "SLUDGE" }, { 32, "SCREECH" },
+      { 10, "POISON_STING" }, { 10, "ACID" }, { 17, "BITE" }, { 20, "VENOM_LANCE" },
+      { 24, "GLARE" }, { 30, "SLUDGE" }, { 31, "SCREECH" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "DIG",
@@ -306,10 +303,10 @@ return {
     },
   },
   ARBOK = {
-    start = { "POISON_STING", "LEER" },
+    start = { "WRAP", "LEER", "POISON_STING" },
     learn = {
-      { 8, "WRAP" }, { 10, "ACID" }, { 20, "VENOM_LANCE" }, { 22, "BITE" },
-      { 26, "GLARE" }, { 32, "SLUDGE" }, { 34, "SCREECH" },
+      { 10, "POISON_STING" }, { 10, "ACID" }, { 17, "BITE" }, { 20, "VENOM_LANCE" },
+      { 27, "GLARE" }, { 32, "SLUDGE" }, { 36, "SCREECH" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
@@ -321,9 +318,9 @@ return {
   PIKACHU = {
     start = { "THUNDERSHOCK", "GROWL" },
     learn = {
-      { 8, "QUICK_ATTACK" }, { 10, "THUNDER_WAVE" }, { 22, "SWIFT" },
+      { 9, "THUNDER_WAVE" }, { 16, "QUICK_ATTACK" }, { 26, "SWIFT" },
       { 28, "STATIC_BURST" }, { 33, "AGILITY" }, { 35, "THUNDERPUNCH" },
-      { 37, "MEGA_PUNCH" }, { 44, "THUNDERBOLT" }, { 54, "THUNDER" },
+      { 37, "MEGA_PUNCH" }, { 41, "THUNDERBOLT" }, { 43, "THUNDER" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -334,12 +331,8 @@ return {
     },
   },
   RAICHU = {
-    start = { "THUNDERSHOCK", "GROWL" },
-    learn = {
-      { 10, "QUICK_ATTACK" }, { 12, "THUNDER_WAVE" }, { 24, "SWIFT" },
-      { 30, "STATIC_BURST" }, { 35, "AGILITY" }, { 37, "THUNDERPUNCH" },
-      { 39, "MEGA_PUNCH" }, { 46, "THUNDERBOLT" }, { 56, "THUNDER" },
-    },
+    start = { "THUNDERSHOCK", "GROWL", "THUNDER_WAVE" },
+    learn = {},
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
       "HYPER_BEAM", "SUBMISSION", "COUNTER", "SEISMIC_TOSS", "RAGE", "THUNDERBOLT",
@@ -351,8 +344,8 @@ return {
   SANDSHREW = {
     start = { "SCRATCH" },
     learn = {
-      { 10, "SAND_ATTACK" }, { 12, "ROCK_THROW" }, { 14, "FURY_SWIPES" },
-      { 16, "TREMOR" }, { 34, "DIG" }, { 36, "SLASH" }, { 50, "EARTHQUAKE" },
+      { 10, "SAND_ATTACK" }, { 12, "ROCK_THROW" }, { 16, "TREMOR" }, { 17, "SLASH" },
+      { 34, "DIG" }, { 38, "FURY_SWIPES" }, { 50, "EARTHQUAKE" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE",
@@ -362,11 +355,10 @@ return {
     },
   },
   SANDSLASH = {
-    start = { "SCRATCH" },
+    start = { "SCRATCH", "SAND_ATTACK" },
     learn = {
-      { 10, "SAND_ATTACK" }, { 12, "ROCK_THROW" }, { 14, "FURY_SWIPES" },
-      { 16, "TREMOR" }, { 28, "SPIKE_CANNON" }, { 36, "DIG" }, { 38, "SLASH" },
-      { 52, "EARTHQUAKE" },
+      { 10, "SAND_ATTACK" }, { 12, "ROCK_THROW" }, { 16, "TREMOR" }, { 17, "SLASH" },
+      { 28, "SPIKE_CANNON" }, { 36, "DIG" }, { 47, "FURY_SWIPES" }, { 52, "EARTHQUAKE" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
@@ -376,11 +368,11 @@ return {
     },
   },
   NIDORAN_F = {
-    start = { "TACKLE", "SCRATCH", "GROWL" },
+    start = { "GROWL", "TACKLE" },
     learn = {
-      { 6, "POISON_STING" }, { 8, "ACID" }, { 13, "FURY_SWIPES" },
-      { 20, "VENOM_LANCE" }, { 22, "TAIL_WHIP" }, { 24, "BITE" },
-      { 26, "DOUBLE_KICK" }, { 30, "SLUDGE" },
+      { 8, "SCRATCH" }, { 8, "ACID" }, { 14, "POISON_STING" }, { 20, "VENOM_LANCE" },
+      { 21, "TAIL_WHIP" }, { 29, "BITE" }, { 30, "SLUDGE" }, { 36, "FURY_SWIPES" },
+      { 43, "DOUBLE_KICK" },
     },
     machines = {
       "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN",
@@ -389,11 +381,11 @@ return {
     },
   },
   NIDORINA = {
-    start = { "TACKLE", "SCRATCH", "GROWL" },
+    start = { "GROWL", "TACKLE", "SCRATCH" },
     learn = {
-      { 6, "POISON_STING" }, { 8, "ACID" }, { 13, "FURY_SWIPES" },
-      { 22, "VENOM_LANCE" }, { 24, "TAIL_WHIP" }, { 26, "BITE" },
-      { 28, "DOUBLE_KICK" }, { 32, "SLUDGE" }, { 36, "HORN_ATTACK" },
+      { 8, "SCRATCH" }, { 8, "ACID" }, { 14, "POISON_STING" }, { 22, "VENOM_LANCE" },
+      { 23, "TAIL_WHIP" }, { 32, "BITE" }, { 32, "SLUDGE" }, { 36, "HORN_ATTACK" },
+      { 41, "FURY_SWIPES" }, { 50, "DOUBLE_KICK" },
     },
     machines = {
       "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN",
@@ -403,12 +395,10 @@ return {
     },
   },
   NIDOQUEEN = {
-    start = { "SCRATCH", "TACKLE", "GROWL" },
+    start = { "TACKLE", "SCRATCH", "TAIL_WHIP", "BODY_SLAM" },
     learn = {
-      { 8, "POISON_STING" }, { 10, "ACID" }, { 15, "FURY_SWIPES" },
-      { 24, "VENOM_LANCE" }, { 26, "TAIL_WHIP" }, { 28, "BITE" },
-      { 30, "DOUBLE_KICK" }, { 32, "TREMOR" }, { 34, "SLUDGE" }, { 36, "DIG" },
-      { 38, "HORN_ATTACK" }, { 42, "BODY_SLAM" }, { 52, "EARTHQUAKE" },
+      { 8, "SCRATCH" }, { 14, "POISON_STING" }, { 23, "BODY_SLAM" }, { 32, "TREMOR" },
+      { 36, "DIG" }, { 52, "EARTHQUAKE" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM",
@@ -422,10 +412,10 @@ return {
     },
   },
   NIDORAN_M = {
-    start = { "TACKLE", "LEER" },
+    start = { "LEER", "TACKLE" },
     learn = {
-      { 6, "POISON_STING" }, { 13, "FURY_ATTACK" }, { 20, "VENOM_LANCE" },
-      { 22, "FOCUS_ENERGY" }, { 24, "DOUBLE_KICK" }, { 34, "HORN_ATTACK" },
+      { 8, "HORN_ATTACK" }, { 14, "POISON_STING" }, { 20, "VENOM_LANCE" },
+      { 21, "FOCUS_ENERGY" }, { 29, "FURY_ATTACK" }, { 43, "DOUBLE_KICK" },
       { 56, "HORN_DRILL" },
     },
     machines = {
@@ -435,10 +425,10 @@ return {
     },
   },
   NIDORINO = {
-    start = { "TACKLE", "LEER" },
+    start = { "LEER", "TACKLE", "HORN_ATTACK" },
     learn = {
-      { 6, "POISON_STING" }, { 13, "FURY_ATTACK" }, { 22, "VENOM_LANCE" },
-      { 24, "FOCUS_ENERGY" }, { 26, "DOUBLE_KICK" }, { 36, "HORN_ATTACK" },
+      { 8, "HORN_ATTACK" }, { 14, "POISON_STING" }, { 22, "VENOM_LANCE" },
+      { 23, "FOCUS_ENERGY" }, { 32, "FURY_ATTACK" }, { 50, "DOUBLE_KICK" },
       { 58, "HORN_DRILL" },
     },
     machines = {
@@ -449,12 +439,10 @@ return {
     },
   },
   NIDOKING = {
-    start = { "TACKLE", "LEER" },
+    start = { "TACKLE", "HORN_ATTACK", "POISON_STING", "THRASH" },
     learn = {
-      { 8, "POISON_STING" }, { 15, "FURY_ATTACK" }, { 24, "VENOM_LANCE" },
-      { 26, "FOCUS_ENERGY" }, { 28, "DOUBLE_KICK" }, { 31, "TREMOR" }, { 36, "DIG" },
-      { 38, "HORN_ATTACK" }, { 48, "THRASH" }, { 52, "EARTHQUAKE" },
-      { 60, "HORN_DRILL" },
+      { 8, "HORN_ATTACK" }, { 14, "POISON_STING" }, { 23, "THRASH" }, { 31, "TREMOR" },
+      { 36, "DIG" }, { 52, "EARTHQUAKE" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM",
@@ -470,7 +458,7 @@ return {
   CLEFAIRY = {
     start = { "POUND", "GROWL" },
     learn = {
-      { 13, "SING" }, { 15, "DOUBLESLAP" }, { 22, "SWIFT" }, { 24, "MINIMIZE" },
+      { 13, "SING" }, { 18, "DOUBLESLAP" }, { 22, "SWIFT" }, { 24, "MINIMIZE" },
       { 31, "METRONOME" }, { 34, "MEGA_PUNCH" }, { 39, "DEFENSE_CURL" },
       { 48, "LIGHT_SCREEN" },
     },
@@ -484,12 +472,8 @@ return {
     },
   },
   CLEFABLE = {
-    start = { "POUND", "GROWL" },
-    learn = {
-      { 15, "SING" }, { 17, "DOUBLESLAP" }, { 24, "SWIFT" }, { 26, "MINIMIZE" },
-      { 33, "METRONOME" }, { 36, "MEGA_PUNCH" }, { 41, "DEFENSE_CURL" },
-      { 50, "LIGHT_SCREEN" },
-    },
+    start = { "SING", "DOUBLESLAP", "MINIMIZE", "METRONOME" },
+    learn = {},
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
       "BUBBLEBEAM", "WATER_GUN", "ICE_BEAM", "BLIZZARD", "HYPER_BEAM", "SUBMISSION",
@@ -502,8 +486,8 @@ return {
   VULPIX = {
     start = { "EMBER", "TAIL_WHIP" },
     learn = {
-      { 8, "QUICK_ATTACK" }, { 18, "FIRE_SPIN" }, { 21, "ROAR" }, { 26, "DREAD_GAZE" },
-      { 28, "CONFUSE_RAY" }, { 40, "FLAMETHROWER" }, { 41, "BOILOVER" },
+      { 16, "QUICK_ATTACK" }, { 18, "FIRE_SPIN" }, { 21, "ROAR" }, { 26, "DREAD_GAZE" },
+      { 28, "CONFUSE_RAY" }, { 35, "FLAMETHROWER" }, { 41, "BOILOVER" },
       { 54, "FIRE_BLAST" },
     },
     machines = {
@@ -513,12 +497,8 @@ return {
     },
   },
   NINETALES = {
-    start = { "EMBER", "TAIL_WHIP" },
-    learn = {
-      { 10, "QUICK_ATTACK" }, { 20, "FIRE_SPIN" }, { 23, "ROAR" },
-      { 28, "DREAD_GAZE" }, { 30, "CONFUSE_RAY" }, { 42, "FLAMETHROWER" },
-      { 43, "BOILOVER" }, { 56, "FIRE_BLAST" },
-    },
+    start = { "EMBER", "TAIL_WHIP", "QUICK_ATTACK", "ROAR" },
+    learn = {},
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE", "DIG",
       "PSYCHIC_M", "TELEPORT", "MIMIC", "DOUBLE_TEAM", "REFLECT", "BIDE", "FIRE_BLAST",
@@ -528,10 +508,11 @@ return {
     },
   },
   JIGGLYPUFF = {
-    start = { "POUND", "TACKLE", "SING" },
+    start = { "SING", "TACKLE" },
     learn = {
-      { 13, "DOUBLESLAP" }, { 15, "DISABLE" }, { 19, "DEFENSE_CURL" }, { 22, "SWIFT" },
-      { 29, "REST" }, { 34, "MEGA_PUNCH" }, { 40, "BODY_SLAM" }, { 52, "DOUBLE_EDGE" },
+      { 9, "POUND" }, { 14, "DISABLE" }, { 19, "DEFENSE_CURL" }, { 22, "SWIFT" },
+      { 24, "DOUBLESLAP" }, { 29, "REST" }, { 34, "BODY_SLAM" }, { 34, "MEGA_PUNCH" },
+      { 39, "DOUBLE_EDGE" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -543,11 +524,8 @@ return {
     },
   },
   WIGGLYTUFF = {
-    start = { "POUND", "TACKLE", "SING" },
-    learn = {
-      { 15, "DOUBLESLAP" }, { 17, "DISABLE" }, { 21, "DEFENSE_CURL" }, { 24, "SWIFT" },
-      { 31, "REST" }, { 36, "MEGA_PUNCH" }, { 42, "BODY_SLAM" }, { 54, "DOUBLE_EDGE" },
-    },
+    start = { "SING", "DISABLE", "DEFENSE_CURL", "DOUBLESLAP" },
+    learn = {},
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
       "BUBBLEBEAM", "WATER_GUN", "ICE_BEAM", "BLIZZARD", "HYPER_BEAM", "SUBMISSION",
@@ -558,12 +536,11 @@ return {
     },
   },
   ZUBAT = {
-    start = { "GUST" },
+    start = { "LEECH_LIFE", "GUST" },
     learn = {
-      { 6, "POISON_STING" }, { 8, "ACID" }, { 10, "SUPERSONIC" }, { 16, "LEECH_LIFE" },
-      { 20, "VENOM_LANCE" }, { 22, "CONFUSE_RAY" }, { 24, "BITE" },
-      { 26, "WING_ATTACK" }, { 30, "SLUDGE" }, { 36, "RAZOR_WIND" },
-      { 56, "SKY_ATTACK" },
+      { 6, "POISON_STING" }, { 8, "ACID" }, { 10, "SUPERSONIC" }, { 15, "BITE" },
+      { 20, "VENOM_LANCE" }, { 21, "CONFUSE_RAY" }, { 26, "RAZOR_WIND" },
+      { 28, "WING_ATTACK" }, { 30, "SLUDGE" }, { 56, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -573,12 +550,11 @@ return {
     },
   },
   GOLBAT = {
-    start = { "GUST" },
+    start = { "LEECH_LIFE", "SCREECH", "BITE", "GUST" },
     learn = {
-      { 6, "POISON_STING" }, { 8, "ACID" }, { 10, "SUPERSONIC" }, { 16, "LEECH_LIFE" },
-      { 20, "VENOM_LANCE" }, { 22, "CONFUSE_RAY" }, { 24, "SCREECH" }, { 26, "BITE" },
-      { 28, "WING_ATTACK" }, { 32, "SLUDGE" }, { 38, "RAZOR_WIND" },
-      { 58, "SKY_ATTACK" },
+      { 6, "POISON_STING" }, { 8, "ACID" }, { 10, "SUPERSONIC" }, { 15, "BITE" },
+      { 20, "VENOM_LANCE" }, { 21, "CONFUSE_RAY" }, { 30, "RAZOR_WIND" },
+      { 32, "WING_ATTACK" }, { 32, "SLUDGE" }, { 58, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -590,9 +566,9 @@ return {
   ODDISH = {
     start = { "ABSORB" },
     learn = {
-      { 8, "ACID" }, { 15, "POISONPOWDER" }, { 17, "STUN_SPORE" },
-      { 19, "SLEEP_POWDER" }, { 24, "MEGA_DRAIN" }, { 30, "SLUDGE" },
-      { 32, "PETAL_DANCE" }, { 46, "SOLARBEAM" },
+      { 15, "POISONPOWDER" }, { 17, "STUN_SPORE" }, { 19, "SLEEP_POWDER" },
+      { 24, "ACID" }, { 24, "MEGA_DRAIN" }, { 30, "SLUDGE" }, { 33, "PETAL_DANCE" },
+      { 46, "SOLARBEAM" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -601,11 +577,11 @@ return {
     },
   },
   GLOOM = {
-    start = { "ABSORB" },
+    start = { "ABSORB", "POISONPOWDER", "STUN_SPORE" },
     learn = {
-      { 8, "ACID" }, { 15, "POISONPOWDER" }, { 17, "STUN_SPORE" },
-      { 19, "SLEEP_POWDER" }, { 26, "MEGA_DRAIN" }, { 32, "SLUDGE" },
-      { 34, "PETAL_DANCE" }, { 48, "SOLARBEAM" },
+      { 15, "POISONPOWDER" }, { 17, "STUN_SPORE" }, { 19, "SLEEP_POWDER" },
+      { 26, "MEGA_DRAIN" }, { 28, "ACID" }, { 32, "SLUDGE" }, { 38, "PETAL_DANCE" },
+      { 52, "SOLARBEAM" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -614,11 +590,9 @@ return {
     },
   },
   VILEPLUME = {
-    start = { "ABSORB", "SMOG" },
+    start = { "STUN_SPORE", "SLEEP_POWDER", "ACID", "PETAL_DANCE" },
     learn = {
-      { 10, "ACID" }, { 17, "POISONPOWDER" }, { 19, "STUN_SPORE" },
-      { 21, "SLEEP_POWDER" }, { 28, "MEGA_DRAIN" }, { 34, "SLUDGE" },
-      { 36, "PETAL_DANCE" }, { 50, "SOLARBEAM" },
+      { 15, "POISONPOWDER" }, { 17, "STUN_SPORE" }, { 19, "SLEEP_POWDER" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE",
@@ -629,8 +603,8 @@ return {
   PARAS = {
     start = { "SCRATCH" },
     learn = {
-      { 13, "STUN_SPORE" }, { 16, "LEECH_LIFE" }, { 24, "MEGA_DRAIN" },
-      { 27, "SPORE" }, { 36, "SLASH" }, { 41, "GROWTH" },
+      { 13, "STUN_SPORE" }, { 20, "LEECH_LIFE" }, { 24, "MEGA_DRAIN" }, { 27, "SPORE" },
+      { 34, "SLASH" }, { 41, "GROWTH" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -639,10 +613,10 @@ return {
     },
   },
   PARASECT = {
-    start = { "SCRATCH" },
+    start = { "SCRATCH", "STUN_SPORE", "LEECH_LIFE" },
     learn = {
-      { 13, "STUN_SPORE" }, { 16, "LEECH_LIFE" }, { 24, "MEGA_DRAIN" },
-      { 29, "SPORE" }, { 38, "SLASH" }, { 43, "GROWTH" },
+      { 13, "STUN_SPORE" }, { 20, "LEECH_LIFE" }, { 24, "MEGA_DRAIN" }, { 30, "SPORE" },
+      { 39, "SLASH" }, { 48, "GROWTH" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE",
@@ -653,9 +627,8 @@ return {
   VENONAT = {
     start = { "TACKLE", "DISABLE" },
     learn = {
-      { 8, "ACID" }, { 16, "LEECH_LIFE" }, { 24, "POISONPOWDER" }, { 28, "PSYBEAM" },
-      { 30, "STUN_SPORE" }, { 32, "SLUDGE" }, { 38, "SLEEP_POWDER" },
-      { 44, "PSYCHIC_M" },
+      { 8, "ACID" }, { 16, "LEECH_LIFE" }, { 24, "POISONPOWDER" }, { 30, "STUN_SPORE" },
+      { 32, "SLUDGE" }, { 35, "PSYBEAM" }, { 38, "SLEEP_POWDER" }, { 43, "PSYCHIC_M" },
     },
     machines = {
       "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN", "PSYCHIC_M",
@@ -665,11 +638,11 @@ return {
     },
   },
   VENOMOTH = {
-    start = { "TACKLE", "DISABLE" },
+    start = { "TACKLE", "DISABLE", "POISONPOWDER" },
     learn = {
-      { 8, "ACID" }, { 16, "LEECH_LIFE" }, { 24, "POISONPOWDER" }, { 28, "PSYBEAM" },
-      { 30, "STUN_SPORE" }, { 33, "SCALE_DUST" }, { 34, "SLUDGE" },
-      { 40, "SLEEP_POWDER" }, { 46, "PSYCHIC_M" },
+      { 8, "ACID" }, { 16, "LEECH_LIFE" }, { 24, "POISONPOWDER" }, { 30, "STUN_SPORE" },
+      { 33, "SCALE_DUST" }, { 34, "SLUDGE" }, { 38, "PSYBEAM" }, { 43, "SLEEP_POWDER" },
+      { 50, "PSYCHIC_M" },
     },
     machines = {
       "RAZOR_WIND", "WHIRLWIND", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
@@ -681,8 +654,8 @@ return {
   DIGLETT = {
     start = { "SCRATCH" },
     learn = {
-      { 12, "ROCK_THROW" }, { 15, "GROWL" }, { 17, "TREMOR" }, { 24, "SAND_ATTACK" },
-      { 34, "DIG" }, { 36, "SLASH" },
+      { 12, "ROCK_THROW" }, { 15, "GROWL" }, { 17, "TREMOR" }, { 19, "DIG" },
+      { 24, "SAND_ATTACK" }, { 31, "SLASH" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "DIG", "MIMIC",
@@ -691,10 +664,11 @@ return {
     },
   },
   DUGTRIO = {
-    start = { "SCRATCH" },
+    start = { "SCRATCH", "GROWL", "DIG" },
     learn = {
-      { 12, "ROCK_THROW" }, { 15, "GROWL" }, { 17, "TREMOR" }, { 24, "SAND_ATTACK" },
-      { 30, "BOULDER_BASH" }, { 36, "DIG" }, { 38, "SLASH" }, { 52, "EARTHQUAKE" },
+      { 12, "ROCK_THROW" }, { 15, "GROWL" }, { 17, "TREMOR" }, { 19, "DIG" },
+      { 24, "SAND_ATTACK" }, { 30, "BOULDER_BASH" }, { 35, "SLASH" },
+      { 47, "EARTHQUAKE" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE",
@@ -704,10 +678,10 @@ return {
     },
   },
   MEOWTH = {
-    start = { "SCRATCH", "TACKLE", "GROWL" },
+    start = { "SCRATCH", "GROWL", "TACKLE" },
     learn = {
-      { 13, "FURY_SWIPES" }, { 22, "BITE" }, { 24, "PAY_DAY" }, { 26, "SWIFT" },
-      { 28, "SCREECH" }, { 36, "SLASH" }, { 40, "BODY_SLAM" },
+      { 12, "BITE" }, { 17, "PAY_DAY" }, { 24, "SCREECH" }, { 26, "SWIFT" },
+      { 33, "FURY_SWIPES" }, { 40, "BODY_SLAM" }, { 44, "SLASH" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "PAY_DAY",
@@ -716,10 +690,10 @@ return {
     },
   },
   PERSIAN = {
-    start = { "SCRATCH", "TACKLE", "GROWL" },
+    start = { "SCRATCH", "GROWL", "BITE", "SCREECH" },
     learn = {
-      { 13, "FURY_SWIPES" }, { 22, "BITE" }, { 24, "PAY_DAY" }, { 26, "SWIFT" },
-      { 28, "SCREECH" }, { 38, "SLASH" }, { 42, "BODY_SLAM" },
+      { 12, "BITE" }, { 17, "PAY_DAY" }, { 24, "SCREECH" }, { 26, "SWIFT" },
+      { 37, "FURY_SWIPES" }, { 42, "BODY_SLAM" }, { 51, "SLASH" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
@@ -730,9 +704,8 @@ return {
   PSYDUCK = {
     start = { "SCRATCH", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 12, "CONFUSION" }, { 14, "FURY_SWIPES" },
-      { 24, "BUBBLEBEAM" }, { 28, "TAIL_WHIP" }, { 31, "DISABLE" }, { 36, "SLASH" },
-      { 54, "HYDRO_PUMP" },
+      { 10, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 28, "TAIL_WHIP" }, { 31, "DISABLE" },
+      { 36, "SLASH" }, { 36, "CONFUSION" }, { 43, "FURY_SWIPES" }, { 52, "HYDRO_PUMP" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -744,11 +717,10 @@ return {
     },
   },
   GOLDUCK = {
-    start = { "SCRATCH", "BUBBLE" },
+    start = { "SCRATCH", "TAIL_WHIP", "DISABLE", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 12, "CONFUSION" }, { 14, "FURY_SWIPES" },
-      { 24, "BUBBLEBEAM" }, { 28, "TAIL_WHIP" }, { 31, "DISABLE" }, { 38, "SLASH" },
-      { 56, "HYDRO_PUMP" },
+      { 10, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 28, "TAIL_WHIP" }, { 31, "DISABLE" },
+      { 38, "SLASH" }, { 39, "CONFUSION" }, { 48, "FURY_SWIPES" }, { 59, "HYDRO_PUMP" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -760,11 +732,11 @@ return {
     },
   },
   MANKEY = {
-    start = { "LOW_KICK", "LEER" },
+    start = { "LEER", "LOW_KICK" },
     learn = {
-      { 12, "ROCK_THROW" }, { 22, "DOUBLE_KICK" }, { 24, "KARATE_CHOP" },
-      { 26, "SEISMIC_TOSS" }, { 28, "FOCUS_ENERGY" }, { 30, "STOMP" },
-      { 42, "MANTIS_BLOW" }, { 46, "SUBMISSION" }, { 48, "THRASH" },
+      { 12, "ROCK_THROW" }, { 15, "KARATE_CHOP" }, { 22, "DOUBLE_KICK" },
+      { 27, "FOCUS_ENERGY" }, { 30, "STOMP" }, { 33, "SEISMIC_TOSS" }, { 39, "THRASH" },
+      { 42, "MANTIS_BLOW" }, { 46, "SUBMISSION" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -774,11 +746,11 @@ return {
     },
   },
   PRIMEAPE = {
-    start = { "LOW_KICK", "LEER" },
+    start = { "LEER", "KARATE_CHOP", "LOW_KICK" },
     learn = {
-      { 12, "ROCK_THROW" }, { 22, "DOUBLE_KICK" }, { 24, "KARATE_CHOP" },
-      { 26, "SEISMIC_TOSS" }, { 28, "FOCUS_ENERGY" }, { 32, "STOMP" },
-      { 44, "MANTIS_BLOW" }, { 48, "SUBMISSION" }, { 50, "THRASH" },
+      { 12, "ROCK_THROW" }, { 15, "KARATE_CHOP" }, { 22, "DOUBLE_KICK" },
+      { 27, "FOCUS_ENERGY" }, { 32, "STOMP" }, { 37, "SEISMIC_TOSS" },
+      { 44, "MANTIS_BLOW" }, { 46, "THRASH" }, { 48, "SUBMISSION" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -788,10 +760,10 @@ return {
     },
   },
   GROWLITHE = {
-    start = { "EMBER", "ROAR" },
+    start = { "BITE", "ROAR", "EMBER" },
     learn = {
-      { 22, "BITE" }, { 24, "LEER" }, { 36, "CINDER_RUSH" }, { 39, "AGILITY" },
-      { 40, "BOILOVER" }, { 41, "FLAMETHROWER" }, { 43, "TAKE_DOWN" },
+      { 23, "LEER" }, { 30, "TAKE_DOWN" }, { 36, "CINDER_RUSH" }, { 39, "AGILITY" },
+      { 40, "BOILOVER" }, { 50, "FLAMETHROWER" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "DIG",
@@ -801,11 +773,8 @@ return {
     },
   },
   ARCANINE = {
-    start = { "EMBER", "ROAR" },
-    learn = {
-      { 24, "BITE" }, { 26, "LEER" }, { 38, "CINDER_RUSH" }, { 41, "AGILITY" },
-      { 42, "BOILOVER" }, { 43, "FLAMETHROWER" }, { 45, "TAKE_DOWN" },
-    },
+    start = { "ROAR", "EMBER", "LEER", "TAKE_DOWN" },
+    learn = {},
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
       "RAGE", "EARTHQUAKE", "FISSURE", "DIG", "MIMIC", "DOUBLE_TEAM", "BIDE",
@@ -816,8 +785,8 @@ return {
   POLIWAG = {
     start = { "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 16, "HYPNOSIS" }, { 24, "BUBBLEBEAM" },
-      { 40, "BODY_SLAM" }, { 54, "HYDRO_PUMP" },
+      { 16, "HYPNOSIS" }, { 19, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 31, "BODY_SLAM" },
+      { 45, "HYDRO_PUMP" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -826,10 +795,10 @@ return {
     },
   },
   POLIWHIRL = {
-    start = { "BUBBLE" },
+    start = { "BUBBLE", "HYPNOSIS", "WATER_GUN" },
     learn = {
-      { 10, "WATER_GUN" }, { 16, "HYPNOSIS" }, { 24, "BUBBLEBEAM" },
-      { 42, "BODY_SLAM" }, { 56, "HYDRO_PUMP" },
+      { 16, "HYPNOSIS" }, { 19, "WATER_GUN" }, { 24, "BUBBLEBEAM" },
+      { 26, "DOUBLESLAP" }, { 33, "BODY_SLAM" }, { 49, "HYDRO_PUMP" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -839,12 +808,10 @@ return {
     },
   },
   POLIWRATH = {
-    start = { "BUBBLE" },
+    start = { "HYPNOSIS", "WATER_GUN", "DOUBLESLAP", "BODY_SLAM" },
     learn = {
-      { 12, "WATER_GUN" }, { 18, "HYPNOSIS" }, { 26, "BUBBLEBEAM" },
-      { 31, "LOW_KICK" }, { 33, "DOUBLESLAP" }, { 35, "DOUBLE_KICK" },
-      { 37, "KARATE_CHOP" }, { 44, "BODY_SLAM" }, { 48, "SUBMISSION" },
-      { 50, "TIDEBREAKER" }, { 58, "HYDRO_PUMP" },
+      { 16, "HYPNOSIS" }, { 19, "WATER_GUN" }, { 31, "LOW_KICK" }, { 35, "DOUBLE_KICK" },
+      { 37, "KARATE_CHOP" }, { 48, "SUBMISSION" }, { 50, "TIDEBREAKER" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -866,10 +833,10 @@ return {
     },
   },
   KADABRA = {
-    start = { "CONFUSION", "TELEPORT", "KINESIS" },
+    start = { "TELEPORT", "CONFUSION", "DISABLE", "KINESIS" },
     learn = {
-      { 17, "CONFUSION" }, { 22, "DISABLE" }, { 30, "PSYBEAM" }, { 33, "RECOVER" },
-      { 44, "REFLECT" }, { 46, "PSYCHIC_M" },
+      { 16, "CONFUSION" }, { 20, "DISABLE" }, { 27, "PSYBEAM" }, { 31, "RECOVER" },
+      { 38, "PSYCHIC_M" }, { 42, "REFLECT" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -880,10 +847,10 @@ return {
     },
   },
   ALAKAZAM = {
-    start = { "CONFUSION", "TELEPORT", "KINESIS" },
+    start = { "TELEPORT", "CONFUSION", "DISABLE", "KINESIS" },
     learn = {
-      { 19, "CONFUSION" }, { 24, "DISABLE" }, { 32, "PSYBEAM" }, { 35, "RECOVER" },
-      { 46, "REFLECT" }, { 48, "PSYCHIC_M" },
+      { 16, "CONFUSION" }, { 20, "DISABLE" }, { 27, "PSYBEAM" }, { 31, "RECOVER" },
+      { 38, "PSYCHIC_M" }, { 42, "REFLECT" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -894,10 +861,10 @@ return {
     },
   },
   MACHOP = {
-    start = { "LOW_KICK" },
+    start = { "KARATE_CHOP" },
     learn = {
-      { 12, "ROCK_THROW" }, { 22, "DOUBLE_KICK" }, { 24, "KARATE_CHOP" },
-      { 26, "LEER" }, { 28, "SEISMIC_TOSS" }, { 30, "STOMP" }, { 32, "FOCUS_ENERGY" },
+      { 12, "ROCK_THROW" }, { 20, "LOW_KICK" }, { 22, "DOUBLE_KICK" }, { 25, "LEER" },
+      { 30, "STOMP" }, { 32, "FOCUS_ENERGY" }, { 39, "SEISMIC_TOSS" },
       { 42, "MANTIS_BLOW" }, { 46, "SUBMISSION" },
     },
     machines = {
@@ -908,11 +875,11 @@ return {
     },
   },
   MACHOKE = {
-    start = { "LOW_KICK" },
+    start = { "KARATE_CHOP", "LOW_KICK", "LEER" },
     learn = {
-      { 12, "ROCK_THROW" }, { 22, "DOUBLE_KICK" }, { 24, "KARATE_CHOP" },
-      { 26, "LEER" }, { 28, "SEISMIC_TOSS" }, { 32, "STOMP" }, { 34, "FOCUS_ENERGY" },
-      { 44, "MANTIS_BLOW" }, { 48, "SUBMISSION" },
+      { 12, "ROCK_THROW" }, { 20, "LOW_KICK" }, { 22, "DOUBLE_KICK" }, { 25, "LEER" },
+      { 32, "STOMP" }, { 36, "FOCUS_ENERGY" }, { 44, "SEISMIC_TOSS" },
+      { 44, "MANTIS_BLOW" }, { 52, "SUBMISSION" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -923,11 +890,11 @@ return {
     },
   },
   MACHAMP = {
-    start = { "LOW_KICK" },
+    start = { "KARATE_CHOP", "LOW_KICK", "LEER" },
     learn = {
-      { 14, "ROCK_THROW" }, { 24, "DOUBLE_KICK" }, { 26, "KARATE_CHOP" },
-      { 28, "LEER" }, { 30, "SEISMIC_TOSS" }, { 34, "STOMP" }, { 36, "FOCUS_ENERGY" },
-      { 44, "MANTIS_BLOW" }, { 50, "SUBMISSION" },
+      { 14, "ROCK_THROW" }, { 20, "LOW_KICK" }, { 24, "DOUBLE_KICK" }, { 25, "LEER" },
+      { 34, "STOMP" }, { 36, "FOCUS_ENERGY" }, { 44, "SEISMIC_TOSS" },
+      { 44, "MANTIS_BLOW" }, { 52, "SUBMISSION" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -938,12 +905,11 @@ return {
     },
   },
   BELLSPROUT = {
-    start = { "ABSORB", "GROWTH" },
+    start = { "VINE_WHIP", "GROWTH", "ABSORB" },
     learn = {
-      { 8, "WRAP" }, { 10, "ACID" }, { 12, "VINE_WHIP" }, { 15, "POISONPOWDER" },
-      { 18, "SLEEP_POWDER" }, { 21, "STUN_SPORE" }, { 23, "SLAM" },
-      { 25, "MEGA_DRAIN" }, { 28, "RAZOR_LEAF" }, { 30, "SLUDGE" },
-      { 46, "SOLARBEAM" },
+      { 13, "WRAP" }, { 15, "POISONPOWDER" }, { 18, "SLEEP_POWDER" },
+      { 21, "STUN_SPORE" }, { 25, "MEGA_DRAIN" }, { 26, "ACID" }, { 30, "SLUDGE" },
+      { 33, "RAZOR_LEAF" }, { 42, "SLAM" }, { 46, "SOLARBEAM" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -952,12 +918,11 @@ return {
     },
   },
   WEEPINBELL = {
-    start = { "ABSORB", "GROWTH" },
+    start = { "VINE_WHIP", "GROWTH", "WRAP", "ABSORB" },
     learn = {
-      { 8, "WRAP" }, { 10, "ACID" }, { 12, "VINE_WHIP" }, { 15, "POISONPOWDER" },
-      { 18, "SLEEP_POWDER" }, { 21, "STUN_SPORE" }, { 25, "SLAM" },
-      { 27, "MEGA_DRAIN" }, { 30, "RAZOR_LEAF" }, { 32, "SLUDGE" },
-      { 48, "SOLARBEAM" },
+      { 13, "WRAP" }, { 15, "POISONPOWDER" }, { 18, "SLEEP_POWDER" },
+      { 23, "STUN_SPORE" }, { 27, "MEGA_DRAIN" }, { 29, "ACID" }, { 32, "SLUDGE" },
+      { 38, "RAZOR_LEAF" }, { 48, "SOLARBEAM" }, { 49, "SLAM" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -966,12 +931,9 @@ return {
     },
   },
   VICTREEBEL = {
-    start = { "ABSORB", "GROWTH" },
+    start = { "SLEEP_POWDER", "STUN_SPORE", "ACID", "RAZOR_LEAF" },
     learn = {
-      { 10, "WRAP" }, { 12, "ACID" }, { 14, "VINE_WHIP" }, { 17, "POISONPOWDER" },
-      { 20, "SLEEP_POWDER" }, { 23, "STUN_SPORE" }, { 27, "SLAM" },
-      { 29, "MEGA_DRAIN" }, { 32, "RAZOR_LEAF" }, { 34, "SLUDGE" },
-      { 50, "SOLARBEAM" },
+      { 13, "WRAP" }, { 15, "POISONPOWDER" }, { 18, "SLEEP_POWDER" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE",
@@ -980,11 +942,11 @@ return {
     },
   },
   TENTACOOL = {
-    start = { "BUBBLE" },
+    start = { "ACID", "BUBBLE" },
     learn = {
-      { 6, "POISON_STING" }, { 8, "CONSTRICT" }, { 10, "SUPERSONIC" }, { 12, "WRAP" },
-      { 14, "ACID" }, { 16, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 30, "SLUDGE" },
-      { 40, "SCREECH" }, { 54, "HYDRO_PUMP" },
+      { 7, "SUPERSONIC" }, { 13, "WRAP" }, { 18, "POISON_STING" }, { 22, "WATER_GUN" },
+      { 24, "BUBBLEBEAM" }, { 27, "CONSTRICT" }, { 30, "SLUDGE" }, { 40, "SCREECH" },
+      { 48, "HYDRO_PUMP" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM",
@@ -995,11 +957,11 @@ return {
     },
   },
   TENTACRUEL = {
-    start = { "BUBBLE" },
+    start = { "ACID", "SUPERSONIC", "WRAP", "BUBBLE" },
     learn = {
-      { 6, "POISON_STING" }, { 8, "CONSTRICT" }, { 10, "SUPERSONIC" }, { 12, "WRAP" },
-      { 14, "ACID" }, { 16, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 30, "SLUDGE" },
-      { 42, "SCREECH" }, { 56, "HYDRO_PUMP" },
+      { 7, "SUPERSONIC" }, { 13, "WRAP" }, { 18, "POISON_STING" }, { 22, "WATER_GUN" },
+      { 24, "BUBBLEBEAM" }, { 27, "CONSTRICT" }, { 30, "SLUDGE" }, { 43, "SCREECH" },
+      { 50, "HYDRO_PUMP" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM",
@@ -1013,8 +975,8 @@ return {
     start = { "TACKLE" },
     learn = {
       { 11, "DEFENSE_CURL" }, { 13, "ROCK_THROW" }, { 16, "TREMOR" }, { 26, "HARDEN" },
-      { 30, "BOULDER_BASH" }, { 34, "DIG" }, { 40, "SELFDESTRUCT" },
-      { 42, "ROCK_SLIDE" }, { 50, "EARTHQUAKE" }, { 52, "EXPLOSION" },
+      { 29, "DIG" }, { 30, "BOULDER_BASH" }, { 31, "EARTHQUAKE" },
+      { 40, "SELFDESTRUCT" }, { 42, "ROCK_SLIDE" }, { 52, "EXPLOSION" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1025,11 +987,11 @@ return {
     },
   },
   GRAVELER = {
-    start = { "TACKLE" },
+    start = { "TACKLE", "DEFENSE_CURL" },
     learn = {
-      { 11, "DEFENSE_CURL" }, { 13, "ROCK_THROW" }, { 16, "TREMOR" }, { 28, "HARDEN" },
-      { 30, "STOMP" }, { 32, "BOULDER_BASH" }, { 36, "DIG" }, { 42, "SELFDESTRUCT" },
-      { 44, "ROCK_SLIDE" }, { 52, "EARTHQUAKE" }, { 54, "EXPLOSION" },
+      { 11, "DEFENSE_CURL" }, { 13, "ROCK_THROW" }, { 16, "TREMOR" }, { 29, "HARDEN" },
+      { 30, "STOMP" }, { 32, "BOULDER_BASH" }, { 34, "DIG" }, { 36, "EARTHQUAKE" },
+      { 42, "SELFDESTRUCT" }, { 44, "ROCK_SLIDE" }, { 54, "EXPLOSION" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1040,12 +1002,11 @@ return {
     },
   },
   GOLEM = {
-    start = { "TACKLE" },
+    start = { "TACKLE", "DEFENSE_CURL" },
     learn = {
-      { 13, "DEFENSE_CURL" }, { 15, "ROCK_THROW" }, { 18, "TREMOR" }, { 30, "HARDEN" },
-      { 32, "STOMP" }, { 34, "BOULDER_BASH" }, { 38, "DIG" }, { 40, "SLASH" },
-      { 44, "SELFDESTRUCT" }, { 46, "ROCK_SLIDE" }, { 54, "EARTHQUAKE" },
-      { 56, "EXPLOSION" },
+      { 11, "DEFENSE_CURL" }, { 15, "ROCK_THROW" }, { 18, "TREMOR" }, { 29, "HARDEN" },
+      { 32, "STOMP" }, { 34, "BOULDER_BASH" }, { 34, "DIG" }, { 36, "EARTHQUAKE" },
+      { 40, "SLASH" }, { 44, "SELFDESTRUCT" }, { 46, "ROCK_SLIDE" }, { 56, "EXPLOSION" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1059,8 +1020,8 @@ return {
   PONYTA = {
     start = { "EMBER" },
     learn = {
-      { 18, "FIRE_SPIN" }, { 22, "DOUBLE_KICK" }, { 28, "STOMP" }, { 30, "TAIL_WHIP" },
-      { 35, "GROWL" }, { 37, "CINDER_RUSH" }, { 40, "TAKE_DOWN" }, { 41, "BOILOVER" },
+      { 18, "FIRE_SPIN" }, { 22, "DOUBLE_KICK" }, { 30, "TAIL_WHIP" }, { 32, "STOMP" },
+      { 35, "GROWL" }, { 37, "CINDER_RUSH" }, { 41, "BOILOVER" }, { 43, "TAKE_DOWN" },
       { 48, "AGILITY" },
     },
     machines = {
@@ -1070,11 +1031,11 @@ return {
     },
   },
   RAPIDASH = {
-    start = { "EMBER" },
+    start = { "EMBER", "TAIL_WHIP", "STOMP", "GROWL" },
     learn = {
-      { 18, "FIRE_SPIN" }, { 22, "DOUBLE_KICK" }, { 28, "STOMP" }, { 30, "TAIL_WHIP" },
-      { 35, "GROWL" }, { 37, "CINDER_RUSH" }, { 40, "TAKE_DOWN" }, { 42, "BOILOVER" },
-      { 50, "AGILITY" },
+      { 18, "FIRE_SPIN" }, { 22, "DOUBLE_KICK" }, { 30, "TAIL_WHIP" }, { 32, "STOMP" },
+      { 35, "GROWL" }, { 37, "CINDER_RUSH" }, { 42, "BOILOVER" }, { 47, "TAKE_DOWN" },
+      { 55, "AGILITY" },
     },
     machines = {
       "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN",
@@ -1084,11 +1045,10 @@ return {
     },
   },
   SLOWPOKE = {
-    start = { "BUBBLE" },
+    start = { "CONFUSION", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 12, "CONFUSION" }, { 18, "DISABLE" },
-      { 24, "BUBBLEBEAM" }, { 27, "GROWL" }, { 29, "PSYBEAM" }, { 40, "AMNESIA" },
-      { 44, "PSYCHIC_M" }, { 54, "HYDRO_PUMP" },
+      { 10, "WATER_GUN" }, { 18, "DISABLE" }, { 24, "BUBBLEBEAM" }, { 27, "GROWL" },
+      { 29, "PSYBEAM" }, { 40, "AMNESIA" }, { 48, "PSYCHIC_M" }, { 54, "HYDRO_PUMP" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1098,12 +1058,11 @@ return {
     },
   },
   SLOWBRO = {
-    start = { "BUBBLE" },
+    start = { "CONFUSION", "DISABLE", "HEADBUTT", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 12, "CONFUSION" }, { 18, "DISABLE" },
-      { 24, "BUBBLEBEAM" }, { 27, "GROWL" }, { 29, "PSYBEAM" }, { 38, "HEADBUTT" },
-      { 40, "WITHDRAW" }, { 42, "AMNESIA" }, { 46, "PSYCHIC_M" },
-      { 50, "TIDEBREAKER" }, { 56, "HYDRO_PUMP" },
+      { 10, "WATER_GUN" }, { 18, "DISABLE" }, { 22, "HEADBUTT" }, { 24, "BUBBLEBEAM" },
+      { 27, "GROWL" }, { 29, "PSYBEAM" }, { 37, "WITHDRAW" }, { 44, "AMNESIA" },
+      { 50, "TIDEBREAKER" }, { 55, "PSYCHIC_M" }, { 56, "HYDRO_PUMP" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1118,9 +1077,9 @@ return {
   MAGNEMITE = {
     start = { "TACKLE", "THUNDERSHOCK" },
     learn = {
-      { 13, "SONICBOOM" }, { 22, "SWIFT" }, { 28, "STATIC_BURST" },
-      { 30, "SUPERSONIC" }, { 35, "THUNDER_WAVE" }, { 44, "THUNDERBOLT" },
-      { 47, "SCREECH" }, { 54, "THUNDER" },
+      { 21, "SONICBOOM" }, { 28, "STATIC_BURST" }, { 29, "SUPERSONIC" },
+      { 35, "THUNDER_WAVE" }, { 41, "SWIFT" }, { 44, "THUNDERBOLT" }, { 47, "SCREECH" },
+      { 54, "THUNDER" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "THUNDERBOLT",
@@ -1130,11 +1089,11 @@ return {
     },
   },
   MAGNETON = {
-    start = { "TACKLE", "THUNDERSHOCK" },
+    start = { "TACKLE", "SONICBOOM", "THUNDERSHOCK" },
     learn = {
-      { 13, "SONICBOOM" }, { 22, "SWIFT" }, { 28, "STATIC_BURST" },
-      { 30, "SUPERSONIC" }, { 37, "THUNDER_WAVE" }, { 46, "THUNDERBOLT" },
-      { 49, "SCREECH" }, { 56, "THUNDER" },
+      { 21, "SONICBOOM" }, { 28, "STATIC_BURST" }, { 29, "SUPERSONIC" },
+      { 38, "THUNDER_WAVE" }, { 46, "SWIFT" }, { 46, "THUNDERBOLT" }, { 54, "SCREECH" },
+      { 56, "THUNDER" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE",
@@ -1146,10 +1105,9 @@ return {
   FARFETCHD = {
     start = { "PECK", "SAND_ATTACK" },
     learn = {
-      { 7, "LEER" }, { 13, "FURY_ATTACK" }, { 20, "JETSTREAM" }, { 22, "WING_ATTACK" },
-      { 24, "SWORDS_DANCE" }, { 26, "SCYTHE_RUSH" }, { 31, "AGILITY" },
-      { 34, "DRILL_PECK" }, { 36, "SLASH" }, { 38, "RAZOR_WIND" },
-      { 56, "SKY_ATTACK" },
+      { 7, "LEER" }, { 15, "FURY_ATTACK" }, { 20, "JETSTREAM" }, { 22, "WING_ATTACK" },
+      { 23, "SWORDS_DANCE" }, { 26, "SCYTHE_RUSH" }, { 30, "RAZOR_WIND" },
+      { 31, "AGILITY" }, { 34, "DRILL_PECK" }, { 39, "SLASH" }, { 56, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1161,8 +1119,8 @@ return {
   DODUO = {
     start = { "PECK", "TACKLE" },
     learn = {
-      { 12, "RAGE" }, { 14, "FURY_ATTACK" }, { 20, "GROWL" }, { 22, "DOUBLE_KICK" },
-      { 30, "TRI_ATTACK" }, { 34, "DRILL_PECK" }, { 40, "BODY_SLAM" },
+      { 20, "GROWL" }, { 22, "DOUBLE_KICK" }, { 24, "FURY_ATTACK" },
+      { 30, "DRILL_PECK" }, { 36, "RAGE" }, { 40, "TRI_ATTACK" }, { 40, "BODY_SLAM" },
       { 44, "AGILITY" }, { 56, "SKY_ATTACK" },
     },
     machines = {
@@ -1172,11 +1130,11 @@ return {
     },
   },
   DODRIO = {
-    start = { "PECK", "TACKLE" },
+    start = { "PECK", "GROWL", "FURY_ATTACK", "TACKLE" },
     learn = {
-      { 12, "RAGE" }, { 14, "FURY_ATTACK" }, { 20, "GROWL" }, { 22, "DOUBLE_KICK" },
-      { 30, "TRI_ATTACK" }, { 36, "DRILL_PECK" }, { 42, "BODY_SLAM" },
-      { 46, "AGILITY" }, { 58, "SKY_ATTACK" },
+      { 20, "GROWL" }, { 22, "DOUBLE_KICK" }, { 24, "FURY_ATTACK" },
+      { 30, "DRILL_PECK" }, { 39, "RAGE" }, { 42, "BODY_SLAM" }, { 45, "TRI_ATTACK" },
+      { 51, "AGILITY" }, { 58, "SKY_ATTACK" },
     },
     machines = {
       "WHIRLWIND", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1185,11 +1143,10 @@ return {
     },
   },
   SEEL = {
-    start = { "BUBBLE" },
+    start = { "HEADBUTT", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 28, "AURORA_BEAM" },
-      { 30, "GROWL" }, { 32, "HEADBUTT" }, { 40, "REST" }, { 42, "ICE_BEAM" },
-      { 44, "TAKE_DOWN" }, { 54, "HYDRO_PUMP" },
+      { 10, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 30, "GROWL" }, { 35, "AURORA_BEAM" },
+      { 40, "REST" }, { 45, "TAKE_DOWN" }, { 50, "ICE_BEAM" }, { 54, "HYDRO_PUMP" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1199,11 +1156,11 @@ return {
     },
   },
   DEWGONG = {
-    start = { "BUBBLE" },
+    start = { "HEADBUTT", "GROWL", "AURORA_BEAM", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 28, "AURORA_BEAM" },
-      { 30, "GROWL" }, { 32, "HEADBUTT" }, { 42, "REST" }, { 44, "ICE_BEAM" },
-      { 46, "TAKE_DOWN" }, { 56, "BLIZZARD" }, { 58, "HYDRO_PUMP" },
+      { 10, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 30, "GROWL" }, { 35, "AURORA_BEAM" },
+      { 44, "REST" }, { 50, "TAKE_DOWN" }, { 56, "ICE_BEAM" }, { 58, "BLIZZARD" },
+      { 58, "HYDRO_PUMP" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1216,8 +1173,8 @@ return {
   GRIMER = {
     start = { "POUND" },
     learn = {
-      { 6, "SMOG" }, { 13, "DOUBLESLAP" }, { 30, "POISON_GAS" }, { 32, "SLUDGE" },
-      { 34, "GRIME_SLAM" }, { 36, "MINIMIZE" }, { 38, "MEGA_PUNCH" }, { 42, "HARDEN" },
+      { 6, "SMOG" }, { 13, "DOUBLESLAP" }, { 30, "POISON_GAS" }, { 33, "MINIMIZE" },
+      { 37, "SLUDGE" }, { 38, "MEGA_PUNCH" }, { 39, "GRIME_SLAM" }, { 42, "HARDEN" },
       { 48, "SCREECH" }, { 55, "ACID_ARMOR" },
     },
     machines = {
@@ -1228,11 +1185,11 @@ return {
     },
   },
   MUK = {
-    start = { "POUND" },
+    start = { "POUND", "POISON_GAS" },
     learn = {
-      { 6, "SMOG" }, { 13, "DOUBLESLAP" }, { 30, "POISON_GAS" }, { 32, "SLUDGE" },
-      { 34, "GRIME_SLAM" }, { 36, "MINIMIZE" }, { 38, "MEGA_PUNCH" }, { 44, "HARDEN" },
-      { 50, "SCREECH" }, { 57, "ACID_ARMOR" },
+      { 6, "SMOG" }, { 13, "DOUBLESLAP" }, { 30, "POISON_GAS" }, { 33, "MINIMIZE" },
+      { 37, "SLUDGE" }, { 38, "MEGA_PUNCH" }, { 41, "GRIME_SLAM" }, { 45, "HARDEN" },
+      { 53, "SCREECH" }, { 60, "ACID_ARMOR" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1247,8 +1204,8 @@ return {
   SHELLDER = {
     start = { "TACKLE", "WITHDRAW" },
     learn = {
-      { 18, "CLAMP" }, { 28, "AURORA_BEAM" }, { 30, "HEADBUTT" }, { 39, "LEER" },
-      { 41, "ICE_BEAM" },
+      { 23, "CLAMP" }, { 30, "AURORA_BEAM" }, { 30, "HEADBUTT" }, { 39, "LEER" },
+      { 50, "ICE_BEAM" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1258,11 +1215,8 @@ return {
     },
   },
   CLOYSTER = {
-    start = { "TACKLE", "WITHDRAW" },
-    learn = {
-      { 20, "CLAMP" }, { 30, "AURORA_BEAM" }, { 32, "SPIKE_CANNON" },
-      { 34, "HEADBUTT" }, { 41, "LEER" }, { 43, "ICE_BEAM" },
-    },
+    start = { "WITHDRAW", "CLAMP", "AURORA_BEAM" },
+    learn = { { 50, "SPIKE_CANNON" } },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
       "ICE_BEAM", "BLIZZARD", "HYPER_BEAM", "RAGE", "MIMIC", "DOUBLE_TEAM", "REFLECT",
@@ -1271,10 +1225,10 @@ return {
     },
   },
   GASTLY = {
-    start = { "LICK", "CONFUSE_RAY" },
+    start = { "LICK", "CONFUSE_RAY", "NIGHT_SHADE" },
     learn = {
-      { 6, "SMOG" }, { 8, "ACID" }, { 14, "NIGHT_SHADE" }, { 27, "HYPNOSIS" },
-      { 30, "SLUDGE" }, { 32, "HAUNT" }, { 36, "DREAM_EATER" },
+      { 6, "SMOG" }, { 8, "ACID" }, { 27, "HYPNOSIS" }, { 30, "SLUDGE" },
+      { 32, "HAUNT" }, { 35, "DREAM_EATER" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -1285,10 +1239,10 @@ return {
     },
   },
   HAUNTER = {
-    start = { "LICK", "CONFUSE_RAY" },
+    start = { "LICK", "CONFUSE_RAY", "NIGHT_SHADE" },
     learn = {
-      { 6, "SMOG" }, { 8, "ACID" }, { 14, "NIGHT_SHADE" }, { 28, "DREAD_GAZE" },
-      { 30, "HYPNOSIS" }, { 32, "SLUDGE" }, { 34, "HAUNT" }, { 38, "DREAM_EATER" },
+      { 6, "SMOG" }, { 8, "ACID" }, { 28, "DREAD_GAZE" }, { 29, "HYPNOSIS" },
+      { 32, "SLUDGE" }, { 34, "HAUNT" }, { 38, "DREAM_EATER" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1300,10 +1254,10 @@ return {
     },
   },
   GENGAR = {
-    start = { "LICK", "CONFUSE_RAY" },
+    start = { "LICK", "CONFUSE_RAY", "NIGHT_SHADE" },
     learn = {
-      { 8, "SMOG" }, { 10, "ACID" }, { 16, "NIGHT_SHADE" }, { 30, "DREAD_GAZE" },
-      { 32, "HYPNOSIS" }, { 34, "SLUDGE" }, { 36, "HAUNT" }, { 40, "DREAM_EATER" },
+      { 8, "SMOG" }, { 10, "ACID" }, { 29, "HYPNOSIS" }, { 30, "DREAD_GAZE" },
+      { 34, "SLUDGE" }, { 36, "HAUNT" }, { 38, "DREAM_EATER" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1319,9 +1273,9 @@ return {
   ONIX = {
     start = { "TACKLE", "SCREECH" },
     learn = {
-      { 8, "BIND" }, { 12, "RAGE" }, { 14, "ROCK_THROW" }, { 16, "TREMOR" },
-      { 22, "SLAM" }, { 30, "BOULDER_BASH" }, { 34, "DIG" }, { 42, "ROCK_SLIDE" },
-      { 44, "HARDEN" }, { 50, "EARTHQUAKE" },
+      { 14, "ROCK_THROW" }, { 15, "BIND" }, { 16, "TREMOR" }, { 25, "RAGE" },
+      { 30, "BOULDER_BASH" }, { 33, "SLAM" }, { 34, "DIG" }, { 42, "ROCK_SLIDE" },
+      { 43, "HARDEN" }, { 50, "EARTHQUAKE" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE",
@@ -1333,8 +1287,8 @@ return {
   DROWZEE = {
     start = { "POUND", "HYPNOSIS" },
     learn = {
-      { 12, "DISABLE" }, { 14, "CONFUSION" }, { 28, "PSYBEAM" }, { 37, "MEDITATE" },
-      { 44, "PSYCHIC_M" },
+      { 12, "DISABLE" }, { 14, "CONFUSION" }, { 28, "PSYBEAM" }, { 32, "PSYCHIC_M" },
+      { 37, "MEDITATE" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1344,10 +1298,10 @@ return {
     },
   },
   HYPNO = {
-    start = { "POUND", "HYPNOSIS" },
+    start = { "POUND", "HYPNOSIS", "DISABLE" },
     learn = {
-      { 12, "DISABLE" }, { 14, "CONFUSION" }, { 30, "PSYBEAM" }, { 39, "MEDITATE" },
-      { 46, "PSYCHIC_M" },
+      { 12, "DISABLE" }, { 14, "CONFUSION" }, { 30, "PSYBEAM" }, { 37, "PSYCHIC_M" },
+      { 43, "MEDITATE" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1360,8 +1314,8 @@ return {
   KRABBY = {
     start = { "BUBBLE", "LEER" },
     learn = {
-      { 10, "WATER_GUN" }, { 22, "VICEGRIP" }, { 30, "PINCER_SNAP" },
-      { 34, "CRABHAMMER" }, { 36, "SLASH" }, { 40, "HARDEN" }, { 56, "GUILLOTINE" },
+      { 10, "WATER_GUN" }, { 20, "VICEGRIP" }, { 30, "PINCER_SNAP" },
+      { 35, "CRABHAMMER" }, { 36, "SLASH" }, { 40, "HARDEN" }, { 56, "GUILLOTINE" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM",
@@ -1371,10 +1325,10 @@ return {
     },
   },
   KINGLER = {
-    start = { "BUBBLE", "LEER" },
+    start = { "BUBBLE", "LEER", "VICEGRIP" },
     learn = {
-      { 10, "WATER_GUN" }, { 22, "VICEGRIP" }, { 30, "STOMP" }, { 32, "PINCER_SNAP" },
-      { 36, "CRABHAMMER" }, { 38, "SLASH" }, { 42, "HARDEN" }, { 50, "TIDEBREAKER" },
+      { 10, "WATER_GUN" }, { 20, "VICEGRIP" }, { 32, "PINCER_SNAP" }, { 34, "STOMP" },
+      { 38, "SLASH" }, { 42, "CRABHAMMER" }, { 49, "HARDEN" }, { 50, "TIDEBREAKER" },
       { 58, "GUILLOTINE" },
     },
     machines = {
@@ -1386,11 +1340,11 @@ return {
     },
   },
   VOLTORB = {
-    start = { "TACKLE", "THUNDERSHOCK", "SCREECH" },
+    start = { "TACKLE", "SCREECH", "THUNDERSHOCK" },
     learn = {
-      { 13, "SONICBOOM" }, { 22, "SWIFT" }, { 28, "STATIC_BURST" },
-      { 30, "LIGHT_SCREEN" }, { 40, "SELFDESTRUCT" }, { 44, "THUNDERBOLT" },
-      { 50, "EXPLOSION" }, { 54, "THUNDER" },
+      { 17, "SONICBOOM" }, { 28, "STATIC_BURST" }, { 29, "LIGHT_SCREEN" },
+      { 36, "SWIFT" }, { 40, "SELFDESTRUCT" }, { 43, "EXPLOSION" },
+      { 44, "THUNDERBOLT" }, { 54, "THUNDER" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "THUNDERBOLT",
@@ -1400,11 +1354,11 @@ return {
     },
   },
   ELECTRODE = {
-    start = { "TACKLE", "THUNDERSHOCK", "SCREECH" },
+    start = { "TACKLE", "SCREECH", "SONICBOOM", "THUNDERSHOCK" },
     learn = {
-      { 13, "SONICBOOM" }, { 22, "SWIFT" }, { 28, "STATIC_BURST" },
-      { 30, "LIGHT_SCREEN" }, { 42, "SELFDESTRUCT" }, { 46, "THUNDERBOLT" },
-      { 52, "EXPLOSION" }, { 56, "THUNDER" },
+      { 17, "SONICBOOM" }, { 28, "STATIC_BURST" }, { 29, "LIGHT_SCREEN" },
+      { 40, "SWIFT" }, { 42, "SELFDESTRUCT" }, { 46, "THUNDERBOLT" },
+      { 50, "EXPLOSION" }, { 56, "THUNDER" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE",
@@ -1416,9 +1370,9 @@ return {
   EXEGGCUTE = {
     start = { "BARRAGE", "HYPNOSIS" },
     learn = {
-      { 4, "ABSORB" }, { 12, "CONFUSION" }, { 24, "MEGA_DRAIN" }, { 26, "REFLECT" },
+      { 4, "ABSORB" }, { 12, "CONFUSION" }, { 24, "MEGA_DRAIN" }, { 25, "REFLECT" },
       { 28, "LEECH_SEED" }, { 30, "PSYBEAM" }, { 32, "STUN_SPORE" },
-      { 37, "POISONPOWDER" }, { 44, "PSYCHIC_M" }, { 46, "SOLARBEAM" },
+      { 37, "POISONPOWDER" }, { 42, "SOLARBEAM" }, { 44, "PSYCHIC_M" },
       { 48, "SLEEP_POWDER" },
     },
     machines = {
@@ -1430,12 +1384,7 @@ return {
   },
   EXEGGUTOR = {
     start = { "BARRAGE", "HYPNOSIS" },
-    learn = {
-      { 6, "ABSORB" }, { 14, "CONFUSION" }, { 26, "MEGA_DRAIN" }, { 28, "REFLECT" },
-      { 30, "LEECH_SEED" }, { 32, "STOMP" }, { 34, "PSYBEAM" }, { 36, "STUN_SPORE" },
-      { 39, "POISONPOWDER" }, { 46, "PSYCHIC_M" }, { 48, "SOLARBEAM" },
-      { 50, "SLEEP_POWDER" },
-    },
+    learn = { { 28, "STOMP" } },
     machines = {
       "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
       "HYPER_BEAM", "RAGE", "MEGA_DRAIN", "SOLARBEAM", "EARTHQUAKE", "FISSURE",
@@ -1448,8 +1397,8 @@ return {
   CUBONE = {
     start = { "BONE_CLUB", "GROWL" },
     learn = {
-      { 12, "RAGE" }, { 16, "TREMOR" }, { 25, "LEER" }, { 30, "HEADBUTT" },
-      { 32, "BONEMERANG" }, { 34, "FOCUS_ENERGY" }, { 36, "DIG" }, { 46, "THRASH" },
+      { 16, "TREMOR" }, { 25, "LEER" }, { 30, "HEADBUTT" }, { 31, "FOCUS_ENERGY" },
+      { 36, "DIG" }, { 38, "THRASH" }, { 43, "BONEMERANG" }, { 46, "RAGE" },
       { 50, "EARTHQUAKE" },
     },
     machines = {
@@ -1461,11 +1410,11 @@ return {
     },
   },
   MAROWAK = {
-    start = { "BONE_CLUB", "GROWL" },
+    start = { "BONE_CLUB", "GROWL", "LEER", "FOCUS_ENERGY" },
     learn = {
-      { 12, "RAGE" }, { 16, "TREMOR" }, { 25, "LEER" }, { 32, "HEADBUTT" },
-      { 34, "BONEMERANG" }, { 36, "FOCUS_ENERGY" }, { 38, "DIG" }, { 48, "THRASH" },
-      { 52, "EARTHQUAKE" },
+      { 16, "TREMOR" }, { 25, "LEER" }, { 32, "HEADBUTT" }, { 33, "FOCUS_ENERGY" },
+      { 38, "DIG" }, { 41, "THRASH" }, { 48, "BONEMERANG" }, { 52, "EARTHQUAKE" },
+      { 55, "RAGE" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1476,12 +1425,12 @@ return {
     },
   },
   HITMONLEE = {
-    start = { "LOW_KICK", "MEDITATE" },
+    start = { "DOUBLE_KICK", "MEDITATE", "LOW_KICK" },
     learn = {
-      { 10, "ROLLING_KICK" }, { 22, "DOUBLE_KICK" }, { 24, "JUMP_KICK" },
-      { 26, "KARATE_CHOP" }, { 28, "STOMP" }, { 38, "HI_JUMP_KICK" },
-      { 42, "MANTIS_BLOW" }, { 43, "FOCUS_ENERGY" }, { 46, "SUBMISSION" },
-      { 50, "MEGA_KICK" }, { 53, "HAMMER_KICK" },
+      { 26, "KARATE_CHOP" }, { 28, "STOMP" }, { 33, "ROLLING_KICK" },
+      { 38, "JUMP_KICK" }, { 42, "MANTIS_BLOW" }, { 43, "FOCUS_ENERGY" },
+      { 46, "SUBMISSION" }, { 48, "HI_JUMP_KICK" }, { 53, "MEGA_KICK" },
+      { 53, "HAMMER_KICK" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1491,11 +1440,11 @@ return {
     },
   },
   HITMONCHAN = {
-    start = { "LOW_KICK", "AGILITY" },
+    start = { "COMET_PUNCH", "AGILITY", "LOW_KICK" },
     learn = {
-      { 13, "COMET_PUNCH" }, { 22, "KARATE_CHOP" }, { 28, "COUNTER" },
-      { 34, "FIRE_PUNCH" }, { 36, "ICE_PUNCH" }, { 38, "THUNDERPUNCH" },
-      { 40, "MEGA_PUNCH" }, { 42, "MANTIS_BLOW" }, { 46, "SUBMISSION" },
+      { 22, "KARATE_CHOP" }, { 33, "FIRE_PUNCH" }, { 38, "ICE_PUNCH" },
+      { 42, "MANTIS_BLOW" }, { 43, "THUNDERPUNCH" }, { 46, "SUBMISSION" },
+      { 48, "MEGA_PUNCH" }, { 53, "COUNTER" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1505,10 +1454,10 @@ return {
     },
   },
   LICKITUNG = {
-    start = { "TACKLE" },
+    start = { "WRAP", "TACKLE" },
     learn = {
-      { 8, "WRAP" }, { 22, "SLAM" }, { 24, "SWIFT" }, { 26, "DOUBLE_KICK" },
-      { 28, "STOMP" }, { 30, "HEADBUTT" }, { 40, "BODY_SLAM" },
+      { 7, "STOMP" }, { 24, "SWIFT" }, { 26, "DOUBLE_KICK" }, { 30, "HEADBUTT" },
+      { 31, "SLAM" }, { 40, "BODY_SLAM" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1520,10 +1469,10 @@ return {
     },
   },
   KOFFING = {
-    start = { "TACKLE" },
+    start = { "TACKLE", "SMOG" },
     learn = {
-      { 6, "SMOG" }, { 8, "ACID" }, { 30, "SLUDGE" }, { 37, "SMOKESCREEN" },
-      { 40, "SELFDESTRUCT" }, { 45, "HAZE" }, { 50, "EXPLOSION" },
+      { 8, "ACID" }, { 32, "SLUDGE" }, { 37, "SMOKESCREEN" }, { 40, "SELFDESTRUCT" },
+      { 45, "HAZE" }, { 48, "EXPLOSION" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MIMIC", "DOUBLE_TEAM",
@@ -1532,10 +1481,10 @@ return {
     },
   },
   WEEZING = {
-    start = { "TACKLE" },
+    start = { "TACKLE", "SMOG", "SLUDGE" },
     learn = {
-      { 6, "SMOG" }, { 8, "ACID" }, { 30, "SLUDGE" }, { 39, "SMOKESCREEN" },
-      { 42, "SELFDESTRUCT" }, { 47, "HAZE" }, { 52, "EXPLOSION" },
+      { 8, "ACID" }, { 32, "SLUDGE" }, { 39, "SMOKESCREEN" }, { 43, "SELFDESTRUCT" },
+      { 49, "HAZE" }, { 53, "EXPLOSION" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1546,11 +1495,11 @@ return {
     },
   },
   RHYHORN = {
-    start = { "ROCK_THROW" },
+    start = { "HORN_ATTACK", "ROCK_THROW" },
     learn = {
-      { 13, "FURY_ATTACK" }, { 16, "TREMOR" }, { 28, "STOMP" }, { 30, "BOULDER_BASH" },
-      { 34, "DIG" }, { 36, "HORN_ATTACK" }, { 38, "TAIL_WHIP" }, { 40, "TAKE_DOWN" },
-      { 42, "ROCK_SLIDE" }, { 50, "LEER" }, { 52, "EARTHQUAKE" }, { 56, "HORN_DRILL" },
+      { 16, "TREMOR" }, { 30, "STOMP" }, { 30, "BOULDER_BASH" }, { 34, "DIG" },
+      { 35, "TAIL_WHIP" }, { 40, "FURY_ATTACK" }, { 42, "ROCK_SLIDE" }, { 50, "LEER" },
+      { 52, "EARTHQUAKE" }, { 55, "TAKE_DOWN" }, { 56, "HORN_DRILL" },
     },
     machines = {
       "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN",
@@ -1560,11 +1509,11 @@ return {
     },
   },
   RHYDON = {
-    start = { "ROCK_THROW" },
+    start = { "HORN_ATTACK", "STOMP", "TAIL_WHIP", "FURY_ATTACK" },
     learn = {
-      { 13, "FURY_ATTACK" }, { 16, "TREMOR" }, { 28, "STOMP" }, { 30, "BOULDER_BASH" },
-      { 34, "DIG" }, { 36, "HORN_ATTACK" }, { 38, "TAIL_WHIP" }, { 40, "TAKE_DOWN" },
-      { 42, "ROCK_SLIDE" }, { 52, "LEER" }, { 54, "EARTHQUAKE" }, { 58, "HORN_DRILL" },
+      { 16, "TREMOR" }, { 30, "STOMP" }, { 30, "BOULDER_BASH" }, { 34, "DIG" },
+      { 35, "TAIL_WHIP" }, { 40, "FURY_ATTACK" }, { 42, "ROCK_SLIDE" },
+      { 54, "EARTHQUAKE" }, { 55, "LEER" }, { 58, "HORN_DRILL" }, { 64, "TAKE_DOWN" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM",
@@ -1577,11 +1526,10 @@ return {
     },
   },
   CHANSEY = {
-    start = { "POUND" },
+    start = { "POUND", "DOUBLESLAP" },
     learn = {
-      { 13, "DOUBLESLAP" }, { 22, "SWIFT" }, { 24, "SING" }, { 30, "GROWL" },
-      { 36, "EGG_BOMB" }, { 38, "MINIMIZE" }, { 44, "DEFENSE_CURL" },
-      { 52, "DOUBLE_EDGE" },
+      { 22, "SWIFT" }, { 24, "SING" }, { 30, "GROWL" }, { 36, "EGG_BOMB" },
+      { 38, "MINIMIZE" }, { 44, "DEFENSE_CURL" }, { 54, "DOUBLE_EDGE" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1593,11 +1541,10 @@ return {
     },
   },
   TANGELA = {
-    start = { "ABSORB" },
+    start = { "CONSTRICT", "BIND", "ABSORB" },
     learn = {
-      { 6, "CONSTRICT" }, { 8, "BIND" }, { 22, "SLAM" }, { 24, "MEGA_DRAIN" },
-      { 32, "POISONPOWDER" }, { 36, "STUN_SPORE" }, { 39, "SLEEP_POWDER" },
-      { 46, "SOLARBEAM" }, { 49, "GROWTH" },
+      { 24, "MEGA_DRAIN" }, { 32, "POISONPOWDER" }, { 36, "STUN_SPORE" },
+      { 39, "SLEEP_POWDER" }, { 45, "SLAM" }, { 46, "SOLARBEAM" }, { 49, "GROWTH" },
     },
     machines = {
       "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE", "MEGA_DRAIN",
@@ -1606,11 +1553,10 @@ return {
     },
   },
   KANGASKHAN = {
-    start = { "TACKLE" },
+    start = { "COMET_PUNCH", "RAGE", "TACKLE" },
     learn = {
-      { 12, "RAGE" }, { 14, "COMET_PUNCH" }, { 22, "BITE" }, { 24, "DOUBLE_KICK" },
-      { 26, "DIZZY_PUNCH" }, { 30, "HEADBUTT" }, { 32, "TAIL_WHIP" },
-      { 34, "MEGA_PUNCH" }, { 40, "BODY_SLAM" }, { 42, "LEER" },
+      { 24, "DOUBLE_KICK" }, { 26, "BITE" }, { 30, "HEADBUTT" }, { 31, "TAIL_WHIP" },
+      { 36, "MEGA_PUNCH" }, { 40, "BODY_SLAM" }, { 41, "LEER" }, { 46, "DIZZY_PUNCH" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1625,10 +1571,9 @@ return {
   HORSEA = {
     start = { "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 19, "SMOKESCREEN" }, { 24, "LEER" },
-      { 26, "DRAGON_RAGE" }, { 28, "BUBBLEBEAM" }, { 37, "AGILITY" },
-      { 40, "ICE_BEAM" }, { 46, "CYCLONE" }, { 48, "WYRM_BREATH" },
-      { 54, "HYDRO_PUMP" },
+      { 10, "WATER_GUN" }, { 19, "SMOKESCREEN" }, { 24, "LEER" }, { 26, "DRAGON_RAGE" },
+      { 28, "BUBBLEBEAM" }, { 37, "AGILITY" }, { 40, "ICE_BEAM" }, { 45, "HYDRO_PUMP" },
+      { 46, "CYCLONE" }, { 48, "WYRM_BREATH" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1638,12 +1583,11 @@ return {
     },
   },
   SEADRA = {
-    start = { "BUBBLE" },
+    start = { "BUBBLE", "SMOKESCREEN" },
     learn = {
-      { 10, "WATER_GUN" }, { 19, "SMOKESCREEN" }, { 24, "LEER" },
-      { 26, "DRAGON_RAGE" }, { 28, "BUBBLEBEAM" }, { 39, "AGILITY" },
-      { 42, "ICE_BEAM" }, { 48, "CYCLONE" }, { 50, "WYRM_BREATH" },
-      { 56, "HYDRO_PUMP" },
+      { 10, "WATER_GUN" }, { 19, "SMOKESCREEN" }, { 24, "LEER" }, { 26, "DRAGON_RAGE" },
+      { 28, "BUBBLEBEAM" }, { 41, "AGILITY" }, { 42, "ICE_BEAM" }, { 48, "CYCLONE" },
+      { 50, "WYRM_BREATH" }, { 52, "HYDRO_PUMP" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM",
@@ -1656,8 +1600,8 @@ return {
   GOLDEEN = {
     start = { "PECK", "TAIL_WHIP" },
     learn = {
-      { 13, "FURY_ATTACK" }, { 24, "BUBBLEBEAM" }, { 34, "HORN_ATTACK" },
-      { 36, "WATERFALL" }, { 54, "AGILITY" }, { 56, "HORN_DRILL" },
+      { 24, "BUBBLEBEAM" }, { 24, "HORN_ATTACK" }, { 30, "FURY_ATTACK" },
+      { 37, "WATERFALL" }, { 54, "AGILITY" }, { 56, "HORN_DRILL" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1669,8 +1613,8 @@ return {
   SEAKING = {
     start = { "PECK", "TAIL_WHIP" },
     learn = {
-      { 13, "FURY_ATTACK" }, { 24, "BUBBLEBEAM" }, { 36, "HORN_ATTACK" },
-      { 38, "WATERFALL" }, { 56, "AGILITY" }, { 58, "HORN_DRILL" },
+      { 24, "BUBBLEBEAM" }, { 24, "HORN_ATTACK" }, { 30, "FURY_ATTACK" },
+      { 39, "WATERFALL" }, { 54, "AGILITY" }, { 58, "HORN_DRILL" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1682,9 +1626,9 @@ return {
   STARYU = {
     start = { "TACKLE", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 22, "HARDEN" }, { 24, "SWIFT" }, { 26, "BUBBLEBEAM" },
-      { 28, "RECOVER" }, { 36, "DREAM_EATER" }, { 38, "MINIMIZE" },
-      { 42, "LIGHT_SCREEN" }, { 54, "HYDRO_PUMP" },
+      { 17, "WATER_GUN" }, { 22, "HARDEN" }, { 26, "BUBBLEBEAM" }, { 27, "RECOVER" },
+      { 32, "SWIFT" }, { 36, "DREAM_EATER" }, { 37, "MINIMIZE" }, { 42, "LIGHT_SCREEN" },
+      { 47, "HYDRO_PUMP" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1696,12 +1640,9 @@ return {
     },
   },
   STARMIE = {
-    start = { "BUBBLE", "TACKLE" },
+    start = { "TACKLE", "WATER_GUN", "HARDEN" },
     learn = {
-      { 12, "WATER_GUN" }, { 24, "HARDEN" }, { 26, "SWIFT" }, { 28, "BUBBLEBEAM" },
-      { 30, "RECOVER" }, { 32, "CONFUSION" }, { 34, "PSYBEAM" }, { 38, "DREAM_EATER" },
-      { 40, "MINIMIZE" }, { 44, "LIGHT_SCREEN" }, { 46, "PSYCHIC_M" },
-      { 56, "HYDRO_PUMP" },
+      { 32, "CONFUSION" }, { 34, "PSYBEAM" }, { 46, "PSYCHIC_M" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1715,8 +1656,9 @@ return {
   MR_MIME = {
     start = { "CONFUSION", "BARRIER" },
     learn = {
-      { 13, "DOUBLESLAP" }, { 23, "LIGHT_SCREEN" }, { 28, "PSYBEAM" },
-      { 39, "MEDITATE" }, { 44, "PSYCHIC_M" }, { 47, "SUBSTITUTE" },
+      { 15, "CONFUSION" }, { 23, "LIGHT_SCREEN" }, { 28, "PSYBEAM" },
+      { 31, "DOUBLESLAP" }, { 39, "MEDITATE" }, { 44, "PSYCHIC_M" },
+      { 47, "SUBSTITUTE" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1730,8 +1672,9 @@ return {
     start = { "QUICK_ATTACK" },
     learn = {
       { 17, "LEER" }, { 20, "FOCUS_ENERGY" }, { 22, "WING_ATTACK" },
-      { 24, "DOUBLE_TEAM" }, { 26, "SCYTHE_RUSH" }, { 35, "SWORDS_DANCE" },
-      { 37, "SLASH" }, { 42, "AGILITY" }, { 43, "MANTIS_BLOW" }, { 56, "SKY_ATTACK" },
+      { 24, "DOUBLE_TEAM" }, { 26, "SCYTHE_RUSH" }, { 29, "SLASH" },
+      { 35, "SWORDS_DANCE" }, { 42, "AGILITY" }, { 43, "MANTIS_BLOW" },
+      { 56, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1741,11 +1684,11 @@ return {
     },
   },
   JYNX = {
-    start = { "POUND", "LICK", "LOVELY_KISS" },
+    start = { "POUND", "LOVELY_KISS" },
     learn = {
-      { 12, "CONFUSION" }, { 14, "DOUBLESLAP" }, { 28, "AURORA_BEAM" },
-      { 30, "PSYBEAM" }, { 34, "ICE_PUNCH" }, { 40, "BODY_SLAM" }, { 42, "ICE_BEAM" },
-      { 44, "PSYCHIC_M" }, { 54, "BLIZZARD" },
+      { 12, "CONFUSION" }, { 18, "LICK" }, { 23, "DOUBLESLAP" }, { 28, "AURORA_BEAM" },
+      { 30, "PSYBEAM" }, { 31, "ICE_PUNCH" }, { 39, "BODY_SLAM" }, { 42, "ICE_BEAM" },
+      { 44, "PSYCHIC_M" }, { 58, "BLIZZARD" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1756,11 +1699,11 @@ return {
     },
   },
   ELECTABUZZ = {
-    start = { "THUNDERSHOCK", "LEER" },
+    start = { "QUICK_ATTACK", "LEER", "THUNDERSHOCK" },
     learn = {
-      { 8, "QUICK_ATTACK" }, { 22, "BITE" }, { 28, "STATIC_BURST" },
-      { 34, "THUNDERPUNCH" }, { 36, "MEGA_PUNCH" }, { 38, "SCREECH" },
-      { 44, "THUNDERBOLT" }, { 49, "LIGHT_SCREEN" }, { 54, "THUNDER" },
+      { 22, "BITE" }, { 28, "STATIC_BURST" }, { 36, "MEGA_PUNCH" }, { 37, "SCREECH" },
+      { 42, "THUNDERPUNCH" }, { 44, "THUNDERBOLT" }, { 49, "LIGHT_SCREEN" },
+      { 54, "THUNDER" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1771,11 +1714,11 @@ return {
     },
   },
   MAGMAR = {
-    start = { "SMOG" },
+    start = { "EMBER" },
     learn = {
-      { 7, "EMBER" }, { 18, "FIRE_SPIN" }, { 34, "FIRE_PUNCH" }, { 36, "LEER" },
-      { 38, "SLASH" }, { 40, "FLAMETHROWER" }, { 41, "BOILOVER" },
-      { 48, "SMOKESCREEN" },
+      { 18, "FIRE_SPIN" }, { 36, "LEER" }, { 38, "SLASH" }, { 41, "BOILOVER" },
+      { 43, "FIRE_PUNCH" }, { 48, "SMOKESCREEN" }, { 52, "SMOG" },
+      { 55, "FLAMETHROWER" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -1788,8 +1731,8 @@ return {
   PINSIR = {
     start = { "VICEGRIP" },
     learn = {
-      { 26, "SEISMIC_TOSS" }, { 30, "PINCER_SNAP" }, { 36, "FOCUS_ENERGY" },
-      { 38, "SLASH" }, { 42, "MANTIS_BLOW" }, { 43, "HARDEN" }, { 54, "SWORDS_DANCE" },
+      { 25, "SEISMIC_TOSS" }, { 30, "PINCER_SNAP" }, { 36, "FOCUS_ENERGY" },
+      { 42, "MANTIS_BLOW" }, { 43, "HARDEN" }, { 49, "SLASH" }, { 54, "SWORDS_DANCE" },
       { 56, "GUILLOTINE" },
     },
     machines = {
@@ -1803,8 +1746,8 @@ return {
   TAUROS = {
     start = { "TACKLE" },
     learn = {
-      { 12, "RAGE" }, { 22, "DOUBLE_KICK" }, { 28, "TAIL_WHIP" }, { 30, "STOMP" },
-      { 32, "HEADBUTT" }, { 35, "LEER" }, { 40, "BODY_SLAM" }, { 42, "TAKE_DOWN" },
+      { 21, "STOMP" }, { 22, "DOUBLE_KICK" }, { 28, "TAIL_WHIP" }, { 32, "HEADBUTT" },
+      { 35, "LEER" }, { 40, "BODY_SLAM" }, { 44, "RAGE" }, { 51, "TAKE_DOWN" },
     },
     machines = {
       "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN",
@@ -1817,20 +1760,18 @@ return {
   },
   MAGIKARP = {
     start = { "SPLASH" },
-    learn = {
-      { 15, "TACKLE" },
-    },
+    learn = { { 15, "TACKLE" } },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
       "RAGE", "MIMIC", "DOUBLE_TEAM", "BIDE", "REST", "SUBSTITUTE", "HYDRO_PUMP",
     },
   },
   GYARADOS = {
-    start = { "TACKLE" },
+    start = { "BITE", "DRAGON_RAGE", "LEER", "HYDRO_PUMP" },
     learn = {
-      { 15, "TACKLE" }, { 24, "BITE" }, { 26, "DRAGON_RAGE" }, { 34, "LEER" },
-      { 40, "BODY_SLAM" }, { 46, "CYCLONE" }, { 50, "TIDEBREAKER" },
-      { 54, "WYRM_WRATH" }, { 56, "HYDRO_PUMP" }, { 62, "HYPER_BEAM" },
+      { 15, "TACKLE" }, { 20, "BITE" }, { 25, "DRAGON_RAGE" }, { 32, "LEER" },
+      { 39, "TIDEBREAKER" }, { 40, "BODY_SLAM" }, { 41, "HYDRO_PUMP" },
+      { 46, "CYCLONE" }, { 52, "HYPER_BEAM" }, { 54, "WYRM_WRATH" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1842,11 +1783,11 @@ return {
     },
   },
   LAPRAS = {
-    start = { "BUBBLE", "GROWL" },
+    start = { "WATER_GUN", "GROWL", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 16, "SING" }, { 20, "MIST" }, { 24, "BUBBLEBEAM" },
-      { 28, "AURORA_BEAM" }, { 31, "CONFUSE_RAY" }, { 40, "BODY_SLAM" },
-      { 42, "ICE_BEAM" }, { 54, "BLIZZARD" }, { 56, "HYDRO_PUMP" },
+      { 16, "SING" }, { 20, "MIST" }, { 24, "BUBBLEBEAM" }, { 25, "BODY_SLAM" },
+      { 28, "AURORA_BEAM" }, { 31, "CONFUSE_RAY" }, { 38, "ICE_BEAM" },
+      { 46, "HYDRO_PUMP" }, { 54, "BLIZZARD" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1869,8 +1810,8 @@ return {
   EEVEE = {
     start = { "TACKLE", "SAND_ATTACK" },
     learn = {
-      { 8, "QUICK_ATTACK" }, { 22, "BITE" }, { 24, "SWIFT" }, { 31, "TAIL_WHIP" },
-      { 40, "BODY_SLAM" }, { 42, "TAKE_DOWN" },
+      { 24, "SWIFT" }, { 27, "QUICK_ATTACK" }, { 31, "TAIL_WHIP" }, { 37, "BITE" },
+      { 40, "BODY_SLAM" }, { 45, "TAKE_DOWN" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MIMIC", "DOUBLE_TEAM",
@@ -1878,11 +1819,11 @@ return {
     },
   },
   VAPOREON = {
-    start = { "TACKLE", "BUBBLE", "WATER_GUN", "SAND_ATTACK" },
+    start = { "TACKLE", "SAND_ATTACK", "QUICK_ATTACK", "WATER_GUN" },
     learn = {
-      { 10, "QUICK_ATTACK" }, { 24, "BITE" }, { 31, "BUBBLEBEAM" },
-      { 33, "TAIL_WHIP" }, { 44, "ACID_ARMOR" }, { 46, "TAKE_DOWN" }, { 48, "HAZE" },
-      { 50, "MIST" }, { 56, "HYDRO_PUMP" },
+      { 27, "QUICK_ATTACK" }, { 31, "WATER_GUN" }, { 33, "BUBBLEBEAM" },
+      { 37, "TAIL_WHIP" }, { 40, "BITE" }, { 42, "ACID_ARMOR" }, { 44, "HAZE" },
+      { 46, "TAKE_DOWN" }, { 48, "MIST" }, { 54, "HYDRO_PUMP" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1891,12 +1832,12 @@ return {
     },
   },
   JOLTEON = {
-    start = { "TACKLE", "THUNDERSHOCK", "SAND_ATTACK" },
+    start = { "TACKLE", "SAND_ATTACK", "QUICK_ATTACK", "THUNDERSHOCK" },
     learn = {
-      { 10, "QUICK_ATTACK" }, { 24, "BITE" }, { 31, "PIN_MISSILE" },
-      { 33, "DOUBLE_KICK" }, { 35, "STATIC_BURST" }, { 37, "TAIL_WHIP" },
-      { 42, "THUNDER_WAVE" }, { 44, "TAKE_DOWN" }, { 46, "AGILITY" },
-      { 48, "THUNDERBOLT" }, { 56, "THUNDER" },
+      { 24, "BITE" }, { 27, "QUICK_ATTACK" }, { 35, "STATIC_BURST" },
+      { 37, "TAIL_WHIP" }, { 40, "THUNDER_WAVE" }, { 42, "DOUBLE_KICK" },
+      { 44, "AGILITY" }, { 44, "TAKE_DOWN" }, { 48, "PIN_MISSILE" },
+      { 48, "THUNDERBOLT" }, { 54, "THUNDER" },
     },
     machines = {
       "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
@@ -1906,11 +1847,11 @@ return {
     },
   },
   FLAREON = {
-    start = { "TACKLE", "EMBER", "RAGE", "SAND_ATTACK" },
+    start = { "TACKLE", "SAND_ATTACK", "QUICK_ATTACK", "EMBER" },
     learn = {
-      { 10, "QUICK_ATTACK" }, { 24, "BITE" }, { 31, "FIRE_SPIN" }, { 33, "TAIL_WHIP" },
-      { 38, "CINDER_RUSH" }, { 40, "BOILOVER" }, { 42, "FLAMETHROWER" },
-      { 44, "LEER" }, { 46, "TAKE_DOWN" },
+      { 27, "QUICK_ATTACK" }, { 31, "FIRE_SPIN" }, { 37, "TAIL_WHIP" },
+      { 38, "CINDER_RUSH" }, { 40, "BOILOVER" }, { 40, "BITE" }, { 42, "LEER" },
+      { 46, "TAKE_DOWN" }, { 48, "RAGE" }, { 54, "FLAMETHROWER" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE", "MIMIC",
@@ -1921,8 +1862,8 @@ return {
   PORYGON = {
     start = { "TACKLE", "SHARPEN", "CONVERSION" },
     learn = {
-      { 12, "CONFUSION" }, { 22, "SWIFT" }, { 28, "RECOVER" }, { 30, "PSYBEAM" },
-      { 32, "TRI_ATTACK" }, { 35, "AGILITY" },
+      { 12, "CONFUSION" }, { 22, "SWIFT" }, { 23, "PSYBEAM" }, { 28, "RECOVER" },
+      { 35, "AGILITY" }, { 42, "TRI_ATTACK" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1933,10 +1874,9 @@ return {
     },
   },
   OMANYTE = {
-    start = { "BUBBLE", "WITHDRAW" },
+    start = { "WATER_GUN", "WITHDRAW", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 30, "BOULDER_BASH" },
-      { 39, "LEER" }, { 54, "HYDRO_PUMP" },
+      { 24, "BUBBLEBEAM" }, { 30, "BOULDER_BASH" }, { 39, "LEER" }, { 53, "HYDRO_PUMP" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1946,10 +1886,10 @@ return {
     },
   },
   OMASTAR = {
-    start = { "BUBBLE", "WITHDRAW" },
+    start = { "WATER_GUN", "WITHDRAW", "BUBBLE" },
     learn = {
-      { 10, "WATER_GUN" }, { 24, "BUBBLEBEAM" }, { 30, "BOULDER_BASH" },
-      { 39, "LEER" }, { 56, "HYDRO_PUMP" },
+      { 24, "BUBBLEBEAM" }, { 30, "BOULDER_BASH" }, { 39, "LEER" },
+      { 44, "SPIKE_CANNON" }, { 55, "HYDRO_PUMP" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1962,9 +1902,9 @@ return {
   KABUTO = {
     start = { "SCRATCH", "HARDEN" },
     learn = {
-      { 4, "ABSORB" }, { 12, "ROCK_THROW" }, { 16, "LEECH_LIFE" },
-      { 30, "BOULDER_BASH" }, { 36, "SLASH" }, { 42, "ROCK_SLIDE" }, { 44, "LEER" },
-      { 54, "HYDRO_PUMP" },
+      { 12, "ROCK_THROW" }, { 16, "LEECH_LIFE" }, { 30, "BOULDER_BASH" },
+      { 34, "ABSORB" }, { 39, "SLASH" }, { 42, "ROCK_SLIDE" }, { 44, "LEER" },
+      { 49, "HYDRO_PUMP" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM",
@@ -1975,12 +1915,11 @@ return {
     },
   },
   KABUTOPS = {
-    start = { "SCRATCH", "HARDEN" },
+    start = { "SCRATCH", "HARDEN", "ABSORB" },
     learn = {
-      { 4, "ABSORB" }, { 12, "ROCK_THROW" }, { 16, "LEECH_LIFE" },
-      { 30, "BOULDER_BASH" }, { 36, "SLASH" }, { 41, "WATERFALL" },
-      { 42, "SCYTHE_RUSH" }, { 44, "ROCK_SLIDE" }, { 46, "LEER" },
-      { 56, "HYDRO_PUMP" },
+      { 12, "ROCK_THROW" }, { 16, "LEECH_LIFE" }, { 30, "BOULDER_BASH" },
+      { 34, "ABSORB" }, { 39, "SLASH" }, { 41, "WATERFALL" }, { 42, "SCYTHE_RUSH" },
+      { 44, "ROCK_SLIDE" }, { 46, "LEER" }, { 53, "HYDRO_PUMP" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -1992,11 +1931,11 @@ return {
     },
   },
   AERODACTYL = {
-    start = { "ROCK_THROW", "AGILITY" },
+    start = { "WING_ATTACK", "AGILITY", "ROCK_THROW" },
     learn = {
-      { 22, "WING_ATTACK" }, { 24, "BITE" }, { 30, "BOULDER_BASH" },
-      { 33, "SUPERSONIC" }, { 40, "TAKE_DOWN" }, { 42, "ROCK_SLIDE" },
-      { 52, "WYRM_WRATH" }, { 56, "SKY_ATTACK" }, { 60, "HYPER_BEAM" },
+      { 30, "BOULDER_BASH" }, { 33, "SUPERSONIC" }, { 38, "BITE" }, { 42, "ROCK_SLIDE" },
+      { 45, "TAKE_DOWN" }, { 52, "WYRM_WRATH" }, { 54, "HYPER_BEAM" },
+      { 56, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -2007,10 +1946,10 @@ return {
     },
   },
   SNORLAX = {
-    start = { "TACKLE", "AMNESIA", "REST" },
+    start = { "HEADBUTT", "AMNESIA", "REST", "TACKLE" },
     learn = {
-      { 12, "ROCK_THROW" }, { 30, "HEADBUTT" }, { 40, "BODY_SLAM" },
-      { 52, "DOUBLE_EDGE" }, { 60, "HYPER_BEAM" },
+      { 12, "ROCK_THROW" }, { 35, "BODY_SLAM" }, { 48, "DOUBLE_EDGE" },
+      { 56, "HYPER_BEAM" },
     },
     machines = {
       "MEGA_PUNCH", "SWORDS_DANCE", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN",
@@ -2023,11 +1962,10 @@ return {
     },
   },
   ARTICUNO = {
-    start = { "PECK", "GUST" },
+    start = { "PECK", "ICE_BEAM", "GUST" },
     learn = {
       { 8, "QUICK_ATTACK" }, { 20, "JETSTREAM" }, { 28, "AURORA_BEAM" },
-      { 36, "RAZOR_WIND" }, { 40, "ICE_BEAM" }, { 54, "BLIZZARD" }, { 56, "AGILITY" },
-      { 60, "MIST" },
+      { 36, "RAZOR_WIND" }, { 51, "BLIZZARD" }, { 55, "AGILITY" }, { 60, "MIST" },
     },
     machines = {
       "RAZOR_WIND", "WHIRLWIND", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "ICE_BEAM",
@@ -2037,11 +1975,11 @@ return {
     },
   },
   ZAPDOS = {
-    start = { "THUNDERSHOCK", "GUST" },
+    start = { "THUNDERSHOCK", "DRILL_PECK", "GUST" },
     learn = {
       { 13, "SONICBOOM" }, { 20, "JETSTREAM" }, { 28, "STATIC_BURST" },
-      { 34, "DRILL_PECK" }, { 36, "RAZOR_WIND" }, { 44, "THUNDERBOLT" },
-      { 54, "THUNDER" }, { 56, "AGILITY" }, { 60, "LIGHT_SCREEN" },
+      { 36, "RAZOR_WIND" }, { 44, "THUNDERBOLT" }, { 51, "THUNDER" }, { 55, "AGILITY" },
+      { 60, "LIGHT_SCREEN" },
     },
     machines = {
       "RAZOR_WIND", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -2052,11 +1990,11 @@ return {
     },
   },
   MOLTRES = {
-    start = { "PECK", "GUST" },
+    start = { "PECK", "FIRE_SPIN", "GUST" },
     learn = {
-      { 7, "EMBER" }, { 18, "FIRE_SPIN" }, { 20, "JETSTREAM" }, { 36, "RAZOR_WIND" },
-      { 40, "FLAMETHROWER" }, { 41, "BOILOVER" }, { 51, "LEER" }, { 54, "FIRE_BLAST" },
-      { 56, "AGILITY" }, { 58, "SKY_ATTACK" },
+      { 7, "EMBER" }, { 20, "JETSTREAM" }, { 36, "RAZOR_WIND" }, { 40, "FLAMETHROWER" },
+      { 41, "BOILOVER" }, { 51, "LEER" }, { 54, "FIRE_BLAST" }, { 55, "AGILITY" },
+      { 60, "SKY_ATTACK" },
     },
     machines = {
       "RAZOR_WIND", "WHIRLWIND", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -2069,9 +2007,8 @@ return {
   DRATINI = {
     start = { "WRAP", "LEER" },
     learn = {
-      { 10, "THUNDER_WAVE" }, { 20, "AGILITY" }, { 22, "SLAM" }, { 24, "DRAGON_RAGE" },
-      { 40, "BODY_SLAM" }, { 41, "BOILOVER" }, { 44, "WYRM_BREATH" },
-      { 46, "CYCLONE" },
+      { 10, "THUNDER_WAVE" }, { 20, "AGILITY" }, { 24, "DRAGON_RAGE" }, { 30, "SLAM" },
+      { 40, "BODY_SLAM" }, { 41, "BOILOVER" }, { 44, "WYRM_BREATH" }, { 46, "CYCLONE" },
     },
     machines = {
       "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -2083,11 +2020,10 @@ return {
     },
   },
   DRAGONAIR = {
-    start = { "WRAP", "LEER" },
+    start = { "WRAP", "LEER", "THUNDER_WAVE" },
     learn = {
-      { 10, "THUNDER_WAVE" }, { 20, "AGILITY" }, { 22, "SLAM" }, { 24, "DRAGON_RAGE" },
-      { 42, "BODY_SLAM" }, { 43, "BOILOVER" }, { 46, "WYRM_BREATH" },
-      { 48, "CYCLONE" },
+      { 10, "THUNDER_WAVE" }, { 20, "AGILITY" }, { 24, "DRAGON_RAGE" }, { 35, "SLAM" },
+      { 42, "BODY_SLAM" }, { 43, "BOILOVER" }, { 46, "WYRM_BREATH" }, { 48, "CYCLONE" },
     },
     machines = {
       "SWORDS_DANCE", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",
@@ -2099,12 +2035,12 @@ return {
     },
   },
   DRAGONITE = {
-    start = { "WRAP", "LEER" },
+    start = { "WRAP", "LEER", "THUNDER_WAVE", "AGILITY" },
     learn = {
-      { 10, "THUNDER_WAVE" }, { 20, "AGILITY" }, { 22, "SLAM" }, { 24, "DRAGON_RAGE" },
-      { 42, "BODY_SLAM" }, { 43, "BOILOVER" }, { 46, "WYRM_BREATH" },
-      { 48, "CYCLONE" }, { 56, "WYRM_WRATH" }, { 58, "WATERFALL" },
-      { 60, "TIDEBREAKER" }, { 62, "SKY_ATTACK" }, { 64, "HYPER_BEAM" },
+      { 10, "THUNDER_WAVE" }, { 20, "AGILITY" }, { 24, "DRAGON_RAGE" }, { 35, "SLAM" },
+      { 42, "BODY_SLAM" }, { 43, "BOILOVER" }, { 46, "WYRM_BREATH" }, { 48, "CYCLONE" },
+      { 56, "WYRM_WRATH" }, { 58, "WATERFALL" }, { 60, "TIDEBREAKER" },
+      { 60, "HYPER_BEAM" }, { 62, "SKY_ATTACK" },
     },
     machines = {
       "MEGA_PUNCH", "RAZOR_WIND", "SWORDS_DANCE", "WHIRLWIND", "MEGA_KICK", "TOXIC",
@@ -2120,10 +2056,10 @@ return {
     },
   },
   MEWTWO = {
-    start = { "CONFUSION", "DISABLE" },
+    start = { "CONFUSION", "DISABLE", "SWIFT", "PSYCHIC_M" },
     learn = {
-      { 22, "SWIFT" }, { 26, "DREAD_GAZE" }, { 28, "PSYBEAM" }, { 44, "PSYCHIC_M" },
-      { 63, "BARRIER" }, { 70, "RECOVER" }, { 81, "AMNESIA" },
+      { 26, "DREAD_GAZE" }, { 28, "PSYBEAM" }, { 63, "BARRIER" }, { 66, "PSYCHIC_M" },
+      { 70, "RECOVER" }, { 81, "AMNESIA" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE",

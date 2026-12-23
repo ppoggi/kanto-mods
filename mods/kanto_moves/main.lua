@@ -5,6 +5,7 @@
 --   learnsets.lua   what each Pokemon learns
 --   shops.lua       TMs for sale
 --   tutors.lua      who teaches which type
+--   show.lua        move details in battle and on the status screen
 return function(mod)
   local function fail(file, problem)
     mod.log:error("%s could not be read, fix it and restart: %s", file, tostring(problem))
@@ -18,7 +19,7 @@ return function(mod)
   end
 
   local files = {}
-  for _, name in ipairs({ "moves", "effects", "learnsets", "shops", "tutors", "teach" }) do
+  for _, name in ipairs({ "moves", "effects", "learnsets", "shops", "tutors", "teach", "show" }) do
     files[name] = read(name .. ".lua")
     if not files[name] then return end
   end
@@ -56,6 +57,26 @@ return function(mod)
         level1Moves = set.start, learnset = learnset, tmhm = set.machines,
       })
     end
+  end
+
+  -- ------- the first rival battle
+
+  -- Your first Pokemon starts without a move of its type.  The rival's always has one,
+  -- and it is super effective.  His later teams use the usual learnsets.
+  local FIRST_BATTLE = {
+    BULBASAUR = { "TACKLE", "GROWL", "ABSORB" },
+    CHARMANDER = { "SCRATCH", "GROWL", "EMBER" },
+    SQUIRTLE = { "TACKLE", "TAIL_WHIP", "BUBBLE" },
+  }
+  local rival = mod.content.trainers:get("OPP_RIVAL1")
+  if rival then
+    local parties = {}
+    for i, party in ipairs(rival.parties) do
+      local only = #party == 1 and party[1]
+      local known = only and only.level == 5 and FIRST_BATTLE[only.species]
+      parties[i] = known and { { species = only.species, level = only.level, moves = known } } or party
+    end
+    mod.content.trainers:patch("OPP_RIVAL1", { parties = parties })
   end
 
   -- ------- TMs
@@ -216,6 +237,8 @@ return function(mod)
   -- ------- tutors
 
   files.teach(mod, { moves = moves, tutors = files.tutors, onSale = onSale, machineFor = machineFor })
+
+  files.show()
 
   -- ------- for other mods: mod.find("kanto_moves").exports
 

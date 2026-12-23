@@ -48,6 +48,13 @@ end
 data.text_pointers.ViridianMart = { TEXT_VIRIDIANMART_CLERK = { mart = { "TM_DIG" } } }
 data.text_pointers.CeladonMart2F = { TEXT_CELADONMART2F_CLERK2 = { mart = { "TM_MEGA_PUNCH" } } }
 
+for i, id in ipairs({ "SQUIRTLE", "BULBASAUR", "CHARMANDER" }) do
+  species(id, { "NORMAL" })
+  data.trainers.OPP_RIVAL1 = data.trainers.OPP_RIVAL1 or { id = "OPP_RIVAL1", name = "RIVAL1", parties = {} }
+  data.trainers.OPP_RIVAL1.parties[i] = { { species = id, level = 5 } }
+end
+data.trainers.OPP_RIVAL1.parties[4] = { { species = "ZUBAT", level = 9 }, { species = "SQUIRTLE", level = 8 } }
+
 local run = T.sdk.loadMod("mods/kanto_moves", { data = data })
 T.eq(#run.errors, 0, "loads clean (" .. tostring(run.errors[1]) .. ")")
 TypeChart.load(data)
@@ -365,5 +372,87 @@ for move in pairs(tutors.extra) do
     for _, row in ipairs(shop) do T.check(row[1] ~= move, move .. " is not a cheap TM") end
   end
 end
+
+-- ------- learnsets keep the order moves should come in
+
+for _, line in ipairs({ { "SQUIRTLE", "WARTORTLE", "BLASTOISE" }, { "CHARMANDER", "CHARMELEON", "CHARIZARD" },
+  { "BULBASAUR", "IVYSAUR", "VENUSAUR" }, { "GEODUDE", "GRAVELER", "GOLEM" }, { "OMANYTE", "OMASTAR" },
+  { "WEEDLE", "BEEDRILL" }, { "PARAS", "PARASECT" }, { "VENONAT", "VENOMOTH" }, { "KRABBY", "KINGLER" } }) do
+  for i = 2, #line do
+    local before = {}
+    for _, row in ipairs(learnsets[line[i - 1]].learn) do before[row[2]] = row[1] end
+    for _, row in ipairs(learnsets[line[i]].learn) do
+      local level = before[row[2]]
+      T.check(not level or line[i] == "BEEDRILL" or level <= row[1],
+        line[i] .. " does not learn " .. row[2] .. " before " .. line[i - 1])
+    end
+  end
+end
+for _, id in ipairs({ "RAICHU", "CLEFABLE", "NINETALES", "WIGGLYTUFF", "ARCANINE" }) do
+  T.eq(#learnsets[id].learn, 0, id .. " learns nothing more by level")
+end
+
+-- ------- the first rival battle
+
+local STARTER_TYPE = { SQUIRTLE = "WATER", BULBASAUR = "GRASS", CHARMANDER = "FIRE" }
+local function hasOwnType(id, known)
+  for _, move in ipairs(known) do if moves[move].type == STARTER_TYPE[id] then return true end end
+  return false
+end
+for i = 1, 3 do
+  local mon = data.trainers.OPP_RIVAL1.parties[i][1]
+  T.check(hasOwnType(mon.species, mon.moves), "the rival's " .. mon.species .. " has a move of its type")
+  T.check(not hasOwnType(mon.species, Pokemon.movesAtLevel(data.pokemon[mon.species], 5)),
+    "yours does not")
+end
+T.eq(data.trainers.OPP_RIVAL1.parties[4][2].moves, nil, "his later teams keep the usual moves")
+
+-- ------- the status screen and the battle box
+
+local Font = require("src.render.Font")
+local SummaryMenu = require("src.ui.SummaryMenu")
+local drawn
+local draw = Font.draw
+Font.draw = function(text, x, y) drawn[#drawn + 1] = ("%s@%d,%d"):format(text, x, y) end
+local function shows(text)
+  for _, line in ipairs(drawn) do if line == text then return true end end
+  return false
+end
+local key
+local mon = Pokemon.new(data, "ZUBAT", 30)
+mon.moves = { { id = "GUST", pp = 5 }, { id = "TOXIC", pp = 5 } }
+local summary = setmetatable({ mon = mon, page = 1, whiteHold = 0, game = { data = data,
+  save = { player = { id = 1, name = "RED" }, options = {} },
+  input = { wasPressed = function(_, name) return name == key end } } }, SummaryMenu)
+local function press(name) key = name summary:update(0) key = nil end
+press("down")
+T.eq(summary.kantoMove, nil, "the first page has no cursor")
+summary.page = 2
+data.moves.TOXIC.power = 0
+drawn = {}
+summary:draw()
+T.check(shows("SPEC@120,72") and shows("FLYING@16,80"), "each move shows its kind and type")
+T.check(shows("STAT@120,88"), "so does a status move")
+T.check(not shows("SPECIAL@72,32"), "experience comes first")
+press("down")
+drawn = {}
+summary:draw()
+T.check(shows("SPECIAL@72,32") and shows(("POWER%5d@72,40"):format(moves.GUST.power or data.moves.GUST.power)), "down shows the first move")
+press("down")
+drawn = {}
+summary:draw()
+T.check(shows("POWER   --@72,40"), "a status move has no power")
+press("down")
+T.eq(summary.kantoMove, 0, "past the last move is the experience again")
+
+local box = setmetatable({ phase = "moveSelect", moveIndex = 1, data = data, shown = {},
+  player = { curMoves = mon.moves } }, { __index = BattleState })
+drawn = {}
+box:drawTextArea()
+T.check(shows("SPEC@48,72"), "the battle box names the kind")
+drawn = {}
+TypeChart.displayName("FLYING", data)
+T.eq(#drawn, 0, "and only the battle box")
+Font.draw = draw
 
 T.finish("kanto_moves")

@@ -18,8 +18,19 @@ Yellow is untested: some of its maps and learnsets differ.
 - **Rage** does not lock; hits raise Attack until another move is used.
 - **Focus Energy** works, and **Counter** answers any physical move.
 
+## Seeing them
+
+- In battle, the box with a move's type also says PHYS, SPEC or STAT.
+- On the status screen, press A for the moves. Each shows its type and kind, and Up
+  or Down picks one to see its power and accuracy.
+
 ## Learning them
 
+- Moves from the original game keep their original levels, apart from a few that fill
+  gaps or are too strong to come early. Added moves fit between them.
+- A Pokemon that has not evolved learns moves sooner. After a stone, it learns only
+  what its new form adds, so evolving early has a cost. Tutors can make up for it.
+- Your first Pokemon has no Grass, Fire or Water move at first, but the rival's does.
 - What a Pokemon can learn follows its body and habits, with no exceptions.
 - **TMs** are sold in every town's Mart by the town's theme. They are used up, but
   can be bought again. Selling one pays what it always did.
