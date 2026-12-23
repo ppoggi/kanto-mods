@@ -9,7 +9,7 @@
       "folder": "kanto_biomes",
       "title": "Kanto Biomes",
       "author": "ppoggi",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "summary": "Groups Kanto's wild areas into biomes. Every area in a biome shares one pool of wild Pokemon.",
       "categories": [
         "GAMEPLAY"

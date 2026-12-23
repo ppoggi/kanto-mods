@@ -392,6 +392,22 @@ T.eq(scaleBy, 3, "the banner is the right size on a HiDPI screen")
 love.graphics.scale = savedScale
 Font.draw, Font.drawBox, Font.width, love.timer.getTime = unpack(saved)
 
+-- ------- full-body Pokemon
+
+local function picture(path, side, kind)
+  return (Runtime.call("pokemon.sprite", function(p) return p end, path,
+    { side = side, kind = kind, species = "PIDGEY", data = data }))
+end
+local BACK = "fixture/back/pidgeyb.png"
+data.pokemon.PIDGEY.spriteFront, data.pokemon.PIDGEY.spriteBack = "fixture/front/pidgey.png", BACK
+T.check(picture(BACK, "back", "battle"):find("^kanto_biomes/full/.*front/pidgey%.png$"),
+  "your side of a battle uses the front picture")
+T.eq(picture(BACK, "back", "hof"), BACK, "the Hall of Fame keeps the back picture")
+T.eq(picture("fixture/front/pidgey.png", "front", "battle"),
+  "fixture/front/pidgey.png", "the foe's picture is unchanged")
+T.eq(picture("mods/other/pidgey_back.png", "back", "battle"), "mods/other/pidgey_back.png",
+  "another mod's back picture is left alone")
+
 -- ------- START menu row
 
 local rows = Runtime.call("ui.start_menu.items", function(_, items) return items end,

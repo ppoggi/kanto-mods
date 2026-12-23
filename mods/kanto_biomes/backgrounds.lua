@@ -6,7 +6,7 @@ local FIELD_HEIGHT = 96 -- classic layout; the message box starts here
 local HUD_DROP = 2 -- moves the status text off the top edge of its box
 local FRAME = { 72 / 255, 80 / 255, 96 / 255 }
 
-return function(mod, biomeByMap, scenes)
+return function(mod, biomeByMap, scenes, bodies)
   local BattleState = require("src.battle.BattleState")
   local PaletteFX = require("src.render.PaletteFX")
   local Assets = require("src.render.Assets")
@@ -25,7 +25,8 @@ return function(mod, biomeByMap, scenes)
   local original = rawget(BattleState, "kantoBiomesOriginal")
   if not original then
     original = { imageData = Assets.imageData }
-    for _, name in ipairs({ "drawHUDs", "drawZonePass", "drawPicsLayer" }) do
+    for _, name in ipairs({ "drawHUDs", "drawZonePass", "drawPicsLayer",
+        "drawBattlerPic", "fxFaintOffset", "resolveBattleScale" }) do
       original[name] = BattleState[name]
       if type(BattleState[name]) ~= "function" then return giveUp("no " .. name) end
     end
@@ -167,7 +168,9 @@ return function(mod, biomeByMap, scenes)
     if layers and not layers.sky then moving() end
     for i, part in ipairs({ FOE_PIECE, PLAYER_PIECE }) do
       local spot = layout[i + 1]
-      piece(image, part[1], HEIGHT, part[2], STRIP, spot[1] - part[3], spot[2] - 16)
+      -- in the wide layout a full body stands a little further right
+      local shift = i == 2 and layout == LAYOUTS.wide and mod.options:get("body") == "full" and 4 or 0
+      piece(image, part[1], HEIGHT, part[2], STRIP, spot[1] - part[3] + shift, spot[2] - 16)
     end
   end
 
@@ -417,7 +420,11 @@ return function(mod, biomeByMap, scenes)
     end
   end
 
+  local fullBody = bodies and bodies(mod, original, active, giveUp)
+
   function Assets.imageData(path, ...)
+    local full = fullBody and fullBody(path)
+    if full then return full end
     local id = original.imageData(path, ...)
     if type(path) == "string" and (path:find("/battle/back/", 1, true)
         or path:find("/battle/%a+b%.png$")) and not broken then

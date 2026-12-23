@@ -16,6 +16,8 @@ return function(mod)
     { key = "scenes", label = "BATTLE SCENES", type = "toggle", default = true },
     { key = "style", label = "BATTLE STYLE", type = "choice", default = 4,
       choices = { { "GEN 1", 1 }, { "GEN 2", 2 }, { "GEN 3", 3 }, { "GEN 4", 4 }, { "GEN 5", 5 } } },
+    { key = "body", label = "YOUR POKEMON", type = "choice", default = "full",
+      choices = { { "FULL BODY", "full" }, { "ORIGINAL", "original" } } },
     { key = "window", label = "FULL SCREEN", type = "toggle", default = true },
     { key = "motion", label = "GEN 5 MOVEMENT", type = "toggle", default = true },
   })
@@ -351,7 +353,9 @@ return function(mod)
 
   local scenes = loadFile("scenes.lua", "table")
   local backgrounds = loadFile("backgrounds.lua", "function")
-  if scenes and backgrounds then backgrounds(mod, biomeByMap, scenes) end
+  if scenes and backgrounds then
+    backgrounds(mod, biomeByMap, scenes, loadFile("bodies.lua", "function"))
+  end
 
   -- ------- banner, shown when the player crosses into a different biome
 

@@ -69,9 +69,11 @@ Then start the game and check it is on in the F10 mod manager.
 - **BIOME BANNER**: name the biome when you enter it.
 - **BIOME COLORS**: tint maps by biome. Only the SGB color mode (and OG YELLOW)
   uses map palettes, so this has no effect in the other modes.
-
 - **BATTLE SCENES**: draw the battle backgrounds.
 - **BATTLE STYLE**: GEN 1 to GEN 5. It can be changed at any time.
+- **YOUR POKEMON**: FULL BODY shows your whole Pokemon, made from its front picture
+  and turned to face the foe. ORIGINAL shows the game's back pictures. It takes
+  effect from the next battle.
 - **FULL SCREEN**: also cover the empty space around the battle.
 - **GEN 5 MOVEMENT**: let clouds, dust and snow drift in the GEN 5 style.
 

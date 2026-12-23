@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+
+### Added
+
+- YOUR POKEMON: your side of the battle shows the whole Pokemon, facing the foe,
+  in place of a back picture cut off at the shoulders. ORIGINAL brings the old
+  pictures back.
+
 ## 0.8.0
 
 ### Added
