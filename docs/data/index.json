@@ -89,7 +89,7 @@
       "folder": "kanto_moves",
       "title": "Kanto Moves",
       "author": "ppoggi",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "summary": "Rebalanced moves, 19 new ones, new learnsets, TMs in every town and a move tutor for each type.",
       "categories": [
         "GAMEPLAY"
