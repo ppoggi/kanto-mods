@@ -3,8 +3,6 @@
 -- methods.  If the engine changes and one is missing, or a draw ever fails,
 -- the backgrounds switch off and battles look as they always did.
 local FIELD_HEIGHT = 96 -- classic layout; the message box starts here
-local ART_HEIGHT = 104
-local WIDE_WIDTH = 304
 local HUD_DROP = 2 -- moves the status text off the top edge of its box
 local FRAME = { 72 / 255, 80 / 255, 96 / 255 }
 
@@ -12,6 +10,8 @@ return function(mod, biomeByMap, scenes)
   local BattleState = require("src.battle.BattleState")
   local PaletteFX = require("src.render.PaletteFX")
   local Assets = require("src.render.Assets")
+  local Renderer = require("src.render.Renderer")
+  local FaithfulRes = require("src.core.FaithfulRes")
 
   local broken = false
   local function giveUp(why)
@@ -83,18 +83,92 @@ return function(mod, biomeByMap, scenes)
       or PaletteFX.forcesRawGrays())
   end
 
-  local quads = {}
-  local function art(battle, x, y, w, h, wide)
+  -- ------- the picture
+
+  -- Each picture is 320x208 with its two platforms in a strip below.  It is
+  -- wider and taller than a battle, so the rest can cover the window around it.
+  local WIDTH, HEIGHT, STRIP = 320, 208, 40
+  local ART_TOP = 24 -- rows of the picture above the battle screen
+  local LAYOUTS = { -- battle width, then where the foe and the player stand
+    classic = { 160, { 124, 55 }, { 40, 95 } },
+    wide = { 304, { 260, 55 }, { 60, 102 } },
+  }
+  local FOE_PIECE, PLAYER_PIECE = { 0, 92, 46 }, { 92, 128, 64 } -- x, width, center
+  local SKY_HEIGHT, MOVE_HEIGHT = 96, 128
+
+  local quad
+  local function piece(image, sx, sy, sw, sh, x, y, scaleX, scaleY)
+    quad = quad or love.graphics.newQuad(0, 0, 1, 1, 1, 1)
+    quad:setViewport(sx, sy, sw, sh, image:getDimensions())
+    love.graphics.draw(image, quad, x, y, 0, scaleX or 1, scaleY or 1)
+  end
+
+  local function sceneOfBattle(battle)
     local scene = sceneOf[battle]
     if not scene then
       scene = sceneFor(battle)
       sceneOf[battle] = scene
     end
-    local image = mod.assets:image("assets/battle/" .. scene .. ".png")
-    quads.q = quads.q or love.graphics.newQuad(0, 0, 1, 1, 464, ART_HEIGHT)
-    -- each file holds the 160px scene, then the 304px one
-    quads.q:setViewport(x + (wide and 160 or 0), y, w, h)
-    love.graphics.draw(image, quads.q, x, y)
+    return scene
+  end
+
+  -- how far the clouds or dust have drifted, in whole pixels
+  local function drift(layers)
+    if not mod.options:get("motion") then return 0 end
+    return math.floor(love.timer.getTime() * layers.speed) % WIDTH
+  end
+
+  -- Draw the part of the scene inside left..right, top..bottom.  0, 0 is the
+  -- top left corner of the battle screen.  A window wider than the picture
+  -- gets mirrored copies beside it, a taller one more sky
+  -- and a mirrored copy of the ground.
+  local function paint(battle, layout, left, top, right, bottom)
+    local scene = sceneOfBattle(battle)
+    local style = mod.options:get("style")
+    local folder = "assets/battle/gen" .. style .. "/" .. scene
+    local image = mod.assets:image(folder .. ".png")
+    local layers = style == 5 and scenes.moving[scene]
+    local x0, y0 = -(WIDTH - layout[1]) / 2, -ART_TOP
+
+    local function across(draw)
+      for copy = math.floor((left - x0) / WIDTH), math.ceil((right - x0) / WIDTH) - 1 do
+        local x = x0 + copy * WIDTH
+        if copy % 2 == 0 then draw(x, 1) else draw(x + WIDTH, -1) end
+      end
+    end
+    local function moving()
+      local move = mod.assets:image(folder .. "_move.png")
+      local x = x0 - drift(layers)
+      while x > left do x = x - WIDTH end
+      while x < right do
+        piece(move, 0, 0, WIDTH, MOVE_HEIGHT, x, y0)
+        x = x + WIDTH
+      end
+    end
+
+    if layers and layers.sky then
+      local sky = mod.assets:image(folder .. "_sky.png")
+      across(function(x, flip)
+        if top < y0 then piece(sky, 0, 0, WIDTH, 1, x, top, flip, y0 - top) end
+        piece(sky, 0, 0, WIDTH, SKY_HEIGHT, x, y0, flip)
+      end)
+      moving()
+    end
+    across(function(x, flip)
+      if top < y0 and not (layers and layers.sky) then
+        piece(image, 0, 0, WIDTH, 1, x, top, flip, y0 - top)
+      end
+      piece(image, 0, 0, WIDTH, HEIGHT, x, y0, flip)
+      local under = y0 + HEIGHT
+      if bottom > under then
+        piece(image, 0, HEIGHT / 2, WIDTH, HEIGHT / 2, x, under + HEIGHT / 2, flip, -1)
+      end
+    end)
+    if layers and not layers.sky then moving() end
+    for i, part in ipairs({ FOE_PIECE, PLAYER_PIECE }) do
+      local spot = layout[i + 1]
+      piece(image, part[1], HEIGHT, part[2], STRIP, spot[1] - part[3], spot[2] - 16)
+    end
   end
 
   -- move flashes darken the field by remapping its white
@@ -103,6 +177,9 @@ return function(mod, biomeByMap, scenes)
     local white = PaletteFX.permute(PaletteFX.GRAYS, bgp)[1][1] / 255
     love.graphics.setColor(white, white, white, 1)
   end
+
+  -- What the last frame drew, so the window around it can match.
+  local drawn
 
   local function guarded(draw, ...)
     love.graphics.push("all")
@@ -141,6 +218,12 @@ return function(mod, biomeByMap, scenes)
     return out
   end
 
+  local function band(battle, left, top, right, bottom)
+    love.graphics.setScissor(left, top, right - left, bottom - top)
+    paint(battle, LAYOUTS.classic, left, top, right, bottom)
+    love.graphics.setScissor()
+  end
+
   -- everything in the field except the boxes, as horizontal bands
   local function drawAround(battle, list, bottom)
     local cuts = { 0, bottom }
@@ -159,10 +242,10 @@ return function(mod, biomeByMap, scenes)
         table.sort(row, function(a, b) return a[1] < b[1] end)
         local x = 0
         for _, r in ipairs(row) do
-          if r[1] > x then art(battle, x, top, r[1] - x, low - top) end
+          if r[1] > x then band(battle, x, top, r[1], low) end
           x = math.max(x, r[1] + r[3])
         end
-        if x < 160 then art(battle, x, top, 160 - x, low - top) end
+        if x < 160 then band(battle, x, top, 160, low) end
       end
     end
   end
@@ -202,7 +285,8 @@ return function(mod, biomeByMap, scenes)
       local list = boxes(self)
       for _, r in ipairs(list) do r[1], r[2] = r[1] + sx, r[2] + sy end
       setFieldColor(self)
-      drawAround(self, list, math.min(ART_HEIGHT, FIELD_HEIGHT + sy))
+      drawAround(self, list, FIELD_HEIGHT + math.max(0, sy))
+      drawn = { battle = self, layout = LAYOUTS.classic }
       -- an open move menu covers part of the player's box, border included
       local menu
       for _, r in ipairs(list) do if not r.frame then menu = r end end
@@ -236,11 +320,44 @@ return function(mod, biomeByMap, scenes)
         love.graphics.origin()
         love.graphics.setScissor()
         setFieldColor(self)
-        art(self, 0, 0, WIDE_WIDTH, ART_HEIGHT, true)
+        local width, height = self:uiSize()
+        paint(self, LAYOUTS.wide, 0, 0, width, height)
+        drawn = { battle = self, layout = LAYOUTS.wide }
       end)
     end
     return original.drawPicsLayer(self, slide, sx, sy, onlySide, ...)
   end
+
+  -- ------- the window around the battle
+
+  -- The battle screen is centered in the window and rarely fills it.  Paint the
+  -- same scene behind it at the same scale, so the edges cannot be seen.  A
+  -- menu that covers the battle, and BATTLE BG set to BLACK or WORLD, keep the
+  -- engine's own surround.
+  mod.hooks:wrap("render.letterbox", function(next, ctx)
+    next(ctx)
+    local now = drawn
+    drawn = nil
+    if not now or broken or ctx.worldActive or not mod.options:get("window") then return end
+    local battle = now.battle
+    if battle:bgMode() ~= "white" or FaithfulRes.scaleCap() then return end
+    guarded(function()
+      local g = love.graphics
+      local r = Renderer:frameRects()
+      local left, top = (r.vux - r.uox) / r.Ux, (r.vuy - r.uoy) / r.Uy
+      g.translate(r.uox, r.uoy)
+      g.scale(r.Ux, r.Uy)
+      g.setScissor(r.vux, r.vuy, r.vuw, r.vuh)
+      setFieldColor(battle)
+      local right, bottom = left + r.vuw / r.Ux, top + r.vuh / r.Uy
+      paint(battle, now.layout, left, top, right, bottom)
+      local fx = battle.fx
+      if fx and fx.flash and fx.flash > 0 and battle.frame % 4 < 2 then
+        g.setColor(1, 1, 1, 0.85)
+        g.rectangle("fill", left, top, right - left, bottom - top)
+      end
+    end)
+  end)
 
   -- ------- back sprites
 

@@ -9,7 +9,7 @@
       "folder": "kanto_biomes",
       "title": "Kanto Biomes",
       "author": "ppoggi",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "summary": "Groups Kanto's wild areas into biomes. Every area in a biome shares one pool of wild Pokemon.",
       "categories": [
         "GAMEPLAY"
@@ -19,7 +19,7 @@
         "gen1"
       ],
       "repo": "https://github.com/ppoggi/kanto-mods",
-      "downloadURL": "https://ppoggi.github.io/kanto-mods/download/kanto_biomes-0.7.0.zip",
+      "downloadURL": "https://ppoggi.github.io/kanto-mods/download/kanto_biomes-0.8.0.zip",
       "update_check": "off",
       "api": 2,
       "game_version": ">=0.0.0-0 <2.0.0",

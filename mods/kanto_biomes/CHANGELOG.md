@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0
+
+### Added
+
+- BATTLE STYLE: five looks for every battle background, one for each of the first
+  five generations. In GEN 5, clouds, dust and snow drift; GEN 5 MOVEMENT turns
+  that off.
+- FULL SCREEN: the background covers the whole window, not only the battle.
+
+### Changed
+
+- All backgrounds are redrawn. GEN 4 is closest to the old ones, and the default.
+- Fewer trees in the grassland. The emblems on gym walls are plain diamonds.
+
 ## 0.7.0
 
 ### Added

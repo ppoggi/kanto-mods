@@ -45,7 +45,8 @@ on, Pokemon that would have outgrown an area appear evolved.
 Battles are fought in front of the place you are in: one scene per biome, plus
 the Mansion, open water (surfing, fishing and swimmers), gyms in each leader's
 color, the Elite Four, offices, the S.S. Anne and a plain room. They work in both
-battle layouts. The black-and-white color modes (OG, OG INV, CLASSIC) keep the
+battle layouts, and cover the whole window when BATTLE BG is WHITE. There are five
+styles to choose from, one for each of the first five generations. The black-and-white color modes (OG, OG INV, CLASSIC) keep the
 original white field.
 
 The engine has no hook for this, so the mod wraps some of its battle drawing
@@ -70,6 +71,11 @@ Then start the game and check it is on in the F10 mod manager.
   uses map palettes, so this has no effect in the other modes.
 
 - **BATTLE SCENES**: draw the battle backgrounds.
+- **BATTLE STYLE**: GEN 1 to GEN 5. It can be changed at any time.
+- **FULL SCREEN**: also cover the empty space around the battle.
+- **GEN 5 MOVEMENT**: let clouds, dust and snow drift in the GEN 5 style.
+
+To change them, open the START menu, choose MODS, Kanto Biomes, then OPTIONS.
 
 ## Changing the biomes
 

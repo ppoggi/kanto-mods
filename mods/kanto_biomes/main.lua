@@ -14,6 +14,10 @@ return function(mod)
     { key = "banner", label = "BIOME BANNER", type = "toggle", default = true },
     { key = "colors", label = "BIOME COLORS", type = "toggle", default = true },
     { key = "scenes", label = "BATTLE SCENES", type = "toggle", default = true },
+    { key = "style", label = "BATTLE STYLE", type = "choice", default = 4,
+      choices = { { "GEN 1", 1 }, { "GEN 2", 2 }, { "GEN 3", 3 }, { "GEN 4", 4 }, { "GEN 5", 5 } } },
+    { key = "window", label = "FULL SCREEN", type = "toggle", default = true },
+    { key = "motion", label = "GEN 5 MOVEMENT", type = "toggle", default = true },
   })
 
   -- ------- data

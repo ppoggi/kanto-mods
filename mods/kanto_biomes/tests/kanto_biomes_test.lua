@@ -313,9 +313,15 @@ options.colors = true
 -- ------- battle backgrounds
 
 local function hasArt(scene)
-  local f = io.open("mods/kanto_biomes/assets/battle/" .. tostring(scene) .. ".png", "rb")
-  if f then f:close() end
-  return f ~= nil
+  for style = 1, 5 do
+    local f = io.open(("mods/kanto_biomes/assets/battle/gen%d/%s.png"):format(style, scene), "rb")
+    if not f then return false end
+    f:seek("set", 16) -- the width and height in a PNG header
+    local size = f:read(8)
+    f:close()
+    if size ~= "\0\0\1\64\0\0\0\248" then return false end -- 320 x 248
+  end
+  return true
 end
 for id, biome in pairs(api.biomes) do T.check(hasArt(biome.scene), id .. " has a background") end
 local scenes = dofile("mods/kanto_biomes/scenes.lua")
@@ -329,6 +335,13 @@ for id, scene in pairs(scenes.maps) do
 end
 for _, scene in ipairs({ scenes.water, scenes.outdoors, scenes.indoors }) do
   T.check(hasArt(scene), scene .. " background exists")
+end
+for scene, layers in pairs(scenes.moving) do
+  for _, part in ipairs(layers.sky and { "_sky", "_move" } or { "_move" }) do
+    local f = io.open("mods/kanto_biomes/assets/battle/gen5/" .. scene .. part .. ".png", "rb")
+    T.check(f, scene .. part .. " exists")
+    if f then f:close() end
+  end
 end
 local scene = api.battleScene
 T.eq(scene("CERULEAN_GYM", "GYM"), "gym_misty", "each gym has its leader's color")
