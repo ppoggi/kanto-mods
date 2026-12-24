@@ -99,7 +99,8 @@ for id in pairs(kanto.maps) do mapIds[id] = true end
 
 -- a species must not appear below the level it evolves at
 local EVOLVED = {
-  METAPOD = 7, BUTTERFREE = 10, KAKUNA = 7, BEEDRILL = 10, PIDGEOTTO = 18,
+  -- the original game has Metapod and Kakuna from level 4
+  METAPOD = 4, BUTTERFREE = 10, KAKUNA = 4, BEEDRILL = 10, PIDGEOTTO = 18,
   RATICATE = 20, FEAROW = 20, ARBOK = 22, SANDSLASH = 22, NIDORINA = 16,
   NIDORINO = 16, GOLBAT = 22, GLOOM = 21, PARASECT = 24, VENOMOTH = 31,
   DUGTRIO = 26, GOLDUCK = 33, PRIMEAPE = 28, POLIWHIRL = 25, MACHOKE = 28,
@@ -215,11 +216,30 @@ end
 
 -- ------- outgrown Pokemon
 
+local world = WorldAPI.new({ data = data }, "test")
+local function near(mapId, terrain, counts, label)
+  local dist, total = world:effectiveEncounters(mapId, terrain).dist, 0
+  for _, w in pairs(dist) do total = total + w end
+  T.check(math.abs(total - 256) < 1e-6, label .. ": weights keep their total")
+  local worst = 0
+  for id in pairs(dist) do
+    worst = math.max(worst, math.abs(dist[id] / total - (counts[id] or 0) / N))
+  end
+  for id in pairs(counts) do T.check(dist[id], label .. ": previewed " .. id) end
+  T.check(worst < 0.02, label .. ": preview matches rolls, off by " .. worst)
+end
+
 do
   local r5 = roll("ROUTE_5", "grass", N)
-  T.check(r5.PIDGEOTTO and not r5.PIDGEY and not r5.PIDGEOT, "an outgrown Pokemon appears evolved")
+  T.check(r5.PIDGEY and r5.PIDGEOTTO and not r5.PIDGEOT, "an outgrown Pokemon appears in both forms")
+  local before = api.biomes.GRASSLAND.land[1][2]
+  local own = api.biomes.GRASSLAND.land[2][2]
+  T.check(math.abs(r5.PIDGEY / r5.PIDGEOTTO - (before / 2) / (own + before / 2)) < 0.12,
+    "half of them evolved: " .. r5.PIDGEY .. " to " .. r5.PIDGEOTTO)
+  near("ROUTE_5", "grass", r5, "ROUTE_5")
   local north = roll("SAFARI_ZONE_NORTH", "grass", N)
-  T.check(north.PIDGEOT and not north.PIDGEY, "twice if both are outgrown")
+  T.check(north.PIDGEY and north.PIDGEOTTO and north.PIDGEOT, "all three if two are outgrown")
+  T.check(not north.CATERPIE and not north.METAPOD, "early bugs stay in the early game")
   T.check(north.IVYSAUR and math.abs(north.VENUSAUR / N - 0.01) < 0.004,
     "but a 1% Pokemon stays at 1%")
   local tower = roll("POKEMON_TOWER_3F", "grass", N)
@@ -229,8 +249,17 @@ end
 
 -- ------- elite cave
 
+local FULLY_EVOLVED = set({ "GOLBAT", "DUGTRIO", "GOLEM", "MACHAMP", "RHYDON", "HYPNO",
+  "WEEZING", "MUK", "ARCANINE", "MAGMAR", "ELECTABUZZ", "ALAKAZAM", "GENGAR", "SNORLAX",
+  "KABUTOPS", "OMASTAR", "AERODACTYL", "DRAGONITE", "MEW", "SLOWBRO", "GYARADOS", "LAPRAS" })
+
 local vr, vrLevels = roll("VICTORY_ROAD_1F", "indoor", N)
 local cc = roll("CERULEAN_CAVE_B1F", "indoor", N)
+for _, id in ipairs({ "land", "water" }) do
+  for _, row in ipairs(api.biomes.ELITE[id]) do
+    T.check(FULLY_EVOLVED[row[1]], row[1] .. " is fully evolved")
+  end
+end
 T.check(vr.GOLBAT and vr.DRAGONITE and not vr.ZUBAT, "Victory Road uses the elite pool")
 T.check(cc.MEW and not vr.MEW, "Mew is only in Cerulean Cave")
 T.check(vrLevels[40] and vrLevels[48] and not vrLevels[22], "Victory Road's levels are raised")
@@ -266,31 +295,19 @@ local function fish(rod, mapId, enc)
 end
 local caught = {}
 for _ = 1, 2000 do
-  local enc = fish("SUPER_ROD", "ROUTE_12", { species = "FIXMON_A", level = 15 })
+  local enc = fish("SUPER_ROD", "ROUTE_24", { species = "FIXMON_A", level = 15 })
   caught[enc.species] = true
   if enc.level ~= 15 then T.check(false, "fishing must keep the level") end
 end
 T.check(caught.DRATINI and caught.GOLDEEN and not caught.FIXMON_A, "rods use the biome's water pool")
-T.eq(fish("OLD_ROD", "ROUTE_12", { species = "MAGIKARP", level = 5 }).species, "MAGIKARP",
+T.eq(fish("OLD_ROD", "ROUTE_24", { species = "MAGIKARP", level = 5 }).species, "MAGIKARP",
   "the Old Rod is unchanged")
-T.eq(fish("SUPER_ROD", "ROUTE_12", nil), nil, "no bite is still no bite")
+T.eq(fish("SUPER_ROD", "ROUTE_24", nil), nil, "no bite is still no bite")
 T.eq(fish("GOOD_ROD", "PALLET_TOWN", { species = "FIXMON_A", level = 10 }).species, "FIXMON_A",
   "no biome, no change")
 
 -- ------- the preview agrees with the rolls
 
-local world = WorldAPI.new({ data = data }, "test")
-local function near(mapId, terrain, counts, label)
-  local dist, total = world:effectiveEncounters(mapId, terrain).dist, 0
-  for _, w in pairs(dist) do total = total + w end
-  T.check(math.abs(total - 256) < 1e-6, label .. ": weights keep their total")
-  local worst = 0
-  for id in pairs(dist) do
-    worst = math.max(worst, math.abs(dist[id] / total - (counts[id] or 0) / N))
-  end
-  for id in pairs(counts) do T.check(dist[id], label .. ": previewed " .. id) end
-  T.check(worst < 0.02, label .. ": preview matches rolls, off by " .. worst)
-end
 near("ROUTE_1", "grass", r1, "ROUTE_1")
 near("ROUTE_7", "grass", r7, "ROUTE_7")
 options.share = 50

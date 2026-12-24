@@ -5,13 +5,13 @@ pool of wild Pokemon. For Red, Blue and Yellow.
 
 | Biome | Where |
 |---|---|
-| Grassland | Routes 1, 5-8, 22, Safari Zone West |
-| Forest | Routes 2, 24, 25, Viridian Forest, Safari Zone North |
+| Grassland | Routes 1, 5-8, 11, 15, 16, 22, Safari Zone West |
+| Forest | Route 2, Viridian Forest, Safari Zone North |
 | Mountain | Routes 3, 4, 9, 10, 23 |
 | Cave | Mt. Moon, Diglett's Cave, Rock Tunnel |
-| Wetland | Routes 11-15, Safari Zone Center |
-| Coast | Routes 19-21 |
-| Savanna | Routes 16-18, Safari Zone East |
+| Wetland | Routes 24, 25, Safari Zone Center |
+| Coast | Routes 12-14, 17-21 |
+| Savanna | Safari Zone East |
 | Ice Cavern | Seafoam Islands |
 | Haunted | Pokemon Tower, Pokemon Mansion |
 | Power Plant | Power Plant |
@@ -38,7 +38,8 @@ evolutions do, and the four legendaries.
 Gifts, trainers and legendary encounters are unchanged.
 
 Kanto Level Caps is a companion mod that raises levels across the game. With it
-on, Pokemon that would have outgrown an area appear evolved.
+on, half of the Pokemon that would have outgrown an area appear evolved. The Elite
+Cave only has fully evolved Pokemon either way.
 
 ## Battle backgrounds
 

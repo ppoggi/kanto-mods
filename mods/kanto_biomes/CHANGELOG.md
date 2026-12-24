@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.0
+
+### Changed
+
+- Routes follow their landscape. Routes 12-14, 17 and 18 are Coast, Routes 11, 15
+  and 16 are Grassland, and Routes 24 and 25 are Wetland.
+- Pokemon live where their descriptions say. Among others, the Coast has Spearow,
+  Shellder, Staryu, Wartortle and Vaporeon on land, Oddish keeps to grassland,
+  Venonat to forests, and Hitmonlee, Hitmonchan, Flareon and Ditto to towns.
+- Where a mod raises an area's levels, half of the Pokemon that would have evolved
+  now keep their lower form. Before, all of them appeared evolved.
+- Wild Metapod and Kakuna appear from level 4, as in the original game.
+
 ## 0.9.0
 
 ### Added

@@ -22,9 +22,11 @@
 -- Add only = { MAP, ... } to keep a row to some of the maps.
 --
 -- If a mod raises an area's levels at least 10 past a species' evolution level
--- (45 for a stone), it appears evolved there.  Species with a fixed share never
--- gain from this.  Add young = true to keep a row as it is, for a Pokemon that
--- would otherwise be found nowhere.
+-- (45 for a stone), half of them appear evolved there.  Species with a fixed
+-- share never gain from this.  Add young = true to keep a row as it is.
+--
+-- A map's biome follows its landscape, and a species' biome follows where its
+-- Pokedex entries and habitat say it lives.
 --
 -- The four Safari Zone areas each belong to a different biome.
 --
@@ -76,21 +78,22 @@ return {
     name = "GRASSLAND",
     scene = "grassland",
     maps = {
-      "ROUTE_1", "ROUTE_5", "ROUTE_6", "ROUTE_7", "ROUTE_8", "ROUTE_22",
-      "SAFARI_ZONE_WEST",
+      "ROUTE_1", "ROUTE_5", "ROUTE_6", "ROUTE_7", "ROUTE_8", "ROUTE_11",
+      "ROUTE_15", "ROUTE_16", "ROUTE_22", "SAFARI_ZONE_WEST",
     },
     land = {
-      { "PIDGEY", 15 }, { "PIDGEOTTO", 6, 18 },
-      { "RATTATA", 15 }, { "RATICATE", 5, 20 },
-      { "NIDORAN_M", 6 }, { "NIDORAN_F", 6 },
-      { "ODDISH", 6, 8 }, { "GLOOM", 4, 21 },
-      { "JIGGLYPUFF", 5 }, { "DROWZEE", 5, 9 }, { "HYPNO", 2, 26 },
-      { "GROWLITHE", 5, 12 }, { "VULPIX", 5, 12 },
-      { "DODUO", 5, 18 }, { "FARFETCHD", 6, 15 },
-      { "TAUROS", 2, 18 }, { "LICKITUNG", 4, 18 },
-      { "SCYTHER", 2, 20 }, { "CHANSEY", 2, 20 },
-      -- rare evolved forms
-      { "NINETALES", 5, 30 }, { "WIGGLYTUFF", 5, 30 },
+      { "PIDGEY", 13 }, { "PIDGEOTTO", 5, 18 },
+      { "RATTATA", 14 }, { "RATICATE", 5, 20 },
+      { "NIDORAN_M", 6 }, { "NIDORINO", 4, 16 }, { "NIDOKING", 2, 36 },
+      { "NIDORAN_F", 6 }, { "NIDORINA", 4, 16 }, { "NIDOQUEEN", 2, 36 },
+      { "ODDISH", 8, 8 }, { "GLOOM", 4, 21 }, { "VILEPLUME", 3, 30 },
+      { "EKANS", 5, 9 }, { "ARBOK", 3, 22 },
+      { "JIGGLYPUFF", 5 }, { "WIGGLYTUFF", 3, 30 }, { "DROWZEE", 5, 9 },
+      { "HYPNO", 2, 26 },
+      { "GROWLITHE", 5, 12 }, { "VULPIX", 5, 12 }, { "NINETALES", 3, 30 },
+      { "DODUO", 5, 18 }, { "PONYTA", 5, 18 }, { "RAPIDASH", 2, 40 },
+      { "FARFETCHD", 5, 15 }, { "LICKITUNG", 4, 18 },
+      { "TAUROS", 2, 18 }, { "KANGASKHAN", 2, 20 }, { "SCYTHER", 2, 20 },
     },
     water = FRESH,
   },
@@ -100,17 +103,18 @@ return {
     scene = "forest",
     palette = "VIRIDIAN",
     maps = {
-      "ROUTE_2", "VIRIDIAN_FOREST", "ROUTE_24", "ROUTE_25",
-      "SAFARI_ZONE_NORTH",
+      "ROUTE_2", "VIRIDIAN_FOREST", "SAFARI_ZONE_NORTH",
     },
     land = {
-      { "CATERPIE", 12, nil, 14 }, { "METAPOD", 5, 7, 18 }, { "BUTTERFREE", 4, 10 },
-      { "WEEDLE", 12, nil, 14 }, { "KAKUNA", 5, 7, 18 }, { "BEEDRILL", 4, 10 },
-      { "PIDGEY", 7 }, { "PIKACHU", 5 },
-      { "ODDISH", 7, 8 }, { "BELLSPROUT", 7, 8 }, { "WEEPINBELL", 3, 21 },
+      { "CATERPIE", 12, nil, 14 }, { "METAPOD", 5, 4, 18 }, { "BUTTERFREE", 4, 10 },
+      { "WEEDLE", 12, nil, 14 }, { "KAKUNA", 5, 4, 18 }, { "BEEDRILL", 4, 10 },
+      { "PIDGEY", 7 }, { "PIDGEOTTO", 5, 18 }, { "PIDGEOT", 3, 36 },
+      { "PIKACHU", 5 },
+      { "BELLSPROUT", 7, 8 }, { "WEEPINBELL", 3, 21 },
       { "PARAS", 5, 8 }, { "PARASECT", 3, 24 },
-      { "VENONAT", 5, 10 }, { "VENOMOTH", 3, 31 },
-      { "EXEGGCUTE", 5, 10 }, { "PINSIR", 2, 12 }, { "SCYTHER", 2, 12 },
+      { "VENONAT", 5, 6 }, { "VENOMOTH", 3, 31 },
+      { "EXEGGCUTE", 5, 6 }, { "TANGELA", 4, 20 }, { "PINSIR", 3, 12 },
+      { "SCYTHER", 2, 12 },
       -- rare gifts and evolved forms
       { "IVYSAUR", 3, 16 }, { "VENUSAUR", "1%", 32 }, { "EXEGGUTOR", 5, 30 },
     },
@@ -128,12 +132,11 @@ return {
       { "GEODUDE", 8 }, { "GRAVELER", 3, 25 },
       { "SANDSHREW", 8 }, { "SANDSLASH", 3, 22 },
       { "EKANS", 5 }, { "ARBOK", 3, 22 },
-      { "MACHOP", 5, 10 }, { "CUBONE", 5, 14 }, { "MAROWAK", 3, 28 },
+      { "MACHOP", 5, 10 }, { "MACHOKE", 3, 28 }, { "CUBONE", 5, 14 },
+      { "MAROWAK", 3, 28 },
       { "RHYHORN", 4, 15 }, { "RHYDON", 2, 42 }, { "RAPIDASH", 2, 40 },
-      -- rare gifts and evolved forms
-      { "CHARMELEON", 3, 16 }, { "CHARIZARD", "1%", 36 }, { "HITMONLEE", 3, 26 },
-      { "HITMONCHAN", 3, 26 }, { "PIDGEOT", 3, 36 }, { "NIDOKING", 5, 36 },
-      { "NIDOQUEEN", 5, 36 },
+      -- rare gifts
+      { "CHARMELEON", 3, 16 }, { "CHARIZARD", "1%", 36 },
     },
     water = FRESH,
   },
@@ -163,18 +166,18 @@ return {
     scene = "wetland",
     palette = "CELADON",
     maps = {
-      "ROUTE_11", "ROUTE_12", "ROUTE_13", "ROUTE_14", "ROUTE_15",
-      "SAFARI_ZONE_CENTER",
+      "ROUTE_24", "ROUTE_25", "SAFARI_ZONE_CENTER",
     },
     land = {
-      { "ODDISH", 12 }, { "GLOOM", 5, 21 },
-      { "BELLSPROUT", 12 }, { "WEEPINBELL", 5, 21 },
-      { "VENONAT", 9 }, { "VENOMOTH", 3, 31 },
-      { "PARAS", 5 }, { "PARASECT", 3, 24 },
-      { "POLIWAG", 7 }, { "PSYDUCK", 7 }, { "SLOWPOKE", 5 },
-      { "TANGELA", 4, 20 }, { "FARFETCHD", 6, 20 }, { "DITTO", 5, 23 },
-      -- rare evolved forms
-      { "VILEPLUME", 5, 30 }, { "VICTREEBEL", 5, 30 }, { "POLIWRATH", 5, 30 },
+      { "POLIWAG", 14 }, { "POLIWHIRL", 6, 25 }, { "PSYDUCK", 14 },
+      { "GOLDUCK", 5, 33 },
+      { "SLOWPOKE", 10 }, { "SLOWBRO", 4, 37 },
+      { "BELLSPROUT", 10 }, { "WEEPINBELL", 5, 21 },
+      { "PARAS", 7 }, { "PARASECT", 3, 24 },
+      { "TANGELA", 5, 14 }, { "FARFETCHD", 6, 12 },
+      -- rare gifts and evolved forms
+      { "WARTORTLE", 3, 16 }, { "VAPOREON", "5%", 25 }, { "POLIWRATH", 5, 30 },
+      { "VICTREEBEL", 5, 30 },
     },
     water = {
       { "POLIWAG", 30 }, { "POLIWHIRL", 12, 23 },
@@ -188,11 +191,17 @@ return {
     name = "COAST",
     scene = "coast",
     palette = "CERULEAN",
-    maps = { "ROUTE_19", "ROUTE_20", "ROUTE_21" },
+    maps = {
+      "ROUTE_12", "ROUTE_13", "ROUTE_14", "ROUTE_17", "ROUTE_18", "ROUTE_19",
+      "ROUTE_20", "ROUTE_21",
+    },
     land = {
-      { "KRABBY", 8 }, { "KINGLER", 3, 28 },
-      { "PIDGEY", 18 }, { "PIDGEOTTO", 15, 18 },
-      { "PSYDUCK", 15 }, { "SLOWPOKE", 12 },
+      { "KRABBY", 16 }, { "KINGLER", 5, 28 }, { "SPEAROW", 14 },
+      { "FEAROW", 6, 20 },
+      { "SHELLDER", 10, young = true }, { "STARYU", 10, young = true },
+      { "SLOWPOKE", 10 }, { "SLOWBRO", 4, 37 },
+      -- rare gifts
+      { "WARTORTLE", 4, 16 }, { "BLASTOISE", "1%", 36 }, { "VAPOREON", "5%", 25 },
     },
     water = COAST_SEA,
   },
@@ -201,7 +210,7 @@ return {
     name = "SAVANNA",
     scene = "savanna",
     palette = "SAFFRON",
-    maps = { "ROUTE_16", "ROUTE_17", "ROUTE_18", "SAFARI_ZONE_EAST" },
+    maps = { "SAFARI_ZONE_EAST" },
     land = {
       { "DODUO", 16 }, { "DODRIO", 3, 31 },
       { "SPEAROW", 12 }, { "FEAROW", 6, 20 },
@@ -211,8 +220,8 @@ return {
       { "EKANS", 6 }, { "ARBOK", 3, 22 },
       { "PONYTA", 6 }, { "DROWZEE", 5 }, { "RHYHORN", 4 },
       { "TAUROS", 2 }, { "KANGASKHAN", 2 }, { "LICKITUNG", 4 },
-      -- rare gift
-      { "FLAREON", "5%", 25 },
+      -- rare evolved forms
+      { "NIDOKING", 3, 36 }, { "NIDOQUEEN", 3, 36 },
     },
     water = FRESH,
   },
@@ -235,7 +244,7 @@ return {
     surf = { SEAFOAM_ISLANDS_B3F = { 30, 40 }, SEAFOAM_ISLANDS_B4F = { 30, 40 } },
   },
 
-  -- The hardest areas in the game.  Every row fits every level, so the pool is
+  -- The hardest areas in the game: fully evolved Pokemon only.  Every row fits every level, so the pool is
   -- the same on each floor apart from Mew.
   ELITE = {
     name = "ELITE CAVE",
@@ -361,7 +370,8 @@ return {
       { "GROWLITHE", 6, 10 }, { "ABRA", 4, 8 },
       { "MR_MIME", 3, 20 }, { "JYNX", 3, 25 }, { "CHANSEY", 2, 20 },
       -- rare gifts and evolved forms
-      { "EEVEE", 3, 20 }, { "KADABRA", 4, 20 },
+      { "EEVEE", 3, 20 }, { "FLAREON", "5%", 25 }, { "KADABRA", 4, 20 },
+      { "HITMONLEE", 3, 20 }, { "HITMONCHAN", 3, 20 }, { "DITTO", 4, 20 },
     },
     water = {
       { "MAGIKARP", 25 }, { "GOLDEEN", 20 }, { "POLIWAG", 15 },

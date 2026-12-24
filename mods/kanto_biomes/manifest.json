@@ -1,7 +1,7 @@
 {
   "id": "kanto_biomes",
   "name": "Kanto Biomes",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
