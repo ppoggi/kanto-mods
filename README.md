@@ -2,6 +2,7 @@
 
 Four mods for [gen1recomp](https://github.com/bryanthaboi/gen1recomp), for Red
 and Blue. What each one changes, in full: https://ppoggi.github.io/kanto-mods/
+The [Pokemon tab](https://ppoggi.github.io/kanto-mods/#pokemon) looks up any Pokemon or move.
 
 | Mod | What it does |
 |---|---|
