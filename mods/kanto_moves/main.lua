@@ -55,6 +55,7 @@ return function(mod)
       for i, row in ipairs(set.learn) do learnset[i] = { level = row[1], move = row[2] } end
       mod.content.pokemon:patch(species, {
         level1Moves = set.start, learnset = learnset, tmhm = set.machines,
+        types = set.types, -- nil keeps its own
       })
     end
   end

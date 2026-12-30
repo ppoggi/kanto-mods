@@ -13,6 +13,7 @@
 -- such as Leek Slash and Stone Coil, go where they help it most.  Every other
 -- move that suits it is in "tutors": { lowest level, move }, taught by the tutor of
 -- that type.  A move in both can be taught earlier than it is learned.
+-- "types" is only there for a Pokemon whose types change.
 return {
   BULBASAUR = {
     start = { "TACKLE", "GROWL" },
@@ -1747,6 +1748,7 @@ return {
     },
   },
   SEADRA = {
+    types = { "WATER", "DRAGON" },
     start = { "BUBBLE", "SMOKESCREEN" },
     learn = {
       { 19, "SMOKESCREEN" }, { 24, "LEER" }, { 30, "WATER_GUN" },

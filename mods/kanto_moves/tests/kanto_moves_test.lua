@@ -42,6 +42,7 @@ species("ZUBAT", { "POISON", "FLYING" }, { evolutions = { { method = "LEVEL", le
 species("GOLBAT", { "POISON", "FLYING" })
 species("SNORLAX", { "NORMAL" })
 species("SLOWBRO", { "WATER", "PSYCHIC_TYPE" })
+species("SEADRA", { "WATER", "WATER" })
 for i, move in ipairs({ "DIG", "MEGA_PUNCH", "TOXIC" }) do
   data.items["TM_" .. move] = { id = "TM_" .. move, name = "TM0" .. i, price = 2000,
     machine = { kind = "TM", move = move, number = i } }
@@ -498,6 +499,9 @@ T.check(table.concat(Pokemon.movesAtLevel(data.pokemon.SNORLAX, 48), " "):find("
 for _, id in ipairs({ "RAICHU", "CLEFABLE", "WIGGLYTUFF" }) do
   T.eq(#learnsets[id].learn, 0, id .. " learns nothing more by level")
 end
+
+T.eq(table.concat(data.pokemon.SEADRA.types, " "), "WATER DRAGON", "Seadra is Water and Dragon")
+T.eq(table.concat(data.pokemon.SLOWBRO.types, " "), "WATER PSYCHIC_TYPE", "the others keep their types")
 
 -- each new move is learned by level by the Pokemon it was made for
 for id, added in pairs({ HITMONLEE = { 58, "HAMMER_KICK" }, MUK = { 41, "GRIME_SLAM" },

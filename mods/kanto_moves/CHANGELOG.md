@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1
+
+### Changed
+
+- Seadra is now Water and Dragon.
+
 ## 0.6.0
 
 ### Changed

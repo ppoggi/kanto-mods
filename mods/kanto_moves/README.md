@@ -58,6 +58,7 @@ Yellow is untested: some of its maps and learnsets differ.
 ## Good to know
 
 - Pokemon in a saved game keep their moves. Trainers use the new learnsets.
+- Seadra is Water and Dragon, including one you already have.
 - New moves borrow the animation of an old one, and Metronome never picks them.
 - It works alone or with Kanto Biomes and Kanto Level Caps.
 - The bag, the selling list and the PC show a TM with its move, such as "TM28 DIG".
