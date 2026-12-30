@@ -110,6 +110,7 @@ for class, rows in pairs(teams.elite) do
   T.eq(#data.trainers[class].parties[1], 5, class .. " has five Pokemon")
   for _, row in ipairs(rows) do
     checkMoves(class .. " " .. row[1], row[3])
+    if row.hardMoves then checkMoves("Hard Mode " .. row[1], row.hardMoves) end
     if not teams.hardTeams[class] then
       T.check(row.hard > 100, row[1] .. " is above 100 in Hard Mode")
       top = math.max(top, row.hard)
@@ -195,6 +196,7 @@ local function party(class, index, slots)
     class, index, slots or data.trainers[class].parties[index])
 end
 T.eq(party("OPP_LANCE", 1)[5].level, 62, "usual levels at first")
+T.eq(party("OPP_LANCE", 1)[3].moves[1], "SURF", "and the usual moves")
 local koga = party("OPP_KOGA", 1, { { species = "WEEZING", level = 50, moves = { "TACKLE" } } })
 T.eq(table.concat(koga[1].moves, " "), table.concat(teams.gyms.OPP_KOGA[1].as.WEEZING, " "),
   "an evolved Koffing gets Weezing's moves")
@@ -209,6 +211,8 @@ T.eq(rivalKnows("OPP_RIVAL1", 2, "SQUIRTLE", 8), "BUBBLE TACKLE TAIL_WHIP", "fro
 T.eq(rivalKnows("OPP_RIVAL1", 1, "SQUIRTLE", 5), "SPLASH", "but not in the first")
 run.loader.modSave.kanto_leaders = { hard = true }
 T.eq(party("OPP_LANCE", 1)[5].level, 110, "higher in Hard Mode")
+T.eq(party("OPP_LANCE", 1)[3].moves[1], "HYDRO_PUMP", "with stronger moves where a row has them")
+T.eq(party("OPP_LANCE", 1)[1].moves[1], "TIDEBREAKER", "and the usual ones where it has none")
 T.eq(party("OPP_LORELEI", 1)[5].species, "ARTICUNO", "Lorelei brings Articuno")
 T.eq(party("OPP_RIVAL3", 2)[6].species, "VENUSAUR", "the Champion ends with the right starter")
 T.eq(party("OPP_RIVAL3", 2)[6].level, 112, "at level 112")

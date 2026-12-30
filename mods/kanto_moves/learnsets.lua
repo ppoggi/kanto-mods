@@ -146,10 +146,11 @@ return {
     start = { "TACKLE", "TAIL_WHIP", "BUBBLE", "WATER_GUN" },
     learn = {
       { 8, "BUBBLE" }, { 15, "WATER_GUN" }, { 24, "BITE" }, { 31, "WITHDRAW" },
-      { 37, "BUBBLEBEAM" }, { 42, "SKULL_BASH" }, { 52, "HYDRO_PUMP" },
+      { 37, "BUBBLEBEAM" }, { 42, "SKULL_BASH" }, { 47, "TIDEBREAKER" },
+      { 52, "HYDRO_PUMP" },
     },
     tutors = {
-      { 26, "BUBBLEBEAM" }, { 40, "SLASH" }, { 50, "TIDEBREAKER" },
+      { 26, "BUBBLEBEAM" }, { 40, "SLASH" },
     },
     machines = {
       "MEGA_PUNCH", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -243,8 +244,8 @@ return {
     start = { "GUST", "SAND_ATTACK" },
     learn = {
       { 5, "SAND_ATTACK" }, { 12, "QUICK_ATTACK" }, { 21, "WHIRLWIND" },
-      { 31, "WING_ATTACK" }, { 40, "AGILITY" }, { 49, "MIRROR_MOVE" },
-      { 56, "SKY_ATTACK" },
+      { 26, "JETSTREAM" }, { 31, "WING_ATTACK" }, { 40, "AGILITY" },
+      { 49, "MIRROR_MOVE" }, { 56, "SKY_ATTACK" },
     },
     tutors = {
       { 5, "PECK" }, { 5, "TACKLE" }, { 36, "DRILL_PECK" },
@@ -259,8 +260,9 @@ return {
     start = { "GUST", "SAND_ATTACK", "QUICK_ATTACK" },
     learn = {
       { 5, "SAND_ATTACK" }, { 12, "QUICK_ATTACK" }, { 21, "WHIRLWIND" },
-      { 31, "WING_ATTACK" }, { 39, "DRILL_PECK" }, { 44, "AGILITY" },
-      { 49, "DOUBLE_EDGE" }, { 54, "MIRROR_MOVE" }, { 59, "SKY_ATTACK" },
+      { 26, "JETSTREAM" }, { 31, "WING_ATTACK" }, { 39, "DRILL_PECK" },
+      { 44, "AGILITY" }, { 49, "DOUBLE_EDGE" }, { 54, "MIRROR_MOVE" },
+      { 59, "SKY_ATTACK" },
     },
     tutors = {
       { 5, "TACKLE" },
@@ -318,9 +320,9 @@ return {
   FEAROW = {
     start = { "PECK", "GROWL", "LEER" },
     learn = {
-      { 9, "LEER" }, { 15, "FURY_ATTACK" }, { 25, "MIRROR_MOVE" },
-      { 34, "DRILL_PECK" }, { 43, "AGILITY" }, { 50, "DOUBLE_EDGE" },
-      { 56, "SKY_ATTACK" },
+      { 9, "LEER" }, { 15, "FURY_ATTACK" }, { 20, "JETSTREAM" },
+      { 25, "MIRROR_MOVE" }, { 34, "DRILL_PECK" }, { 43, "AGILITY" },
+      { 50, "DOUBLE_EDGE" }, { 56, "SKY_ATTACK" },
     },
     tutors = {
       { 5, "TACKLE" }, { 26, "WING_ATTACK" },
@@ -349,8 +351,9 @@ return {
   ARBOK = {
     start = { "WRAP", "LEER", "POISON_STING" },
     learn = {
-      { 10, "POISON_STING" }, { 17, "BITE" }, { 22, "VENOM_LANCE" }, { 27, "GLARE" },
-      { 36, "SCREECH" }, { 41, "COBRA_STRIKE" }, { 47, "ACID" },
+      { 10, "POISON_STING" }, { 17, "BITE" }, { 22, "VENOM_LANCE" },
+      { 27, "GLARE" }, { 36, "SCREECH" }, { 41, "COBRA_STRIKE" }, { 47, "ACID" },
+      { 53, "DREAD_GAZE" },
     },
     tutors = {
       { 32, "SLUDGE" },
@@ -451,8 +454,9 @@ return {
   NIDOQUEEN = {
     start = { "TACKLE", "SCRATCH", "TAIL_WHIP", "BODY_SLAM" },
     learn = {
-      { 8, "SCRATCH" }, { 14, "POISON_STING" }, { 23, "BODY_SLAM" }, { 31, "TREMOR" },
-      { 41, "DIG" }, { 52, "EARTHQUAKE" },
+      { 8, "SCRATCH" }, { 14, "POISON_STING" }, { 23, "BODY_SLAM" },
+      { 31, "TREMOR" }, { 41, "DIG" }, { 46, "VENOM_LANCE" },
+      { 52, "EARTHQUAKE" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN",
@@ -496,8 +500,9 @@ return {
   NIDOKING = {
     start = { "TACKLE", "HORN_ATTACK", "POISON_STING", "THRASH" },
     learn = {
-      { 8, "HORN_ATTACK" }, { 14, "POISON_STING" }, { 23, "THRASH" }, { 31, "TREMOR" },
-      { 41, "DIG" }, { 52, "EARTHQUAKE" },
+      { 8, "HORN_ATTACK" }, { 14, "POISON_STING" }, { 23, "THRASH" },
+      { 31, "TREMOR" }, { 41, "DIG" }, { 46, "VENOM_LANCE" },
+      { 52, "EARTHQUAKE" },
     },
     machines = {
       "MEGA_PUNCH", "MEGA_KICK", "TOXIC", "HORN_DRILL", "BODY_SLAM", "TAKE_DOWN",
@@ -538,7 +543,8 @@ return {
     start = { "EMBER", "TAIL_WHIP" },
     learn = {
       { 16, "QUICK_ATTACK" }, { 21, "ROAR" }, { 28, "CONFUSE_RAY" },
-      { 35, "FLAMETHROWER" }, { 42, "FIRE_SPIN" }, { 54, "FIRE_BLAST" },
+      { 35, "FLAMETHROWER" }, { 42, "FIRE_SPIN" }, { 48, "DREAD_GAZE" },
+      { 54, "FIRE_BLAST" },
     },
     tutors = {
       { 26, "DREAD_GAZE" }, { 41, "BOILOVER" },
@@ -551,7 +557,9 @@ return {
   },
   NINETALES = {
     start = { "EMBER", "TAIL_WHIP", "QUICK_ATTACK", "ROAR" },
-    learn = {},
+    learn = {
+      { 48, "DREAD_GAZE" },
+    },
     machines = {
       "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE", "DIG", "PSYCHIC_M", "TELEPORT",
       "DOUBLE_TEAM", "REFLECT", "BIDE", "FIRE_BLAST", "SWIFT", "REST", "THUNDER_WAVE",
@@ -696,8 +704,9 @@ return {
   VENOMOTH = {
     start = { "TACKLE", "DISABLE", "POISONPOWDER", "LEECH_LIFE" },
     learn = {
-      { 8, "ACID" }, { 24, "POISONPOWDER" }, { 27, "LEECH_LIFE" }, { 30, "STUN_SPORE" },
-      { 38, "PSYBEAM" }, { 43, "SLEEP_POWDER" }, { 50, "PSYCHIC_M" },
+      { 8, "ACID" }, { 24, "POISONPOWDER" }, { 27, "LEECH_LIFE" },
+      { 30, "STUN_SPORE" }, { 34, "SCALE_DUST" }, { 38, "PSYBEAM" },
+      { 43, "SLEEP_POWDER" }, { 50, "PSYCHIC_M" },
     },
     tutors = {
       { 33, "SCALE_DUST" }, { 34, "SLUDGE" },
@@ -838,7 +847,7 @@ return {
     start = { "BITE", "ROAR", "EMBER" },
     learn = {
       { 18, "EMBER" }, { 23, "LEER" }, { 30, "TAKE_DOWN" }, { 39, "AGILITY" },
-      { 50, "FLAMETHROWER" },
+      { 44, "CINDER_RUSH" }, { 50, "FLAMETHROWER" },
     },
     tutors = {
       { 36, "CINDER_RUSH" }, { 40, "BOILOVER" },
@@ -851,7 +860,9 @@ return {
   },
   ARCANINE = {
     start = { "ROAR", "EMBER", "LEER", "TAKE_DOWN" },
-    learn = {},
+    learn = {
+      { 44, "CINDER_RUSH" },
+    },
     machines = {
       "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE", "EARTHQUAKE",
       "FISSURE", "DIG", "DOUBLE_TEAM", "BIDE", "FIRE_BLAST", "SWIFT", "SKULL_BASH",
@@ -1163,11 +1174,12 @@ return {
   SLOWBRO = {
     start = { "CONFUSION", "DISABLE", "HEADBUTT", "BUBBLE" },
     learn = {
-      { 18, "DISABLE" }, { 22, "HEADBUTT" }, { 27, "GROWL" }, { 33, "WATER_GUN" },
-      { 37, "WITHDRAW" }, { 44, "AMNESIA" }, { 55, "PSYCHIC_M" }, { 60, "HYDRO_PUMP" },
+      { 18, "DISABLE" }, { 22, "HEADBUTT" }, { 27, "GROWL" },
+      { 33, "WATER_GUN" }, { 37, "WITHDRAW" }, { 44, "AMNESIA" },
+      { 50, "TIDEBREAKER" }, { 55, "PSYCHIC_M" }, { 60, "HYDRO_PUMP" },
     },
     tutors = {
-      { 24, "BUBBLEBEAM" }, { 29, "PSYBEAM" }, { 50, "TIDEBREAKER" },
+      { 24, "BUBBLEBEAM" }, { 29, "PSYBEAM" },
     },
     machines = {
       "MEGA_PUNCH", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN",
@@ -1304,17 +1316,17 @@ return {
   MUK = {
     start = { "POUND", "DISABLE", "POISON_GAS" },
     learn = {
-      { 10, "SMOG" }, { 20, "DOUBLESLAP" }, { 30, "POISON_GAS" }, { 33, "MINIMIZE" },
-      { 37, "SLUDGE" }, { 45, "HARDEN" }, { 53, "SCREECH" }, { 60, "ACID_ARMOR" },
+      { 10, "SMOG" }, { 20, "DOUBLESLAP" }, { 30, "POISON_GAS" },
+      { 33, "MINIMIZE" }, { 37, "SLUDGE" }, { 41, "GRIME_SLAM" },
+      { 45, "HARDEN" }, { 53, "SCREECH" }, { 60, "ACID_ARMOR" },
     },
     tutors = {
-      { 38, "MEGA_PUNCH" }, { 41, "GRIME_SLAM" },
+      { 38, "MEGA_PUNCH" },
     },
     machines = {
       "MEGA_PUNCH", "TOXIC", "BODY_SLAM", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM",
-      "RAGE", "EARTHQUAKE", "FISSURE", "BIDE", "SELFDESTRUCT", "SKULL_BASH", "REST",
-      "EXPLOSION", "SUBSTITUTE", "TREMOR", "SLUDGE", "HEADBUTT", "GRIME_SLAM",
-      "STRENGTH",
+      "RAGE", "BIDE", "SELFDESTRUCT", "SKULL_BASH", "REST", "EXPLOSION", "SUBSTITUTE",
+      "SLUDGE", "HEADBUTT", "GRIME_SLAM", "STRENGTH",
     },
   },
   SHELLDER = {
@@ -1363,11 +1375,11 @@ return {
   HAUNTER = {
     start = { "LICK", "CONFUSE_RAY", "NIGHT_SHADE" },
     learn = {
-      { 8, "SMOG" }, { 17, "ACID" }, { 29, "HYPNOSIS" }, { 38, "DREAM_EATER" },
-      { 43, "HAUNT" },
+      { 8, "SMOG" }, { 17, "ACID" }, { 25, "DREAD_GAZE" }, { 29, "HYPNOSIS" },
+      { 38, "DREAM_EATER" }, { 43, "HAUNT" },
     },
     tutors = {
-      { 28, "DREAD_GAZE" }, { 32, "SLUDGE" },
+      { 32, "SLUDGE" },
     },
     machines = {
       "MEGA_PUNCH", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "RAGE", "MEGA_DRAIN",
@@ -1380,11 +1392,11 @@ return {
   GENGAR = {
     start = { "LICK", "CONFUSE_RAY", "NIGHT_SHADE" },
     learn = {
-      { 8, "SMOG" }, { 17, "ACID" }, { 29, "HYPNOSIS" }, { 38, "DREAM_EATER" },
-      { 43, "HAUNT" },
+      { 8, "SMOG" }, { 17, "ACID" }, { 25, "DREAD_GAZE" }, { 29, "HYPNOSIS" },
+      { 38, "DREAM_EATER" }, { 43, "HAUNT" },
     },
     tutors = {
-      { 30, "DREAD_GAZE" }, { 34, "SLUDGE" },
+      { 34, "SLUDGE" },
     },
     machines = {
       "MEGA_PUNCH", "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "HYPER_BEAM", "RAGE",
@@ -1571,7 +1583,7 @@ return {
     learn = {
       { 22, "KARATE_CHOP" }, { 28, "STOMP" }, { 33, "ROLLING_KICK" },
       { 38, "JUMP_KICK" }, { 43, "FOCUS_ENERGY" }, { 48, "HI_JUMP_KICK" },
-      { 53, "MEGA_KICK" },
+      { 53, "MEGA_KICK" }, { 58, "HAMMER_KICK" },
     },
     tutors = {
       { 5, "LOW_KICK" }, { 42, "MANTIS_BLOW" }, { 46, "SUBMISSION" },
@@ -1737,12 +1749,12 @@ return {
   SEADRA = {
     start = { "BUBBLE", "SMOKESCREEN" },
     learn = {
-      { 19, "SMOKESCREEN" }, { 24, "LEER" }, { 30, "WATER_GUN" }, { 41, "AGILITY" },
-      { 52, "HYDRO_PUMP" },
+      { 19, "SMOKESCREEN" }, { 24, "LEER" }, { 30, "WATER_GUN" },
+      { 41, "AGILITY" }, { 47, "WYRM_BREATH" }, { 52, "HYDRO_PUMP" },
     },
     tutors = {
       { 26, "DRAGON_RAGE" }, { 28, "BUBBLEBEAM" }, { 42, "ICE_BEAM" },
-      { 48, "CYCLONE" }, { 50, "WYRM_BREATH" },
+      { 48, "CYCLONE" },
     },
     machines = {
       "TOXIC", "TAKE_DOWN", "DOUBLE_EDGE", "BUBBLEBEAM", "WATER_GUN", "ICE_BEAM",
@@ -1935,8 +1947,9 @@ return {
   GYARADOS = {
     start = { "BITE", "DRAGON_RAGE", "LEER", "HYDRO_PUMP" },
     learn = {
-      { 20, "BITE" }, { 25, "DRAGON_RAGE" }, { 32, "LEER" }, { 41, "HYDRO_PUMP" },
-      { 46, "CYCLONE" }, { 52, "HYPER_BEAM" },
+      { 20, "BITE" }, { 25, "DRAGON_RAGE" }, { 32, "LEER" },
+      { 41, "HYDRO_PUMP" }, { 46, "CYCLONE" }, { 52, "HYPER_BEAM" },
+      { 58, "WYRM_WRATH" },
     },
     tutors = {
       { 15, "TACKLE" }, { 39, "TIDEBREAKER" }, { 40, "BODY_SLAM" },
@@ -2234,8 +2247,9 @@ return {
   DRAGONITE = {
     start = { "WRAP", "LEER", "THUNDER_WAVE", "AGILITY" },
     learn = {
-      { 10, "THUNDER_WAVE" }, { 20, "AGILITY" }, { 35, "SLAM" }, { 45, "DRAGON_RAGE" },
-      { 55, "CYCLONE" }, { 60, "HYPER_BEAM" }, { 65, "WYRM_BREATH" },
+      { 10, "THUNDER_WAVE" }, { 20, "AGILITY" }, { 35, "SLAM" },
+      { 45, "DRAGON_RAGE" }, { 55, "CYCLONE" }, { 60, "HYPER_BEAM" },
+      { 65, "WYRM_BREATH" }, { 70, "WYRM_WRATH" },
     },
     tutors = {
       { 42, "BODY_SLAM" }, { 43, "BOILOVER" }, { 56, "WYRM_WRATH" },

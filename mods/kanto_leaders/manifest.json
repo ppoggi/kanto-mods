@@ -1,7 +1,7 @@
 {
   "id": "kanto_leaders",
   "name": "Kanto Leaders",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",

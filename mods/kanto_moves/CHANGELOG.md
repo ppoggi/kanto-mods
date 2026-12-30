@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0
+
+### Changed
+
+- Muk can no longer use Earthquake, Tremor or Fissure. It has no feet.
+- More of the new moves are learned by level:
+  - Hammer Kick by Hitmonlee at 58, and Grime Slam by Muk at 41.
+  - Dread Gaze by Haunter and Gengar at 25, Vulpix and Ninetales at 48, and Arbok at 53.
+  - Wyrm Wrath by Gyarados at 58 and Dragonite at 70, and Wyrm Breath by Seadra at 47.
+  - Cinder Rush by Growlithe and Arcanine at 44, and Tidebreaker by Blastoise at 47 and
+    Slowbro at 50.
+  - Jetstream by Pidgeotto and Pidgeot at 26 and Fearow at 20, Venom Lance by Nidoking and
+    Nidoqueen at 46, and Scale Dust by Venomoth at 34.
+
 ## 0.5.0
 
 ### Changed

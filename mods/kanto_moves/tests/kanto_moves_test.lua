@@ -495,8 +495,22 @@ for id, expected in pairs({
 end
 T.check(table.concat(Pokemon.movesAtLevel(data.pokemon.SNORLAX, 48), " "):find("REST"),
   "a wild Snorlax still knows Rest at level 48")
-for _, id in ipairs({ "RAICHU", "CLEFABLE", "NINETALES", "WIGGLYTUFF", "ARCANINE" }) do
+for _, id in ipairs({ "RAICHU", "CLEFABLE", "WIGGLYTUFF" }) do
   T.eq(#learnsets[id].learn, 0, id .. " learns nothing more by level")
+end
+
+-- each new move is learned by level by the Pokemon it was made for
+for id, added in pairs({ HITMONLEE = { 58, "HAMMER_KICK" }, MUK = { 41, "GRIME_SLAM" },
+    HAUNTER = { 25, "DREAD_GAZE" }, GENGAR = { 25, "DREAD_GAZE" }, VULPIX = { 48, "DREAD_GAZE" },
+    NINETALES = { 48, "DREAD_GAZE" }, ARBOK = { 53, "DREAD_GAZE" }, GYARADOS = { 58, "WYRM_WRATH" },
+    DRAGONITE = { 70, "WYRM_WRATH" }, SEADRA = { 47, "WYRM_BREATH" }, GROWLITHE = { 44, "CINDER_RUSH" },
+    ARCANINE = { 44, "CINDER_RUSH" }, NIDOKING = { 46, "VENOM_LANCE" }, NIDOQUEEN = { 46, "VENOM_LANCE" },
+    PIDGEOTTO = { 26, "JETSTREAM" }, PIDGEOT = { 26, "JETSTREAM" }, FEAROW = { 20, "JETSTREAM" },
+    BLASTOISE = { 47, "TIDEBREAKER" }, SLOWBRO = { 50, "TIDEBREAKER" }, VENOMOTH = { 34, "SCALE_DUST" },
+    SCYTHER = { 10, "SCYTHE_RUSH" } }) do
+  local at
+  for _, row in ipairs(learnsets[id].learn) do if row[2] == added[2] then at = row[1] end end
+  T.eq(at, added[1], id .. " learns " .. added[2])
 end
 
 -- moves added where a Pokemon waited too long for a better attack

@@ -3,6 +3,7 @@
 -- A gym leader's rows follow the original team: only the moves change.  "as" gives
 -- the moves to use when Kanto Level Caps has evolved that Pokemon.
 -- Elsewhere a row is { species, level, moves }, and "hard" is its Hard Mode level.
+-- "hardMoves" replaces its moves there.
 -- "hardTeams" has the Elite Four members whose Hard Mode team is a different one.
 return {
   -- Brock comes first and stays as he was.
@@ -24,7 +25,7 @@ return {
     OPP_KOGA = { party = 1,
       { "KOFFING", { "SLUDGE", "TACKLE", "SMOKESCREEN", "SELFDESTRUCT" },
         as = { WEEZING = { "TWIN_FUMES", "BODY_SLAM", "SMOKESCREEN", "SELFDESTRUCT" } } },
-      { "MUK", { "GRIME_SLAM", "EARTHQUAKE", "MEGA_PUNCH", "MINIMIZE" } },
+      { "MUK", { "GRIME_SLAM", "BODY_SLAM", "MEGA_PUNCH", "MINIMIZE" } },
       { "KOFFING", { "SLUDGE", "TACKLE", "TOXIC", "HAZE" },
         as = { WEEZING = { "TWIN_FUMES", "TAKE_DOWN", "TOXIC", "SMOKESCREEN" } } },
       { "WEEZING", { "TWIN_FUMES", "DOUBLE_EDGE", "TOXIC", "SELFDESTRUCT" } },
@@ -52,30 +53,32 @@ return {
 
   elite = {
     OPP_LORELEI = {
-      { "DEWGONG", 54, { "SURF", "ICE_BEAM", "BODY_SLAM", "REST" } },
+      { "DEWGONG", 54, { "SURF", "ICE_BEAM", "DOUBLE_EDGE", "REST" } },
       { "CLOYSTER", 53, { "SURF", "BLIZZARD", "DOUBLE_EDGE", "EXPLOSION" } },
-      { "SLOWBRO", 54, { "SURF", "PSYCHIC_M", "EARTHQUAKE", "ICE_BEAM" } },
-      { "JYNX", 56, { "ICE_BEAM", "PSYCHIC_M", "HYPER_BEAM", "LOVELY_KISS" } },
-      { "LAPRAS", 56, { "SURF", "ICE_BEAM", "PSYCHIC_M", "BODY_SLAM" } },
+      { "SLOWBRO", 54, { "TIDEBREAKER", "PSYCHIC_M", "EARTHQUAKE", "ICE_BEAM" } },
+      { "JYNX", 56, { "ICE_BEAM", "PSYCHIC_M", "DOUBLE_EDGE", "LOVELY_KISS" } },
+      { "LAPRAS", 56, { "TIDEBREAKER", "ICE_BEAM", "PSYCHIC_M", "BODY_SLAM" } },
     },
     OPP_BRUNO = {
       { "PRIMEAPE", 53, { "SUBMISSION", "KARATE_CHOP", "ROCK_SLIDE", "MANTIS_BLOW" }, hard = 102 },
       { "HITMONCHAN", 55, { "SUBMISSION", "THUNDERPUNCH", "ICE_PUNCH", "FIRE_PUNCH" }, hard = 103 },
       { "HITMONLEE", 55, { "HI_JUMP_KICK", "HAMMER_KICK", "MANTIS_BLOW", "MEDITATE" }, hard = 103 },
-      { "POLIWRATH", 56, { "SURF", "SUBMISSION", "ICE_BEAM", "EARTHQUAKE" }, hard = 103 },
+      { "POLIWRATH", 56, { "TIDEBREAKER", "SUBMISSION", "ICE_PUNCH", "EARTHQUAKE" }, hard = 103 },
       { "MACHAMP", 58, { "SUBMISSION", "ROCK_SLIDE", "EARTHQUAKE", "MANTIS_BLOW" }, hard = 104 },
     },
     OPP_AGATHA = {
       { "GENGAR", 56, { "HAUNT", "SLUDGE", "HYPNOSIS", "DREAM_EATER" }, hard = 104 },
       { "GOLBAT", 56, { "WING_ATTACK", "SLUDGE", "LEECH_LIFE", "MEGA_DRAIN" }, hard = 103 },
       { "WEEZING", 55, { "TWIN_FUMES", "DOUBLE_EDGE", "TOXIC", "EXPLOSION" }, hard = 104 },
-      { "ARBOK", 58, { "VENOM_LANCE", "DIG", "DREAD_GAZE", "GLARE" }, hard = 105 },
+      { "ARBOK", 58, { "COBRA_STRIKE", "DIG", "DREAD_GAZE", "GLARE" }, hard = 105 },
       { "GENGAR", 60, { "HAUNT", "SLUDGE", "PSYCHIC_M", "MEGA_DRAIN" }, hard = 106 },
     },
     OPP_LANCE = {
       { "GYARADOS", 58, { "TIDEBREAKER", "CYCLONE", "ICE_BEAM", "WYRM_WRATH" }, hard = 107 },
-      { "CHARIZARD", 56, { "FLAMETHROWER", "WING_ATTACK", "EARTHQUAKE", "WYRM_BREATH" }, hard = 106 },
-      { "SEADRA", 56, { "SURF", "WYRM_BREATH", "ICE_BEAM", "SLUDGE" }, hard = 105 },
+      { "CHARIZARD", 56, { "FLAMETHROWER", "WING_ATTACK", "EARTHQUAKE", "WYRM_BREATH" }, hard = 106,
+        hardMoves = { "FIRE_BLAST", "WING_ATTACK", "EARTHQUAKE", "WYRM_BREATH" } },
+      { "SEADRA", 56, { "SURF", "WYRM_BREATH", "ICE_BEAM", "CYCLONE" }, hard = 105,
+        hardMoves = { "HYDRO_PUMP", "WYRM_BREATH", "ICE_BEAM", "CYCLONE" } },
       { "AERODACTYL", 60, { "ROCK_SLIDE", "WING_ATTACK", "WYRM_WRATH", "DOUBLE_EDGE" }, hard = 108 },
       { "DRAGONITE", 62, { "WYRM_WRATH", "CYCLONE", "CINDER_RUSH", "EARTHQUAKE" }, hard = 110 },
     },
@@ -83,12 +86,12 @@ return {
 
   hardTeams = {
     OPP_LORELEI = {
-      { "DEWGONG", 101, { "SURF", "ICE_BEAM", "BODY_SLAM", "REST" } },
-      { "CLOYSTER", 101, { "SURF", "BLIZZARD", "DOUBLE_EDGE", "EXPLOSION" } },
-      { "SLOWBRO", 102, { "SURF", "PSYCHIC_M", "EARTHQUAKE", "ICE_BEAM" } },
-      { "JYNX", 102, { "ICE_BEAM", "PSYCHIC_M", "HYPER_BEAM", "LOVELY_KISS" } },
+      { "DEWGONG", 101, { "HYDRO_PUMP", "ICE_BEAM", "DOUBLE_EDGE", "REST" } },
+      { "CLOYSTER", 101, { "HYDRO_PUMP", "BLIZZARD", "DOUBLE_EDGE", "EXPLOSION" } },
+      { "SLOWBRO", 102, { "TIDEBREAKER", "PSYCHIC_M", "EARTHQUAKE", "ICE_BEAM" } },
+      { "JYNX", 102, { "ICE_BEAM", "PSYCHIC_M", "DOUBLE_EDGE", "LOVELY_KISS" } },
       { "ARTICUNO", 103, { "ICE_BEAM", "DRILL_PECK", "DOUBLE_EDGE", "AGILITY" } },
-      { "LAPRAS", 103, { "SURF", "ICE_BEAM", "PSYCHIC_M", "BODY_SLAM" } },
+      { "LAPRAS", 103, { "TIDEBREAKER", "ICE_BEAM", "PSYCHIC_M", "BODY_SLAM" } },
     },
   },
 
@@ -244,9 +247,9 @@ return {
     { class = "OPP_KOGA", name = "KOGA",
       { "GOLBAT", 102, { "WING_ATTACK", "SLUDGE", "MEGA_DRAIN", "CONFUSE_RAY" } },
       { "TENTACRUEL", 102, { "SURF", "SLUDGE", "ICE_BEAM", "MEGA_DRAIN" } },
-      { "ARBOK", 102, { "VENOM_LANCE", "DIG", "DREAD_GAZE", "SCREECH" } },
+      { "ARBOK", 102, { "COBRA_STRIKE", "DIG", "DREAD_GAZE", "SCREECH" } },
       { "WEEZING", 103, { "TWIN_FUMES", "DOUBLE_EDGE", "TOXIC", "SMOKESCREEN" } },
-      { "MUK", 103, { "GRIME_SLAM", "EARTHQUAKE", "BODY_SLAM", "MINIMIZE" } },
+      { "MUK", 103, { "GRIME_SLAM", "MEGA_PUNCH", "BODY_SLAM", "MINIMIZE" } },
       { "WEEZING", 104, { "TWIN_FUMES", "TAKE_DOWN", "HAZE", "EXPLOSION" } } },
     { class = "OPP_SABRINA", name = "SABRINA",
       { "MR_MIME", 103, { "PSYCHIC_M", "MEGA_PUNCH", "LIGHT_SCREEN", "SUBSTITUTE" } },

@@ -82,10 +82,11 @@ return function(mod)
 
   -- ------- the Elite Four and the Champion
 
-  local function party(rows, levelOf)
+  local function party(rows, levelOf, isHardTeam)
     local out = {}
     for i, row in ipairs(rows) do
-      out[i] = { species = row[1], level = levelOf(row), moves = row[3] }
+      out[i] = { species = row[1], level = levelOf(row),
+        moves = isHardTeam and row.hardMoves or row[3] }
     end
     return out
   end
@@ -98,7 +99,7 @@ return function(mod)
         parties = { party(rows, usual) } })
       local other = teams.hardTeams[class]
       hardTeams[class] = { other and party(other, usual)
-        or party(rows, function(row) return row.hard end) }
+        or party(rows, function(row) return row.hard end, true) }
     end
   end
 

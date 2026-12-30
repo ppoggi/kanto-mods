@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+
+### Changed
+
+- With Kanto Moves on, Pokemon in Victory Road and Cerulean Cave have moves that suit them
+  better, such as Cinder Rush for Arcanine, Scythe Rush for Kabutops and Grime Slam for
+  Muk. Gengar no longer uses Explosion.
+
 ## 0.11.1
 
 ### Changed

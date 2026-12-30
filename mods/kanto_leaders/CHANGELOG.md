@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Changed
+
+- The Elite Four have better moves: Tidebreaker for Lapras, Slowbro and Poliwrath,
+  Double-Edge for Dewgong and Jynx, Cyclone for Seadra and Cobra Strike for Arbok.
+- In Hard Mode, Dewgong, Cloyster and Seadra use Hydro Pump, and Lance's Charizard uses
+  Fire Blast. Koga's Arbok also has Cobra Strike.
+- Koga's Muk no longer uses Earthquake.
+
 ## 0.3.1
 
 ### Changed
