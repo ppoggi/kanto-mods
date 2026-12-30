@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1
+
+### Changed
+
+- Lorelei's Hard Mode Articuno uses Agility in place of Reflect, which it can no longer learn.
+- Your rival, Lt. Surge, Sabrina, Giovanni and the Hard Mode leaders no longer use moves that
+  Kanto Moves has taken from their Pokemon, such as Seismic Toss for Abra and Alakazam.
+- Your rival's Pidgeot uses Agility in place of Toxic at the end of the game.
+
 ## 0.3.0
 
 ### Changed

@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.5.0
+
+### Changed
+
+- Fewer Pokemon can use moves their bodies or habits do not suit, by TM or from a tutor.
+  - Reflect: Psychic, Electric, shelled and hard-bodied Pokemon. Plants, birds and most bugs
+    can no longer learn it.
+  - Toxic: Pokemon with poison in their bodies.
+  - Metronome and Mimic: Ditto, Porygon, and Pokemon with fists that are cute or Psychic.
+    Ditto and Porygon can now use Metronome.
+  - Submission, Seismic Toss and Counter: fighters, and Pokemon with both fists and legs.
+  - Swords Dance: Pokemon with blades or pincers. Mega Kick: Pokemon with strong legs.
+  - Body Slam: heavy or round Pokemon and those with strong legs. Skull Bash: heavy Pokemon
+    and those with a hard body, a shell or a horn.
+  - Double Team: fast Pokemon. Softboiled: only Chansey. Kinesis: only the Abra line.
+  - Dream Eater: the Gastly line, Drowzee and Hypno, which feed on dreams.
+  - Sky Attack: birds, Charizard, Aerodactyl and Dragonite. Peck: Pokemon with a beak.
+  - Haze: Pokemon that give off gas. Poison Gas and Smog: those whose gas is toxic, and
+    fire Pokemon for Smog.
+  - Fury Attack: horns, beaks and stingers. Pin Missile and Spike Cannon: no longer Gengar,
+    Kangaskhan or Magmar.
+  - Glare: Pokemon that are both hypnotic and fierce. Grime Slam: only Grimer and Muk.
+  - Acid Armor: Grimer, Muk, Ditto and Vaporeon. Harden: hard bodies and shells.
+  - Stomp needs feet, Withdraw a shell to pull into, Roar and Growl a voice, and Wrap and
+    Constrict a long body, tentacles or vines.
+  - Metapod and Kakuna cannot use Headbutt, Skull Bash, Take Down or Double-Edge.
+- Pinsir can use Submission, Counter, Mega Kick, Stomp and Double Kick.
+- Zubat, Golbat and Scyther no longer learn Sky Attack. Zubat learns Sludge at 44.
+- Scyther learns Scythe Rush at 10, its first Bug move. Farfetch'd can no longer use it:
+  it holds a leek, and the move needs scythes for arms.
+
 ## 0.4.0
 
 ### Added

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.1
+
+### Changed
+
+- With Kanto Moves on, wild Alakazam, Hypno, Muk, Magmar and Electabuzz in Victory Road and
+  Cerulean Cave have no Submission, which they can no longer learn.
+  Dugtrio, Arcanine and Aerodactyl there have Slash, Body Slam and Rock Slide in place of
+  Toxic.
+
 ## 0.11.0
 
 ### Added
