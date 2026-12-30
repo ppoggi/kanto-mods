@@ -25,10 +25,13 @@
 -- (45 for a stone), half of them appear evolved there.  Species with a fixed
 -- share never gain from this.  Add young = true to keep a row as it is.
 --
+-- From level 40, a quarter of the Pokemon that evolve by trading have evolved.
+--
 -- A map's biome follows its landscape, and a species' biome follows where its
 -- Pokedex entries and habitat say it lives.
 --
--- The four Safari Zone areas each belong to a different biome.
+-- The Safari Zone is split: Center and North are Wetland, East is Grassland and
+-- West is Savanna.
 --
 -- Left out on purpose: Bulbasaur, Charmander and Squirtle, so the starter you
 -- pick matters (their evolutions are here), and the four legendaries, which
@@ -78,8 +81,8 @@ return {
     name = "GRASSLAND",
     scene = "grassland",
     maps = {
-      "ROUTE_1", "ROUTE_5", "ROUTE_6", "ROUTE_7", "ROUTE_8", "ROUTE_11",
-      "ROUTE_15", "ROUTE_16", "ROUTE_22", "SAFARI_ZONE_WEST",
+      "ROUTE_1", "ROUTE_11", "ROUTE_15", "ROUTE_16", "ROUTE_22",
+      "SAFARI_ZONE_EAST",
     },
     land = {
       { "PIDGEY", 13 }, { "PIDGEOTTO", 5, 18 },
@@ -103,7 +106,8 @@ return {
     scene = "forest",
     palette = "VIRIDIAN",
     maps = {
-      "ROUTE_2", "VIRIDIAN_FOREST", "SAFARI_ZONE_NORTH",
+      "ROUTE_2", "ROUTE_5", "ROUTE_6", "ROUTE_7", "ROUTE_8",
+      "VIRIDIAN_FOREST",
     },
     land = {
       { "CATERPIE", 12, nil, 14 }, { "METAPOD", 5, 4, 18 }, { "BUTTERFREE", 4, 10 },
@@ -166,7 +170,7 @@ return {
     scene = "wetland",
     palette = "CELADON",
     maps = {
-      "ROUTE_24", "ROUTE_25", "SAFARI_ZONE_CENTER",
+      "ROUTE_24", "ROUTE_25", "SAFARI_ZONE_CENTER", "SAFARI_ZONE_NORTH",
     },
     land = {
       { "POLIWAG", 14 }, { "POLIWHIRL", 6, 25 }, { "PSYDUCK", 14 },
@@ -210,7 +214,7 @@ return {
     name = "SAVANNA",
     scene = "savanna",
     palette = "SAFFRON",
-    maps = { "SAFARI_ZONE_EAST" },
+    maps = { "SAFARI_ZONE_WEST" },
     land = {
       { "DODUO", 16 }, { "DODRIO", 3, 31 },
       { "SPEAROW", 12 }, { "FEAROW", 6, 20 },
@@ -304,15 +308,19 @@ return {
       GOLEM = { "EARTHQUAKE", "ROCK_SLIDE", "DOUBLE_EDGE", "EXPLOSION" },
       MACHAMP = { "SUBMISSION", "EARTHQUAKE", "ROCK_SLIDE", "DOUBLE_EDGE" },
       RHYDON = { "EARTHQUAKE", "ROCK_SLIDE", "SUBMISSION", "DOUBLE_EDGE" },
+      WEEZING = { "TWIN_FUMES", "DOUBLE_EDGE", "TOXIC", "EXPLOSION" },
+      MUK = { "SLUDGE", "EARTHQUAKE", "SUBMISSION", "EXPLOSION" },
       ARCANINE = { "FIRE_BLAST", "DIG", "DOUBLE_EDGE", "TOXIC" },
       MAGMAR = { "FIRE_BLAST", "SLASH", "SUBMISSION", "HYPER_BEAM" },
       ELECTABUZZ = { "THUNDERBOLT", "DOUBLE_EDGE", "SUBMISSION", "HYPER_BEAM" },
-      SNORLAX = { "EARTHQUAKE", "BLIZZARD", "HYPER_BEAM", "DOUBLE_EDGE" },
+      GENGAR = { "HAUNT", "PSYCHIC_M", "HYPNOSIS", "EXPLOSION" },
+      SNORLAX = { "EARTHQUAKE", "ROCK_SLIDE", "HYPER_BEAM", "DOUBLE_EDGE" },
       KABUTOPS = { "SURF", "BLIZZARD", "WATERFALL", "DOUBLE_EDGE" },
       OMASTAR = { "SURF", "BLIZZARD", "MEGA_DRAIN", "HYPER_BEAM" },
       AERODACTYL = { "SKY_ATTACK", "WYRM_WRATH", "DOUBLE_EDGE", "TOXIC" },
       DRAGONITE = { "BLIZZARD", "THUNDERBOLT", "FIRE_BLAST", "DOUBLE_EDGE" },
-      GYARADOS = { "SURF", "BLIZZARD", "THUNDERBOLT", "DOUBLE_EDGE" },
+      GYARADOS = { "SURF", "BLIZZARD", "WYRM_WRATH", "DOUBLE_EDGE" },
+      LAPRAS = { "SURF", "BLIZZARD", "PSYCHIC_M", "BODY_SLAM" },
     },
   },
 

@@ -1,7 +1,7 @@
 {
   "id": "kanto_moves",
   "name": "Kanto Moves",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "api": 2,
   "entry": "main.lua",
   "profile": "content",
@@ -13,5 +13,5 @@
   "optional_dependencies": [],
   "conflicts": [],
   "permissions": ["engine_internals"],
-  "description": "Rebalanced moves, 19 new ones, new learnsets, TMs in every town and a move tutor for each type."
+  "description": "Rebalanced moves, 30 new ones, new learnsets, TMs in every town and a move tutor for each type."
 }

@@ -8,6 +8,7 @@ local Runtime = require("src.mods.Runtime")
 local Experience = require("src.battle.Experience")
 local Growth = require("src.pokemon.Growth")
 local Pokemon = require("src.pokemon.Pokemon")
+local WorldAPI = require("src.world.WorldAPI")
 
 local data = require("tests.modkit.fixtures").fresh()
 data.constants.badges = nil -- the fixture has its own; use the eight real ones
@@ -21,6 +22,11 @@ local A = data.pokemon.FIXMON_A
 data.pokemon.PIDGEOT = copy(A, { id = "PIDGEOT", name = "PIDGEOT", evolutions = {} })
 data.pokemon.PIDGEY = copy(A, { id = "PIDGEY", name = "PIDGEY",
   evolutions = { { method = "LEVEL", level = 18, species = "PIDGEOT" } } })
+data.pokemon.GENGAR = copy(A, { id = "GENGAR", name = "GENGAR", evolutions = {} })
+data.pokemon.HAUNTER = copy(A, { id = "HAUNTER", name = "HAUNTER",
+  evolutions = { { method = "TRADE", species = "GENGAR" } } })
+data.pokemon.GASTLY = copy(A, { id = "GASTLY", name = "GASTLY",
+  evolutions = { { method = "LEVEL", level = 25, species = "HAUNTER" } } })
 data.encounters.ROUTE_3 = { grass = { rate = 20, buckets = { 128, 256 }, slots = {
   { level = 3, species = "PIDGEY" }, { level = 8, species = "PIDGEY" } } } }
 data.encounters.ROUTE_1 = { grass = { rate = 20, buckets = { 256 }, slots = {
@@ -61,6 +67,25 @@ local function gameWith(badges, champion)
 end
 for i = 0, 8 do T.eq(api.capFor(gameWith(i)), 15 + 10 * i, i .. " badges") end
 T.eq(api.capFor(gameWith(8, true)), 100, "champion")
+
+-- ------- trainers' trade evolutions
+
+-- the species a trainer's Pokemon has on a map whose trainers are all at one level
+local function trainerForm(species, level)
+  local range = levels.areas.VIRIDIAN_GYM.trainers
+  levels.areas.VIRIDIAN_GYM.trainers = { level, level }
+  local party = Runtime.call("trainer.party", function(_, _, p) return p end, "OPP_LASS", 1,
+    { { level = 9, species = species } })
+  levels.areas.VIRIDIAN_GYM.trainers = range
+  return party[1].species .. " " .. party[1].level
+end
+local current = WorldAPI.current
+WorldAPI.current = function() return { mapId = "VIRIDIAN_GYM" } end
+T.eq(trainerForm("HAUNTER", 39), "HAUNTER 39", "no trade evolution below level 40")
+T.eq(trainerForm("HAUNTER", 40), "GENGAR 40", "a trainer's own Haunter is a Gengar from 40")
+T.eq(trainerForm("GASTLY", 46), "HAUNTER 46", "a Gastly is a Haunter first")
+T.eq(trainerForm("GASTLY", 50), "GENGAR 50", "and a Gengar from 50")
+WorldAPI.current = current
 
 -- ------- experience
 

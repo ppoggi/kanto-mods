@@ -133,12 +133,18 @@ return function(mod)
     return low, high
   end
 
-  -- the form a trainer's Pokemon has grown into by this level
-  local function grown(species, level)
+  -- The form a trainer's Pokemon has grown into by this level.  One that evolves by
+  -- trading does so later if it also had to grow into the form that is traded.
+  local TRADE_LEVEL, TRADE_LEVEL_GROWN = 40, 50
+  local function grown(species, level, hasGrown)
     local def = mod.content.pokemon:get(species)
     for _, evo in ipairs(def and def.evolutions or {}) do
       if evo.method == "LEVEL" and level >= evo.level then
-        return grown(evo.species, level)
+        return grown(evo.species, level, true)
+      end
+      if evo.method == "TRADE" and level >= (hasGrown and TRADE_LEVEL_GROWN or TRADE_LEVEL)
+          and mod.content.pokemon:get(evo.species) then
+        return evo.species
       end
     end
     return species

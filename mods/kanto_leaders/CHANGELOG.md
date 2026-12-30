@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+### Changed
+
+- Your rival has better moves and chooses them the way the gym leaders do, in every
+  battle after the one in Oak's lab.
+- Koga, Giovanni, Lorelei, Agatha, Lance, your rival and the Hard Mode leaders no longer
+  use moves that Kanto Moves 0.4.0 has taken from their Pokemon, such as Agatha's Gengar
+  with Ice Beam.
+- Koga's and Agatha's Weezing use Twin Fumes, its new move from Kanto Moves 0.4.0.
+
 ## 0.2.0
 
 ### Added

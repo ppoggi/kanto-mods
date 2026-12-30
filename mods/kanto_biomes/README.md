@@ -5,13 +5,13 @@ pool of wild Pokemon. For Red, Blue and Yellow.
 
 | Biome | Where |
 |---|---|
-| Grassland | Routes 1, 5-8, 11, 15, 16, 22, Safari Zone West |
-| Forest | Route 2, Viridian Forest, Safari Zone North |
+| Grassland | Routes 1, 11, 15, 16, 22, Safari Zone East |
+| Forest | Routes 2, 5-8, Viridian Forest |
 | Mountain | Routes 3, 4, 9, 10, 23 |
 | Cave | Mt. Moon, Diglett's Cave, Rock Tunnel |
-| Wetland | Routes 24, 25, Safari Zone Center |
+| Wetland | Routes 24, 25, Safari Zone Center and North |
 | Coast | Routes 12-14, 17-21 |
-| Savanna | Safari Zone East |
+| Savanna | Safari Zone West |
 | Ice Cavern | Seafoam Islands |
 | Haunted | Pokemon Tower, Pokemon Mansion |
 | Power Plant | Power Plant |
@@ -30,12 +30,19 @@ rarer, down to 1% for Mew, Dragonite and the final starters.
 - **Surfing**: Cerulean Cave and the bottom two Seafoam floors now have wild
   Pokemon in their water, Lapras among them.
 - **Fishing**: the Good and Super Rods use the biome's water pool. The Old Rod
-  is unchanged.
+  hooks a few first forms at level 5, Magikarp most often: one list for rivers and
+  towns, one for the sea, Pallet Town and Cinnabar Island.
+- **Rods come sooner**: the salesman before Mt. Moon sells the Old Rod for 500 instead
+  of a Magikarp, and the Fishing Guru in Vermilion gives the Good Rod. His older
+  brother in Fuchsia trades a Seadra for a Pidgeotto, so he can visit his brothers.
 
 Every Pokemon lives in a biome except Bulbasaur, Charmander and Squirtle, whose
 evolutions do, and the four legendaries.
 
-Gifts, trainers and legendary encounters are unchanged.
+From level 40, a quarter of the wild Graveler, Machoke, Haunter and Kadabra appear
+as Golem, Machamp, Gengar and Alakazam, so nothing needs a trade.
+
+Other gifts, trainers and legendary encounters are unchanged.
 
 Kanto Level Caps is a companion mod that raises levels across the game. With it
 on, half of the Pokemon that would have outgrown an area appear evolved. The Elite

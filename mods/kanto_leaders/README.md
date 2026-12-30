@@ -1,10 +1,12 @@
 # Kanto Leaders
 
-Better moves and smarter choices for the gym leaders, the Elite Four and the
-Champion, and a Hard Mode above level 100. For Red and Blue. Needs Kanto Moves.
+Better moves and smarter choices for the gym leaders, your rival, the Elite Four and
+the Champion, and a Hard Mode above level 100. For Red and Blue. Needs Kanto Moves.
 
 - **Gym leaders** from Misty on have the same Pokemon with better moves. Brock is
   unchanged, since he comes first.
+- **Your rival** has the same Pokemon with better moves, which improve as they level
+  up. The first battle, in Oak's lab, is unchanged.
 - **The Elite Four** have moves for the types that beat them, and some new
   Pokemon: Bruno has Primeape and Poliwrath in place of Onix, Agatha has Weezing in
   place of Haunter, and Lance has Charizard and Seadra in place of the Dragonairs.

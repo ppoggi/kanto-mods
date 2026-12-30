@@ -45,6 +45,7 @@ return function(mod)
   end
 
   local biomes, towns = loadFile("biomes.lua", "table"), loadFile("towns.lua", "table")
+  local fishing, anglers = loadFile("fishing.lua", "table"), loadFile("anglers.lua", "function")
   if not biomes then return end
 
   local biomeByMap = {}
@@ -94,6 +95,8 @@ return function(mod)
   -- On a map whose lowest level is this far past a species' evolution level, half
   -- of them have evolved.  Only a mod that raises levels gets a map that far.
   local OUTGROWN, STONE_LEVEL = 10, 35
+  -- Pokemon that evolve by trading: from this level, this part of them has evolved
+  local TRADE_LEVEL, TRADE_PART = 40, 1 / 4
 
   -- species with a fixed share ("1%") must not gain more by others growing up
   local fixedShare = {}
@@ -110,7 +113,7 @@ return function(mod)
     local def = mod.content.pokemon:get(species)
     local evos = def and def.evolutions or {}
     local evo = evos[1]
-    -- Eevee has a choice to make, and trading is up to the player
+    -- Eevee has a choice to make, and trading has its own rule below
     if #evos ~= 1 or fixedShare[evo.species] then return nil end
     local level = evo.method == "LEVEL" and evo.level or evo.method == "ITEM" and STONE_LEVEL
     if not level or low < level + OUTGROWN or not speciesExists(evo.species) then
@@ -119,8 +122,19 @@ return function(mod)
     return evo.species
   end
 
-  -- the forms a row takes on a map, as { species, part of the row's weight }
-  local function formsOf(row, low)
+  -- what a species becomes by trading, or nil
+  local function traded(species)
+    local def = mod.content.pokemon:get(species)
+    for _, evo in ipairs(def and def.evolutions or {}) do
+      if evo.method == "TRADE" and not fixedShare[evo.species] and speciesExists(evo.species) then
+        return evo.species
+      end
+    end
+  end
+
+  -- the forms a row takes on a map with levels low to high, as { species, part of
+  -- the row's weight, lowest level or nil }
+  local function formsOf(row, low, high)
     local forms, species, part = {}, row[1], 1
     local evolved = not row.young and grown(species, low)
     while evolved do
@@ -128,12 +142,17 @@ return function(mod)
       forms[#forms + 1] = { species, part }
       species, evolved = evolved, grown(evolved, low)
     end
+    local final = high >= TRADE_LEVEL and (row[4] or 100) >= TRADE_LEVEL and traded(species)
+    if final then
+      forms[#forms + 1] = { final, part * TRADE_PART, TRADE_LEVEL }
+      part = part * (1 - TRADE_PART)
+    end
     forms[#forms + 1] = { species, part }
     return forms
   end
 
   -- The rows that can appear on this map at levels low to high, as a list of
-  -- { row, weight, species }, and their total weight.  A "1%" row gets that share
+  -- { row, weight, species, lowest level }, and their total weight.  A "1%" row gets that share
   -- of encounters whatever else is in the list.
   local function eligible(pool, low, high, mapId)
     local rows, total, fixed = {}, 0, 0
@@ -156,14 +175,15 @@ return function(mod)
     end
     local out = {}
     for _, item in ipairs(rows) do
-      for _, form in ipairs(formsOf(item[1], low)) do
-        out[#out + 1] = { item[1], item[2] * form[2], form[1] }
+      for _, form in ipairs(formsOf(item[1], low, high)) do
+        out[#out + 1] = { item[1], item[2] * form[2], form[1], form[3] or item[1][3] or 1 }
       end
     end
     return out, total
   end
 
-  -- a row from the pool and the species it gives, or nil when nothing fits
+  -- a row from the pool, the species it gives and that species' lowest level, or
+  -- nil when nothing fits
   local function pick(pool, low, high, mapId, rng)
     local rows, total = eligible(pool, low, high, mapId)
     if #rows == 0 then return nil end
@@ -171,9 +191,10 @@ return function(mod)
     local roll = rng(1, 100000) / 100000 * total
     for _, item in ipairs(rows) do
       roll = roll - item[2]
-      if roll <= 1e-9 then return item[1], item[3] end
+      if roll <= 1e-9 then return item[1], item[3], item[4] end
     end
-    return rows[#rows][1], rows[#rows][3]
+    local last = rows[#rows]
+    return last[1], last[3], last[4]
   end
 
   -- the lowest and highest level in a map's own wild table
@@ -286,17 +307,44 @@ return function(mod)
     if share < 100 and ctx.rng(1, 100) > share then return next(enc, ctx) end
 
     local low, high = levelRange(ctx.mapId, ctx.terrain)
-    local row, species = pick(pool, low or enc.level, high or enc.level, ctx.mapId, ctx.rng)
+    local row, species, min = pick(pool, low or enc.level, high or enc.level, ctx.mapId, ctx.rng)
     if not row then return next(enc, ctx) end
     local out = withSpecies(enc, species)
-    out.level = math.max(row[3] or 1, math.min(row[4] or 100, enc.level))
+    out.level = math.max(min, math.min(row[4] or 100, enc.level))
     return next(out, ctx)
   end)
 
-  -- Fishing keeps the rod's own bite chance and level.  The Old Rod stays a
-  -- guaranteed Magikarp, and a map with nothing to catch stays that way.
+  if anglers then anglers(mod) end
+
+  -- The Old Rod has two short lists of its own.  Its level is set again here
+  -- because Kanto Level Caps raises every rod to the area's levels.
+  local function oldRod(enc, mapId)
+    local rng = love.math.random
+    local biome = biomeByMap[mapId]
+    local sea = fishing.seaMaps[mapId] or biome and fishing.seaBiomes[biome.id]
+    local rows = fishing.oldRod[sea and "sea" or "river"]
+    local total, species = 0, nil
+    for _, row in ipairs(rows) do
+      if speciesExists(row[1]) then total = total + row[2] end
+    end
+    if total == 0 then return enc end
+    local roll = rng(1, total)
+    for _, row in ipairs(rows) do
+      if speciesExists(row[1]) then
+        roll = roll - row[2]
+        if roll <= 0 then species = row[1]; break end
+      end
+    end
+    local out = withSpecies(enc, rng(1, 100) <= mod.options:get("share") and species or enc.species)
+    out.level = fishing.oldRodLevel
+    return out
+  end
+
+  -- The other rods keep their own bite chance and level.  A map with nothing to
+  -- catch stays that way.
   mod.hooks:wrap("encounter.fishing", function(next, rod, mapId, candidates)
     local enc = next(rod, mapId, candidates)
+    if enc and fishing and rod == "OLD_ROD" then return oldRod(enc, mapId) end
     local pool = poolFor(mapId, "water")
     if not (enc and pool) or rod == "OLD_ROD" then return enc end
     local rng = love.math.random
@@ -419,9 +467,9 @@ return function(mod)
       local seen, owned = dex.seen or {}, dex.owned or {}
       local items, listed = {}, {}
       for terrain, pool in pairs({ grass = biome and biome.land, water = biome and biome.water }) do
-        local low = levelRange(here.mapId, terrain) or 1
+        local low, high = levelRange(here.mapId, terrain)
         for _, row in ipairs(pool) do
-          for _, form in ipairs(formsOf(row, low)) do
+          for _, form in ipairs(formsOf(row, low or 1, high or 1)) do
             local id = form[1]
             if not listed[id] and livesOn(row, here.mapId) and speciesExists(id) then
               listed[id] = true

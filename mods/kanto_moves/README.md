@@ -1,6 +1,6 @@
 # Kanto Moves
 
-Moves rebalanced around what each type should feel like, 19 new moves, new
+Moves rebalanced around what each type should feel like, 30 new moves, new
 learnsets, TMs in every town and a move tutor for each type. For Red and Blue.
 Yellow is untested: some of its maps and learnsets differ.
 
@@ -26,20 +26,23 @@ Yellow is untested: some of its maps and learnsets differ.
 
 ## Learning them
 
-- Moves from the original game keep their original levels, apart from a few that fill
-  gaps or are too strong to come early. Added moves fit between them.
+- Every move a Pokemon learned by level in the original game is still there, at its
+  original level. A move is only added where the original left a gap of ten levels or
+  more, spaced out from the moves around it.
+- Other moves that suit it come from tutors and TMs.
 - A Pokemon that has not evolved learns moves sooner. After a stone, it learns only
   what its new form adds, so evolving early has a cost. Tutors can make up for it.
 - Your first Pokemon has no Grass, Fire or Water move at first, but the rival's does.
-- What a Pokemon can learn follows its body and habits, with no exceptions.
+- What a Pokemon can learn follows its body and habits. There are two exceptions:
+  Magikarp only learns Splash and Tackle, and Mew can use every TM.
 - **TMs** are sold in every town's Mart by the town's theme. They are used up, but
   can be bought again. Selling one pays what it always did.
-- **Celadon** sells more, plus any TM you have already found. TMs used up before
+- **Celadon** sells more, plus any TM you have already found that no other
+  town sells. TMs used up before
   this mod was added are not known to it.
 - **Tutors** teach moves of one type for 2,000, 5,000 or 10,000, once the Pokemon
-  has reached the move's usual level. They teach what it learns by level, and
-  moves that suit it but that nothing else gives. A move sold as a TM is only
-  taught to a Pokemon that learns it by level.
+  has reached the move's usual level, so a strong move cannot be had early. They
+  teach what it learns by level, and other moves that suit it.
 
 | Type | Tutor | From |
 |---|---|---|

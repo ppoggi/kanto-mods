@@ -5,6 +5,7 @@ return {
   -- rock
   BOULDER_BASH = { name = "BOULDER BASH", type = "ROCK", category = "physical", power = 75, accuracy = 85, pp = 15, effect = "NO_ADDITIONAL_EFFECT", anim = "ROCK_THROW", fee = "medium" },
   ROCK_SLIDE = { type = "ROCK", category = "physical", power = 95, accuracy = 80, fee = "medium" },
+  STONE_COIL = { name = "STONE COIL", type = "ROCK", category = "physical", power = 45, accuracy = 100, pp = 20, effect = "NO_ADDITIONAL_EFFECT", anim = "BIND", fee = "medium", note = "Uses Defense instead of Attack" }, -- only Onix
   ROCK_THROW = { type = "ROCK", category = "physical", accuracy = 90, fee = "low" },
 
   -- water
@@ -23,6 +24,7 @@ return {
   STATIC_BURST = { name = "STATIC BURST", type = "ELECTRIC", category = "special", power = 65, accuracy = 100, pp = 20, effect = "KM_PARALYZE_20", anim = "THUNDERSHOCK", fee = "medium", note = "20% paralyze" },
   THUNDER = { type = "ELECTRIC", category = "special", fee = "medium" },
   THUNDERBOLT = { type = "ELECTRIC", category = "special", effect = "KM_PARALYZE_10_RECOIL", fee = "high", note = "10% paralyze; recoil: 1/4 of the damage" },
+  VOLT_RUSH = { name = "VOLT RUSH", type = "ELECTRIC", category = "physical", power = 55, accuracy = 100, pp = 15, effect = "NO_ADDITIONAL_EFFECT", anim = "THUNDERPUNCH", highCrit = true, fee = "medium", note = "High critical rate" }, -- only Electabuzz
   THUNDERPUNCH = { type = "ELECTRIC", category = "physical", fee = "medium" },
   THUNDERSHOCK = { type = "ELECTRIC", category = "special", fee = "low" },
   THUNDER_WAVE = { type = "ELECTRIC", category = "status", fee = "low" },
@@ -30,6 +32,8 @@ return {
   -- grass
   ABSORB = { type = "GRASS", category = "special", power = 30, fee = "low", note = "Heals half the damage" },
   LEECH_SEED = { type = "GRASS", category = "status", fee = "low" },
+  -- only for Farfetch'd: an answer to the Rock Pokemon that resist everything else it has
+  LEEK_SLASH = { name = "LEEK SLASH", type = "GRASS", category = "physical", power = 60, accuracy = 100, pp = 15, effect = "NO_ADDITIONAL_EFFECT", highCrit = true, anim = "SLASH", fee = "medium", note = "High critical rate" },
   MEGA_DRAIN = { type = "GRASS", category = "special", power = 60, fee = "medium", note = "Heals half the damage" },
   PETAL_DANCE = { type = "GRASS", category = "special", power = 90, fee = "high", note = "Locked in 3-4 turns, then confused" },
   RAZOR_LEAF = { type = "GRASS", category = "physical", highCrit = true, fee = "medium" },
@@ -37,11 +41,13 @@ return {
   SOLARBEAM = { type = "GRASS", category = "special", power = 150, fee = "medium", note = "Two turns" },
   SPORE = { type = "GRASS", category = "status", fee = "low" },
   STUN_SPORE = { type = "GRASS", category = "status", fee = "low" },
+  VINE_SNARE = { name = "VINE SNARE", type = "GRASS", category = "special", power = 65, accuracy = 100, pp = 15, effect = "KM_SPEED_100", anim = "VINE_WHIP", fee = "medium", note = "Always lowers Speed" }, -- only Tangela
   VINE_WHIP = { type = "GRASS", category = "physical", power = 40, fee = "low" },
 
   -- poison
   ACID = { type = "POISON", category = "special", fee = "low" },
   ACID_ARMOR = { type = "POISON", category = "status", fee = "low" },
+  COBRA_STRIKE = { name = "COBRA STRIKE", type = "POISON", category = "physical", power = 60, accuracy = 100, pp = 15, effect = "KM_POISON_50", highCrit = true, anim = "BITE", fee = "medium", note = "High critical rate; 50% poison" }, -- only Arbok
   GRIME_SLAM = { name = "GRIME SLAM", type = "POISON", category = "physical", power = 80, accuracy = 85, pp = 10, effect = "KM_POISON_30", anim = "SLUDGE", fee = "medium", note = "30% poison" },
   POISONPOWDER = { type = "POISON", category = "status", fee = "low" },
   POISON_GAS = { type = "POISON", category = "status", fee = "low" },
@@ -49,6 +55,7 @@ return {
   SLUDGE = { type = "POISON", category = "special", fee = "medium" },
   SMOG = { type = "POISON", category = "special", power = 30, accuracy = 100, fee = "low", note = "40% poison" },
   TOXIC = { type = "POISON", category = "status", fee = "low" },
+  TWIN_FUMES = { name = "TWIN FUMES", type = "POISON", category = "special", power = 45, accuracy = 100, pp = 15, effect = "ATTACK_TWICE_EFFECT", anim = "SMOG", fee = "medium", note = "Hits twice" }, -- only Weezing
   VENOM_LANCE = { name = "VENOM LANCE", type = "POISON", category = "physical", power = 55, accuracy = 100, pp = 20, effect = "KM_POISON_50", anim = "POISON_STING", fee = "low", note = "50% poison" },
 
   -- psychic
@@ -61,6 +68,7 @@ return {
   KINESIS = { type = "PSYCHIC_TYPE", category = "status", fee = "low", note = "Lowers accuracy" },
   LIGHT_SCREEN = { type = "PSYCHIC_TYPE", category = "status", fee = "low" },
   MEDITATE = { type = "PSYCHIC_TYPE", category = "status", fee = "low" },
+  MIME_WALL = { name = "MIME WALL", type = "PSYCHIC_TYPE", category = "special", power = 65, accuracy = 100, pp = 15, effect = "KM_MIME_WALL", anim = "PSYBEAM", fee = "medium", note = "Also puts up Reflect" }, -- only Mr. Mime
   PSYBEAM = { type = "PSYCHIC_TYPE", category = "special", fee = "medium" },
   PSYCHIC_M = { type = "PSYCHIC_TYPE", category = "special", effect = "KM_SPECIAL_10_RECOIL", fee = "high", note = "10% lower Special; recoil: 1/4 of the damage" },
   PSYWAVE = { type = "PSYCHIC_TYPE", category = "special", accuracy = 100, fee = "medium", note = "Random damage, up to 1.5 times your level" },
@@ -73,6 +81,7 @@ return {
   EMBER = { type = "FIRE", category = "special", fee = "low" },
   FIRE_BLAST = { type = "FIRE", category = "special", accuracy = 75, fee = "high", note = "30% burn" },
   FIRE_PUNCH = { type = "FIRE", category = "physical", fee = "medium" },
+  MAGMA_SURGE = { name = "MAGMA SURGE", type = "FIRE", category = "special", power = 70, accuracy = 100, pp = 15, effect = "KM_BURN_70", anim = "FIRE_BLAST", fee = "medium", note = "70% burn" }, -- only Magmar
   FIRE_SPIN = { type = "FIRE", category = "special", power = 40, accuracy = 80, effect = "KM_TRAP", fee = "low", note = "Target can act but not switch; hurts it 4-5 turns" },
   FLAMETHROWER = { type = "FIRE", category = "special", power = 90, accuracy = 90, effect = "BURN_SIDE_EFFECT2", fee = "medium", note = "30% burn" },
   BOILOVER = { name = "BOILOVER", type = "FIRE", category = "special", power = 60, accuracy = 100, pp = 15, effect = "NO_ADDITIONAL_EFFECT", anim = "FIRE_SPIN", fee = "medium", note = "Super effective against Water" },
@@ -80,14 +89,14 @@ return {
   -- ground
   BONEMERANG = { type = "GROUND", category = "physical", fee = "high" },
   BONE_CLUB = { type = "GROUND", category = "physical", accuracy = 100, fee = "medium", note = "10% flinch" },
-  DIG = { type = "GROUND", category = "physical", power = 80, highCrit = true, fee = "medium", note = "Two turns; safe on the first; high critical rate" },
+  DIG = { type = "GROUND", category = "physical", power = 80, fee = "medium", note = "Two turns; safe on the first" },
   EARTHQUAKE = { type = "GROUND", category = "physical", effect = "RECOIL_EFFECT", fee = "high", note = "Recoil: 1/4 of the damage" },
   FISSURE = { type = "GROUND", category = "physical", fee = "high", note = "Knocks out; fails on faster targets; X Accuracy no longer helps" },
   TREMOR = { name = "TREMOR", type = "GROUND", category = "physical", power = 50, accuracy = 100, pp = 20, effect = "KM_SPEED_20", anim = "EARTHQUAKE", fee = "low", note = "20% lower Speed" },
 
   -- bug
   LEECH_LIFE = { type = "BUG", category = "physical", power = 50, fee = "low", note = "Heals half the damage" },
-  PINCER_SNAP = { name = "PINCER SNAP", type = "BUG", category = "physical", power = 50, accuracy = 95, pp = 15, effect = "NO_ADDITIONAL_EFFECT", highCrit = true, anim = "VICEGRIP", fee = "medium", note = "High critical rate" },
+  PINCER_SNAP = { name = "PINCER SNAP", type = "BUG", category = "physical", power = 40, accuracy = 95, pp = 15, effect = "NO_ADDITIONAL_EFFECT", highCrit = true, anim = "VICEGRIP", fee = "medium", note = "High critical rate" },
   PIN_MISSILE = { type = "BUG", category = "physical", power = 20, fee = "low", note = "Hits 2-5 times" },
   SCALE_DUST = { name = "SCALE DUST", type = "BUG", category = "special", power = 60, accuracy = 100, pp = 20, effect = "KM_ACCURACY_30", anim = "STUN_SPORE", fee = "medium", note = "30% lower accuracy" },
   SCYTHE_RUSH = { name = "SCYTHE RUSH", type = "BUG", category = "physical", power = 25, accuracy = 95, pp = 15, effect = "TWO_TO_FIVE_ATTACKS_EFFECT", anim = "FURY_SWIPES", fee = "medium", note = "Hits 2-5 times" },
@@ -107,7 +116,7 @@ return {
   BIDE = { type = "NORMAL", category = "physical", effect = "KM_BIDE", fee = "medium", note = "Take half damage for one turn, then return double" },
   BIND = { type = "NORMAL", category = "physical", power = 30, accuracy = 90, effect = "KM_TRAP", fee = "low", note = "Target can act but not switch; hurts it 4-5 turns" },
   BITE = { type = "NORMAL", category = "physical", fee = "medium" },
-  BODY_SLAM = { type = "NORMAL", category = "physical", power = 80, effect = "KM_PARALYZE_20_RECOIL", fee = "medium", note = "20% paralyze; recoil: 1/4 of the damage" },
+  BODY_SLAM = { type = "NORMAL", category = "physical", power = 75, effect = "KM_PARALYZE_20", fee = "medium", note = "20% paralyze" },
   COMET_PUNCH = { type = "NORMAL", category = "physical", power = 20, fee = "low", note = "Hits 2-5 times" },
   CONSTRICT = { type = "NORMAL", category = "physical", power = 40, effect = "KM_SPEED_100", fee = "low", note = "Always lowers Speed" },
   CONVERSION = { type = "NORMAL", category = "status", fee = "low" },
@@ -118,26 +127,26 @@ return {
   DOUBLESLAP = { type = "NORMAL", category = "physical", power = 20, fee = "low", note = "Hits 2-5 times" },
   DOUBLE_EDGE = { type = "NORMAL", category = "physical", power = 110, effect = "KM_RECOIL_THIRD", fee = "high", note = "Recoil: 1/3 of the damage" },
   DOUBLE_TEAM = { type = "NORMAL", category = "status", fee = "low" },
-  EGG_BOMB = { type = "NORMAL", category = "physical", accuracy = 85, fee = "medium" },
+  EGG_BOMB = { type = "NORMAL", category = "special", accuracy = 85, fee = "medium" },
   EXPLOSION = { type = "NORMAL", category = "physical", fee = "high" },
   FLASH = { type = "NORMAL", category = "status", fee = "low" },
   FOCUS_ENERGY = { type = "NORMAL", category = "status", fee = "low", note = "Raises critical hits" },
   FURY_ATTACK = { type = "NORMAL", category = "physical", power = 20, fee = "low", note = "Hits 2-5 times" },
-  FURY_SWIPES = { type = "NORMAL", category = "physical", power = 20, accuracy = 85, fee = "low", note = "Hits 2-5 times" },
+  FURY_SWIPES = { type = "NORMAL", category = "physical", power = 20, accuracy = 75, highCrit = true, fee = "low", note = "Hits 2-5 times; high critical rate" },
   GLARE = { type = "NORMAL", category = "status", fee = "low" },
   GROWL = { type = "NORMAL", category = "status", fee = "low" },
   GROWTH = { type = "NORMAL", category = "status", fee = "low" },
   GUILLOTINE = { type = "NORMAL", category = "physical", fee = "high", note = "Knocks out; fails on faster targets; X Accuracy no longer helps" },
   HARDEN = { type = "NORMAL", category = "status", fee = "low" },
   HEADBUTT = { type = "NORMAL", category = "physical", fee = "medium" },
-  HORN_ATTACK = { type = "NORMAL", category = "physical", power = 75, fee = "medium" },
+  HORN_ATTACK = { type = "NORMAL", category = "physical", fee = "medium" },
   HORN_DRILL = { type = "NORMAL", category = "physical", fee = "high", note = "Knocks out; fails on faster targets; X Accuracy no longer helps" },
   HYPER_BEAM = { type = "NORMAL", category = "special", effect = "KM_HYPER_BEAM", fee = "medium", note = "Always rests the next turn" },
   HYPER_FANG = { type = "NORMAL", category = "physical", fee = "medium" },
   LEER = { type = "NORMAL", category = "status", fee = "low" },
   LOVELY_KISS = { type = "NORMAL", category = "status", fee = "low" },
   MEGA_KICK = { type = "NORMAL", category = "physical", fee = "high" },
-  MEGA_PUNCH = { type = "NORMAL", category = "physical", power = 90, fee = "medium" },
+  MEGA_PUNCH = { type = "NORMAL", category = "physical", fee = "medium" },
   METRONOME = { type = "NORMAL", category = "status", fee = "low" },
   MIMIC = { type = "NORMAL", category = "status", fee = "low" },
   MINIMIZE = { type = "NORMAL", category = "status", fee = "low" },
@@ -154,7 +163,7 @@ return {
   SHARPEN = { type = "NORMAL", category = "status", fee = "low" },
   SING = { type = "NORMAL", category = "status", fee = "low" },
   SKULL_BASH = { type = "NORMAL", category = "physical", power = 130, effect = "KM_SKULL_BASH", fee = "medium", note = "Two turns; raises Defense on the first" },
-  SLAM = { type = "NORMAL", category = "physical", effect = "KM_DEFENSE_30", fee = "medium", note = "30% lower Defense" },
+  SLAM = { type = "NORMAL", category = "physical", accuracy = 85, effect = "KM_DEFENSE_30", fee = "medium", note = "30% lower Defense" },
   SLASH = { type = "NORMAL", category = "physical", power = 45, highCrit = true, fee = "medium", note = "High critical rate" },
   SMOKESCREEN = { type = "NORMAL", category = "status", fee = "low" },
   SOFTBOILED = { type = "NORMAL", category = "status", fee = "low" },
@@ -162,6 +171,7 @@ return {
   SPIKE_CANNON = { type = "NORMAL", category = "physical", fee = "medium" },
   SPLASH = { type = "NORMAL", category = "status", fee = "low" },
   STOMP = { type = "NORMAL", category = "physical", fee = "medium" },
+  SOOTHING_SONG = { name = "SOOTHING SONG", type = "NORMAL", category = "special", power = 70, accuracy = 100, pp = 15, effect = "KM_HEAL_HALF", anim = "SING", fee = "medium", note = "Heals half the damage" }, -- only Chansey
   STRENGTH = { type = "NORMAL", category = "physical", fee = "medium" },
   STRUGGLE = { type = "NORMAL", category = "physical", fee = "low" },
   SUBSTITUTE = { type = "NORMAL", category = "status", fee = "low" },
@@ -174,6 +184,8 @@ return {
   TAKE_DOWN = { type = "NORMAL", category = "physical", accuracy = 100, fee = "high", note = "Recoil: 1/4 of the damage" },
   THRASH = { type = "NORMAL", category = "physical", fee = "high" },
   TRANSFORM = { type = "NORMAL", category = "status", fee = "low" },
+  TONGUE_LASH = { name = "TONGUE LASH", type = "NORMAL", category = "physical", power = 80, accuracy = 100, pp = 15, effect = "KM_PARALYZE_30", anim = "LICK", fee = "medium", note = "30% paralyze" }, -- only Lickitung
+  DATA_SURGE = { name = "DATA SURGE", type = "NORMAL", category = "special", power = 65, accuracy = 100, pp = 15, effect = "KM_RAISE_OWN_SPECIAL", anim = "TRI_ATTACK", fee = "medium", note = "Raises its own Special" }, -- only Porygon
   TRI_ATTACK = { type = "NORMAL", category = "special", effect = "KM_TRI_ATTACK", fee = "medium", note = "20% burn, freeze or paralyze" },
   VICEGRIP = { type = "NORMAL", category = "physical", fee = "low" },
   WHIRLWIND = { type = "NORMAL", category = "status", fee = "low" },
@@ -185,7 +197,7 @@ return {
   DOUBLE_KICK = { type = "FIGHTING", category = "physical", fee = "medium" },
   HI_JUMP_KICK = { type = "FIGHTING", category = "physical", power = 110, effect = "KM_CRASH_QUARTER", fee = "high", note = "A miss costs you 1/4 of max HP" },
   JUMP_KICK = { type = "FIGHTING", category = "physical", power = 80, effect = "KM_CRASH_EIGHTH", fee = "medium", note = "A miss costs you 1/8 of max HP" },
-  KARATE_CHOP = { type = "FIGHTING", category = "physical", highCrit = true, fee = "high", note = "High critical rate" },
+  KARATE_CHOP = { type = "FIGHTING", category = "physical", power = 40, highCrit = true, fee = "high", note = "High critical rate" },
   LOW_KICK = { type = "FIGHTING", category = "physical", accuracy = 100, fee = "low", note = "30% flinch" },
   ROLLING_KICK = { type = "FIGHTING", category = "physical", power = 65, accuracy = 100, fee = "medium", note = "30% flinch" },
   SEISMIC_TOSS = { type = "FIGHTING", category = "physical", fee = "medium" },
@@ -198,10 +210,10 @@ return {
   JETSTREAM = { name = "JETSTREAM", type = "FLYING", category = "special", power = 50, accuracy = 100, pp = 15, effect = "NO_ADDITIONAL_EFFECT", priority = 1, anim = "GUST", fee = "low", note = "Always moves first" },
   MIRROR_MOVE = { type = "FLYING", category = "status", fee = "low" },
   PECK = { type = "FLYING", category = "physical", power = 40, fee = "low" },
-  RAZOR_WIND = { type = "FLYING", category = "special", power = 50, accuracy = 100, effect = "NO_ADDITIONAL_EFFECT", highCrit = true, fee = "high", note = "One turn; high critical rate" },
-  SKY_ATTACK = { type = "FLYING", category = "physical", fee = "medium" },
+  RAZOR_WIND = { type = "FLYING", category = "special", power = 40, accuracy = 100, effect = "NO_ADDITIONAL_EFFECT", highCrit = true, fee = "high", note = "One turn; high critical rate" },
+  SKY_ATTACK = { type = "FLYING", category = "physical", power = 150, accuracy = 100, fee = "medium", note = "Two turns" },
   WING_ATTACK = { type = "FLYING", category = "physical", power = 60, fee = "medium" },
-  CYCLONE = { name = "CYCLONE", type = "FLYING", category = "special", power = 85, accuracy = 100, pp = 10, effect = "NO_ADDITIONAL_EFFECT", anim = "RAZOR_WIND", fee = "medium" },
+  CYCLONE = { name = "CYCLONE", type = "FLYING", category = "special", power = 80, accuracy = 100, pp = 10, effect = "NO_ADDITIONAL_EFFECT", anim = "RAZOR_WIND", fee = "medium" },
 
   -- ice
   AURORA_BEAM = { type = "ICE", category = "special", fee = "medium" },

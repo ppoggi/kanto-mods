@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.11.0
+
+### Added
+
+- Golem, Machamp, Gengar and Alakazam appear in the wild from level 40, wherever the
+  Pokemon they evolve from lives. They are a quarter of what would have been
+  Graveler, Machoke, Haunter and Kadabra.
+- The Fishing Guru's older brother in Fuchsia trades a Seadra for a Pidgeotto, which
+  takes him to visit his brothers. He no longer gives the Good Rod.
+
+### Changed
+
+- The salesman before Mt. Moon sells the Old Rod for 500 instead of a Magikarp, and
+  the Fishing Guru in Vermilion gives the Good Rod. Neither offers a rod you have.
+- The Old Rod hooks more than Magikarp, always at level 5. In rivers and towns: Poliwag,
+  Goldeen, Psyduck and Slowpoke. At sea, in Pallet Town
+  and on Cinnabar Island: Tentacool, Krabby, Horsea, Shellder and Staryu.
+
+- With Kanto Moves on, wild Weezing, Muk, Gengar, Snorlax, Gyarados and Lapras in Victory
+  Road and Cerulean Cave have moves that follow its new rules.
+
+## 0.10.1
+
+### Changed
+
+- Routes 5, 6, 7 and 8, the four around Saffron City, are Forest. They were Grassland.
+- In the Safari Zone, East is Grassland, West is Savanna and North is Wetland. They
+  were Savanna, Grassland and Forest.
+
 ## 0.10.0
 
 ### Changed

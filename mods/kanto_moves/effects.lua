@@ -72,13 +72,14 @@ return function(mod)
 
   secondary("KM_POISON_50", side.status("PSN", 50))
   secondary("KM_POISON_30", side.status("PSN", 30))
+  secondary("KM_BURN_70", side.status("BRN", 70))
   secondary("KM_PARALYZE_20", side.status("PAR", 20))
+  secondary("KM_PARALYZE_30", side.status("PAR", 30))
   secondary("KM_CONFUSE_20", side.confuse(20))
   secondary("KM_ACCURACY_30", side.lower("accuracy", 30))
   secondary("KM_DEFENSE_30", side.lower("defense", 30))
   secondary("KM_SPEED_20", side.lower("speed", 20))
   secondary("KM_SPEED_100", side.lower("speed", 100))
-  secondary("KM_PARALYZE_20_RECOIL", side.status("PAR", 20), recoil(4))
   secondary("KM_PARALYZE_10_RECOIL", side.status("PAR", 10), recoil(4))
   secondary("KM_SPECIAL_10_RECOIL", side.lower("special", 10), recoil(4))
   full("KM_RECOIL_THIRD", { afterDamage = recoil(3) })
@@ -101,6 +102,44 @@ return function(mod)
     if messages.failed then return end -- already as low as it goes
     for _, message in ipairs(messages) do ctx.say(message) end
   end })
+
+  full("KM_RAISE_OWN_SPECIAL", { afterDamage = function(ctx)
+    local messages = ctx.changeStage(ctx.user, "special", 1, false)
+    if messages.failed then return end -- already as high as it goes
+    for _, message in ipairs(messages) do ctx.say(message) end
+  end })
+
+  full("KM_MIME_WALL", { afterDamage = function(ctx)
+    if ctx.user.reflect then return end
+    ctx.user.reflect = true
+    ctx.say(romText(ctx.data, "_ReflectGainedArmorText", nil, nameOf(ctx.battle, ctx.user)))
+  end })
+
+  -- heals as Mega Drain does, with words that suit a song
+  full("KM_HEAL_HALF", { afterDamage = function(ctx)
+    local mon = ctx.user.mon
+    if ctx.brokeSub or mon.hp <= 0 or mon.hp >= mon.stats.hp then return end
+    mon.hp = math.min(mon.stats.hp, mon.hp + math.max(1, math.floor(ctx.totalDealt / 2)))
+    ctx.battle:drainNext(ctx.user, mon.hp) -- moves the health bar
+    ctx.say(romText(ctx.data, "_RegainedHealthText", nil, nameOf(ctx.battle, ctx.user)))
+  end })
+
+  -- Stone Coil hits with the user's Defense, raised or lowered, in place of its Attack
+  mod.hooks:wrap("battle.damage", function(next, ctx)
+    if ctx.move.id == "STONE_COIL" then
+      local user = ctx.user
+      local function defenseAsAttack(stats)
+        return stats and setmetatable({ attack = stats.defense }, { __index = stats })
+      end
+      ctx.user = setmetatable({
+        curStats = defenseAsAttack(user.curStats),
+        rawStats = defenseAsAttack(user.rawStats),
+        stages = setmetatable({ attack = user.stages and user.stages.defense or 0 },
+          { __index = user.stages }),
+      }, { __index = user })
+    end
+    return next(ctx)
+  end)
 
   -- Boilover hits Water as Fire hits Grass; a second type counts as usual
   mod.hooks:wrap("battle.damage", function(next, ctx)

@@ -13,9 +13,10 @@ and Yellow.
 - **Above the cap** a caught Pokemon can be used, but will not level until the
   cap passes it. The cap counts badges, not which ones.
 - **Experience** is multiplied by 1.25 to 8, depending on your badges.
-- **Trainers** have the same number of Pokemon, evolved to suit their levels. A
-  Pokemon with no move above 40 power gets one TM move it can learn.
-- **Fishing** uses the area's wild levels.
+- **Trainers** have the same number of Pokemon, evolved to suit their levels.
+  Trade evolutions count too: from level 40 for a trainer who had the middle form in
+  the original game, and from 50 for one who had the first. A Pokemon with no move above 40 power gets one TM move it can learn.
+- **Fishing** uses the area's wild levels. With Kanto Biomes on, the Old Rod stays at 5.
 - **Gifts, prizes, Snorlax and the legendaries** have new levels too.
 
 It works alone or with Kanto Biomes. Together, this mod sets the levels and

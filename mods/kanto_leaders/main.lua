@@ -1,5 +1,5 @@
--- Kanto Leaders: gym leaders, the Elite Four and the Champion get better move sets,
--- some new Pokemon and a better way of choosing moves.  Once you are Champion, someone
+-- Kanto Leaders: gym leaders, the rival, the Elite Four and the Champion get better move
+-- sets, some new Pokemon and a better way of choosing moves.  Once you are Champion, someone
 -- at the Indigo Plateau offers them again above level 100.  The teams are in teams.lua.
 return function(mod)
   local function read(name)
@@ -14,12 +14,21 @@ return function(mod)
   local LAST = 100 -- after every other mod's change to a team
   local trainers = mod.content.trainers
   local isRematch = {} -- class -> the party of its Hard Mode fight
+  local isRival = {}
+  for _, class in ipairs(teams.rival.classes) do isRival[class] = true end
+
+  -- the first rival battle, with one Pokemon each, is left to Kanto Moves
+  local function isFirstBattle(class, index)
+    local trainer = trainers:get(class)
+    return #(trainer and trainer.parties[index] or {}) <= 1
+  end
 
   -- Brock keeps the original choices, except in Hard Mode.
   local layer = ai(mod, function(battle)
     local class = battle.oppClass
     return teams.gyms[class] or teams.elite[class] or class == teams.champion.class
       or isRematch[class] and isRematch[class] == battle.partyIndex
+      or isRival[class] and not isFirstBattle(class, battle.partyIndex)
   end)
 
   local function copy(list)
@@ -50,6 +59,25 @@ return function(mod)
       grownMoves[class] = { [rows.party] = grown }
       trainers:patch(class, { parties = parties, aiMods = { layer } })
     end
+  end
+
+  -- ------- the rival: the original team, with moves that suit its levels
+
+  for class in pairs(isRival) do
+    local trainer = trainers:get(class)
+    if trainer then
+      local mods = copy(trainer.aiMods or {})
+      mods[#mods + 1] = layer
+      trainers:patch(class, { aiMods = mods })
+    end
+  end
+
+  local function rivalMoves(species, level)
+    local moves
+    for _, row in ipairs(teams.rival.moves[species] or {}) do
+      if level >= row[1] then moves = row[2] end
+    end
+    return moves
   end
 
   -- ------- the Elite Four and the Champion
@@ -120,12 +148,14 @@ return function(mod)
     if harder then return harder end
     local team = next(class, index, original)
     local grown = grownMoves[class] and grownMoves[class][index]
-    if not grown then return team end
+    local rivals = isRival[class] and not isFirstBattle(class, index)
+    if not (grown or rivals) then return team end
     local out = {}
     for i, slot in ipairs(team) do
       out[i] = {}
       for key, value in pairs(slot) do out[i][key] = value end
-      out[i].moves = grown[i] and grown[i][slot.species] or slot.moves
+      out[i].moves = rivals and rivalMoves(slot.species, slot.level)
+        or grown and grown[i] and grown[i][slot.species] or slot.moves
     end
     return out
   end, LAST)

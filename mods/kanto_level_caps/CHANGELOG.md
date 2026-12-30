@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+### Added
+
+- Trainers have Golem, Machamp, Gengar and Alakazam: from level 40 if they had a
+  Graveler, Machoke, Haunter or Kadabra in the original game, and from level 50 if
+  they had its first form.
+
 ## 0.1.2
 
 ### Changed

@@ -9,7 +9,7 @@
       "folder": "kanto_biomes",
       "title": "Kanto Biomes",
       "author": "ppoggi",
-      "version": "0.10.0",
+      "version": "0.11.0",
       "summary": "Groups Kanto's wild areas into biomes. Every area in a biome shares one pool of wild Pokemon.",
       "categories": [
         "GAMEPLAY"
@@ -35,8 +35,8 @@
       "folder": "kanto_leaders",
       "title": "Kanto Leaders",
       "author": "ppoggi",
-      "version": "0.2.0",
-      "summary": "Gym leaders, the Elite Four and the Champion with better teams, moves and choices, and a Hard Mode above level 100.",
+      "version": "0.3.0",
+      "summary": "Gym leaders, your rival, the Elite Four and the Champion with better teams, moves and choices, and a Hard Mode above level 100.",
       "categories": [
         "GAMEPLAY"
       ],
@@ -63,7 +63,7 @@
       "folder": "kanto_level_caps",
       "title": "Kanto Level Caps",
       "author": "ppoggi",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "summary": "A level cap that rises with each badge, with every wild area and trainer moved to match.",
       "categories": [
         "GAMEPLAY"
@@ -89,8 +89,8 @@
       "folder": "kanto_moves",
       "title": "Kanto Moves",
       "author": "ppoggi",
-      "version": "0.3.0",
-      "summary": "Rebalanced moves, 19 new ones, new learnsets, TMs in every town and a move tutor for each type.",
+      "version": "0.4.0",
+      "summary": "Rebalanced moves, 30 new ones, new learnsets, TMs in every town and a move tutor for each type.",
       "categories": [
         "GAMEPLAY"
       ],

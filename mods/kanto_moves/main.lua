@@ -147,7 +147,8 @@ return function(mod)
     local found = mod.save:get("found", {})
     local extra = {}
     for id in pairs(found) do
-      if shopPrice[id] and not listed[id] and game.data.items[id] then extra[#extra + 1] = id end
+      -- a TM that another town sells is only sold there
+      if shopPrice[id] and not listed[id] and not onSale[id] and game.data.items[id] then extra[#extra + 1] = id end
     end
     table.sort(extra, function(a, b)
       return game.data.items[a].machine.number < game.data.items[b].machine.number
@@ -236,7 +237,7 @@ return function(mod)
 
   -- ------- tutors
 
-  files.teach(mod, { moves = moves, tutors = files.tutors, onSale = onSale, machineFor = machineFor })
+  files.teach(mod, { moves = moves, learnsets = learnsets, tutors = files.tutors, onSale = onSale, machineFor = machineFor })
 
   files.show()
 

@@ -69,6 +69,10 @@ for id in pairs(teams.champion.moves) do
   champions[#champions + 1] = { species = id, level = 60 }
 end
 trainer("OPP_RIVAL3", { { unpack(champions, 1, 6) }, { unpack(champions, 4, 9) } })
+for id in pairs(teams.rival.moves) do species(id) end
+local rivalTeam = { { species = "PIDGEOTTO", level = 25 }, { species = "WARTORTLE", level = 25 } }
+trainer("OPP_RIVAL1", { { { species = "SQUIRTLE", level = 5 } }, rivalTeam })
+trainer("OPP_RIVAL2", { rivalTeam })
 trainer("OPP_BROCK", { { { species = "PIDGEY", level = 12 } } })
 data.maps.INDIGO_PLATEAU_LOBBY = {}
 for key, value in pairs(data.maps.FIX_TOWN) do data.maps.INDIGO_PLATEAU_LOBBY[key] = value end
@@ -140,6 +144,50 @@ for _, rows in ipairs(teams.rematches) do
   end
 end
 
+-- ------- the rival
+
+local learnsets = dofile("mods/kanto_moves/learnsets.lua")
+local extra = dofile("mods/kanto_moves/tutors.lua").extra
+local BEFORE = { PIDGEOTTO = "PIDGEY", PIDGEOT = "PIDGEOTTO", RATICATE = "RATTATA",
+  KADABRA = "ABRA", ALAKAZAM = "KADABRA", GYARADOS = "MAGIKARP", RHYDON = "RHYHORN",
+  IVYSAUR = "BULBASAUR", VENUSAUR = "IVYSAUR", CHARMELEON = "CHARMANDER",
+  CHARIZARD = "CHARMELEON", WARTORTLE = "SQUIRTLE", BLASTOISE = "WARTORTLE" }
+-- the level a Pokemon could know a move from, or nil if it never could
+local function knownFrom(id, move)
+  local lowest, machine
+  while id do
+    local set = learnsets[id]
+    for _, known in ipairs(set.start) do if known == move then return 1 end end
+    for _, list in ipairs({ set.learn, set.tutors or {} }) do
+      for _, row in ipairs(list) do
+        if row[2] == move then lowest = math.min(lowest or 100, row[1]) end
+      end
+    end
+    for _, other in ipairs(extra[move] or {}) do
+      if other == id then lowest = math.min(lowest or 100, extra[move].level) end
+    end
+    for _, known in ipairs(set.machines or {}) do machine = machine or known == move end
+    id = BEFORE[id]
+  end
+  return lowest or machine and 1
+end
+for id, rows in pairs(teams.rival.moves) do
+  local last = 0
+  for _, row in ipairs(rows) do
+    T.check(row[1] > last, "the rival's " .. id .. " rows go up")
+    last = row[1]
+    local seen = {}
+    T.check(#row[2] == 4 or #row[2] == 3 and row[1] < 15, id .. " has enough moves at " .. row[1])
+    for _, move in ipairs(row[2]) do
+      -- his Charmander has had Ember since the first battle
+      local from = id == "CHARMANDER" and move == "EMBER" and 5 or knownFrom(id, move)
+      T.check(moves[move] and not seen[move] and from and from <= row[1],
+        id .. " can know " .. move .. " at " .. row[1] .. ", from " .. tostring(from))
+      seen[move] = true
+    end
+  end
+end
+
 -- ------- levels
 
 local function party(class, index, slots)
@@ -150,6 +198,15 @@ T.eq(party("OPP_LANCE", 1)[5].level, 62, "usual levels at first")
 local koga = party("OPP_KOGA", 1, { { species = "WEEZING", level = 50, moves = { "TACKLE" } } })
 T.eq(table.concat(koga[1].moves, " "), table.concat(teams.gyms.OPP_KOGA[1].as.WEEZING, " "),
   "an evolved Koffing gets Weezing's moves")
+local function rivalKnows(class, index, species, level)
+  local slots = { { species = species, level = level, moves = { "SPLASH" } }, { species = "PIDGEY", level = 9 } }
+  if level == 5 then slots[2] = nil end
+  return table.concat(party(class, index, slots)[1].moves, " ")
+end
+T.eq(rivalKnows("OPP_RIVAL2", 1, "BLASTOISE", 40), "SURF ICE_BEAM BODY_SLAM WITHDRAW", "the rival's moves suit his level")
+T.eq(rivalKnows("OPP_RIVAL2", 1, "BLASTOISE", 62), "SURF ICE_BEAM EARTHQUAKE BODY_SLAM", "and improve with it")
+T.eq(rivalKnows("OPP_RIVAL1", 2, "SQUIRTLE", 8), "BUBBLE TACKLE TAIL_WHIP", "from the second battle on")
+T.eq(rivalKnows("OPP_RIVAL1", 1, "SQUIRTLE", 5), "SPLASH", "but not in the first")
 run.loader.modSave.kanto_leaders = { hard = true }
 T.eq(party("OPP_LANCE", 1)[5].level, 110, "higher in Hard Mode")
 T.eq(party("OPP_LORELEI", 1)[5].species, "ARTICUNO", "Lorelei brings Articuno")
@@ -195,8 +252,8 @@ T.eq(picks({ "EXPLOSION" }), "EXPLOSION", "with nothing better, it uses what it 
 
 -- ------- Brock
 
-local function usesLayer(index)
-  local fight = BattleState.newTrainer(game, "OPP_BROCK", index)
+local function usesLayer(index, class)
+  local fight = BattleState.newTrainer(game, class or "OPP_BROCK", index)
   fight.enemy.curMoves = { { id = "TREMOR", pp = 10 }, { id = "TIDEBREAKER", pp = 10 } }
   local seen = {}
   for i = 1, 2 do
@@ -207,6 +264,9 @@ local function usesLayer(index)
 end
 T.check(not usesLayer(1), "Brock chooses as he always did")
 T.check(usesLayer(2), "but not in Hard Mode")
+T.check(not usesLayer(1, "OPP_RIVAL1"), "the first rival battle is left alone")
+T.check(usesLayer(2, "OPP_RIVAL1"), "the rival chooses well after that")
+T.check(usesLayer(1, "OPP_RIVAL2"), "and in his later battles")
 
 -- ------- Hard Mode lasts one challenge
 

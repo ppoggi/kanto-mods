@@ -31,7 +31,8 @@ return {
     },
   },
 
-  -- Celadon also sells any TM you have already found, at these prices.
+  -- Celadon also sells any TM you have already found, at these prices, unless another
+  -- town sells it.
   restock = {
     SWORDS_DANCE = 5000,
     WHIRLWIND = 5000,

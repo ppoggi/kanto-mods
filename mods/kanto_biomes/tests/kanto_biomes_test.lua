@@ -33,7 +33,7 @@ local function flat(level, species)
   return { rate = 256, slots = { { level = level, species = species } }, buckets = { 256 } }
 end
 data.encounters.ROUTE_1 = { grass = flat(3, "FIXMON_A") }
-data.encounters.ROUTE_7 = { grass = flat(20, "FIXMON_B") }
+data.encounters.ROUTE_16 = { grass = flat(20, "FIXMON_B") }
 data.encounters.ROUTE_20 = { water = flat(35, "FIXMON_B") }
 data.encounters.PALLET_TOWN = { grass = flat(3, "FIXMON_A") }
 data.encounters.VICTORY_ROAD_1F = { grass = { rate = 256, buckets = { 128, 256 },
@@ -72,8 +72,8 @@ town("VIRIDIAN_CITY", true)
 town("PEWTER_CITY", false)
 
 -- a map raised far past what lives there, for the evolving rule
-data.encounters.ROUTE_5 = { grass = flat(40, "FIXMON_A") }
-data.encounters.SAFARI_ZONE_NORTH = { grass = flat(50, "FIXMON_A") }
+data.encounters.ROUTE_15 = { grass = flat(40, "FIXMON_A") }
+data.encounters.ROUTE_8 = { grass = flat(50, "FIXMON_A") }
 data.encounters.POKEMON_TOWER_3F = { grass = flat(40, "FIXMON_A") }
 local function evolves(from, to, level)
   data.pokemon[from].evolutions = { { method = "LEVEL", level = level, species = to } }
@@ -82,6 +82,10 @@ evolves("PIDGEY", "PIDGEOTTO", 18)
 evolves("PIDGEOTTO", "PIDGEOT", 36)
 evolves("IVYSAUR", "VENUSAUR", 32)
 evolves("GASTLY", "HAUNTER", 25)
+data.pokemon.HAUNTER.evolutions = { { method = "TRADE", species = "GENGAR" } }
+data.encounters.POKEMON_TOWER_7F = { grass = { rate = 256, buckets = { 128, 256 },
+  slots = { { level = 38, species = "FIXMON_A" }, { level = 42, species = "FIXMON_A" } } } }
+data.encounters.POKEMON_TOWER_4F = { grass = flat(39, "FIXMON_A") }
 
 local run = T.sdk.loadMod("mods/kanto_biomes", { data = data })
 T.eq(#run.errors, 0, "loads clean (" .. tostring(run.errors[1]) .. ")")
@@ -160,6 +164,12 @@ end
 for i = 1, 25 do
   T.check(owner["ROUTE_" .. i], "ROUTE_" .. i .. " has a biome")
 end
+for i = 5, 8 do
+  T.eq(owner["ROUTE_" .. i], "FOREST", "ROUTE_" .. i .. ", next to Saffron, is forest")
+end
+for area, id in pairs({ CENTER = "WETLAND", NORTH = "WETLAND", EAST = "GRASSLAND", WEST = "SAVANNA" }) do
+  T.eq(owner["SAFARI_ZONE_" .. area], id, "Safari Zone " .. area .. " is " .. id)
+end
 
 -- everything lives in a biome except the starters' first forms and the legendaries
 local absent = set({ "BULBASAUR", "CHARMANDER", "SQUIRTLE",
@@ -187,12 +197,12 @@ end
 math.randomseed(1)
 local N = 20000
 local r1, l1 = roll("ROUTE_1", "grass", N)
-local r7, l7 = roll("ROUTE_7", "grass", N)
-T.check(r1.PIDGEY and r7.PIDGEY and r1.NIDORAN_M and r7.NIDORAN_M,
+local r16, l16 = roll("ROUTE_16", "grass", N)
+T.check(r1.PIDGEY and r16.PIDGEY and r1.NIDORAN_M and r16.NIDORAN_M,
   "two routes in one biome share a pool")
-T.check(not r1.FIXMON_A and not r7.FIXMON_B, "the maps' own species are replaced")
-T.check(l1[3] and not l1[20] and l7[20] and not l7[3], "each map keeps its own levels")
-T.check(not r1.PIDGEOTTO and r7.PIDGEOTTO, "evolved forms wait for higher levels")
+T.check(not r1.FIXMON_A and not r16.FIXMON_B, "the maps' own species are replaced")
+T.check(l1[3] and not l1[20] and l16[20] and not l16[3], "each map keeps its own levels")
+T.check(not r1.PIDGEOTTO and r16.PIDGEOTTO, "evolved forms wait for higher levels")
 T.check(roll("ROUTE_20", "water", 500).TENTACOOL, "surfing uses the water pool")
 T.eq(roll("PALLET_TOWN", "grass", 100).FIXMON_A, 100, "a map with no biome is untouched")
 
@@ -230,21 +240,30 @@ local function near(mapId, terrain, counts, label)
 end
 
 do
-  local r5 = roll("ROUTE_5", "grass", N)
-  T.check(r5.PIDGEY and r5.PIDGEOTTO and not r5.PIDGEOT, "an outgrown Pokemon appears in both forms")
+  local r15 = roll("ROUTE_15", "grass", N)
+  T.check(r15.PIDGEY and r15.PIDGEOTTO and not r15.PIDGEOT, "an outgrown Pokemon appears in both forms")
   local before = api.biomes.GRASSLAND.land[1][2]
   local own = api.biomes.GRASSLAND.land[2][2]
-  T.check(math.abs(r5.PIDGEY / r5.PIDGEOTTO - (before / 2) / (own + before / 2)) < 0.12,
-    "half of them evolved: " .. r5.PIDGEY .. " to " .. r5.PIDGEOTTO)
-  near("ROUTE_5", "grass", r5, "ROUTE_5")
-  local north = roll("SAFARI_ZONE_NORTH", "grass", N)
-  T.check(north.PIDGEY and north.PIDGEOTTO and north.PIDGEOT, "all three if two are outgrown")
-  T.check(not north.CATERPIE and not north.METAPOD, "early bugs stay in the early game")
-  T.check(north.IVYSAUR and math.abs(north.VENUSAUR / N - 0.01) < 0.004,
+  T.check(math.abs(r15.PIDGEY / r15.PIDGEOTTO - (before / 2) / (own + before / 2)) < 0.12,
+    "half of them evolved: " .. r15.PIDGEY .. " to " .. r15.PIDGEOTTO)
+  near("ROUTE_15", "grass", r15, "ROUTE_15")
+  local r8 = roll("ROUTE_8", "grass", N)
+  T.check(r8.PIDGEY and r8.PIDGEOTTO and r8.PIDGEOT, "all three if two are outgrown")
+  T.check(not r8.CATERPIE and not r8.METAPOD, "early bugs stay in the early game")
+  T.check(r8.IVYSAUR and math.abs(r8.VENUSAUR / N - 0.01) < 0.004,
     "but a 1% Pokemon stays at 1%")
   local tower = roll("POKEMON_TOWER_3F", "grass", N)
   T.check(tower.GASTLY and tower.HAUNTER and not tower.KOFFING and not tower.MAGMAR,
     "the Tower keeps Gastly and leaves poison and fire to the Mansion")
+  T.check(tower.GENGAR and math.abs(tower.GENGAR / (tower.HAUNTER + tower.GENGAR) - 0.25) < 0.05,
+    "a quarter of the Haunter are Gengar at level 40")
+  T.check(not roll("POKEMON_TOWER_4F", "grass", N).GENGAR, "and none below it")
+  near("POKEMON_TOWER_3F", "grass", tower, "POKEMON_TOWER_3F")
+  for _ = 1, 3000 do
+    local enc = Runtime.call("encounter.species", function(e) return e end,
+      { species = "FIXMON_A", level = 38 }, { mapId = "POKEMON_TOWER_7F", terrain = "grass", rng = math.random })
+    T.check(enc.species ~= "GENGAR" or enc.level == 40, "Gengar is never below level 40")
+  end
 end
 
 -- ------- elite cave
@@ -300,20 +319,156 @@ for _ = 1, 2000 do
   if enc.level ~= 15 then T.check(false, "fishing must keep the level") end
 end
 T.check(caught.DRATINI and caught.GOLDEEN and not caught.FIXMON_A, "rods use the biome's water pool")
-T.eq(fish("OLD_ROD", "ROUTE_24", { species = "MAGIKARP", level = 5 }).species, "MAGIKARP",
-  "the Old Rod is unchanged")
+-- a higher level coming in is what Kanto Level Caps does
+local function oldRodCatches(mapId, level)
+  local seen = {}
+  for _ = 1, 4000 do
+    local enc = fish("OLD_ROD", mapId, { species = "MAGIKARP", level = level })
+    seen[enc.species] = (seen[enc.species] or 0) + 1
+    if enc.level ~= 5 then T.check(false, "the Old Rod stops at level 5") end
+  end
+  return seen
+end
+local river, coast = oldRodCatches("ROUTE_24", 5), oldRodCatches("ROUTE_19", 60)
+T.check(math.abs(river.MAGIKARP / 4000 - 0.4) < 0.04, "Magikarp is the most common")
+T.check(river.POLIWAG and river.GOLDEEN and river.PSYDUCK and river.SLOWPOKE and not river.KRABBY, "Old Rod in rivers")
+T.check(coast.TENTACOOL and coast.KRABBY and coast.HORSEA and coast.SHELLDER and coast.STARYU
+  and not coast.POLIWAG, "Old Rod at sea")
+for _, id in ipairs({ "VIRIDIAN_CITY", "VERMILION_CITY" }) do
+  local seen = oldRodCatches(id, 5)
+  T.check(seen.POLIWAG and seen.SLOWPOKE and not seen.TENTACOOL, id .. " is like a river")
+end
+for _, id in ipairs({ "PALLET_TOWN", "CINNABAR_ISLAND" }) do
+  local seen = oldRodCatches(id, 5)
+  T.check(seen.TENTACOOL and seen.STARYU and not seen.POLIWAG, id .. " is by the sea")
+end
+for _, rows in pairs(dofile("mods/kanto_biomes/fishing.lua").oldRod) do
+  local total = 0
+  for _, row in ipairs(rows) do
+    total = total + row[2]
+    T.check(species[row[1]] and not EVOLVED[row[1]], row[1] .. " is a first form")
+  end
+  T.eq(total, 100, "Old Rod odds add up")
+end
+T.eq(fish("OLD_ROD", "ROUTE_24", nil), nil, "no bite with the Old Rod is no bite")
 T.eq(fish("SUPER_ROD", "ROUTE_24", nil), nil, "no bite is still no bite")
 T.eq(fish("GOOD_ROD", "PALLET_TOWN", { species = "FIXMON_A", level = 10 }).species, "FIXMON_A",
   "no biome, no change")
 
+-- ------- the people who deal in fishing, played through the engine's own commands
+
+local Commands = require("src.script.Commands")
+local ScriptRunner = require("src.script.ScriptRunner")
+local Screens = require("src.ui.Screens")
+local Pokemon = require("src.pokemon.Pokemon")
+for _, id in ipairs({ "OLD_ROD", "GOOD_ROD" }) do
+  data.items[id] = data.items[id] or { id = id, name = id:gsub("_", " "), price = 0, keyItem = true }
+end
+local save = { flags = {}, inventory = {}, money = 600, party = {}, player = { name = "RED", id = 1 },
+  pokedex = { seen = {}, owned = {} } }
+local game = { data = data, save = save }
+local realShow, realAsk, realSound, realPush = Commands.show_text, Commands.ask, Commands.text_sound, Screens.push
+local answer, chosen, said = true, nil, {}
+Commands.show_text = function(_, text) said[#said + 1] = text end
+Commands.ask = function(ctx, text) said[#said + 1] = text; ctx.lastCheck = answer end
+Commands.text_sound = function() end
+Screens.push = function(_, id, opts)
+  -- the runner waits for these, so answer on its next update
+  game.reply = function()
+    if id == "PartyMenu" then
+      if chosen then opts.onSwitch(chosen) else opts.onCancel() end
+    else
+      opts.onDone()
+    end
+  end
+end
+local function talk(mapId, person)
+  said = {}
+  local chain = data.map_scripts[mapId]
+  local rows = chain[#chain].talk[person]
+  T.eq(#ScriptRunner.validate(rows), 0, person .. " has a valid script")
+  local overworld = { map = { id = mapId, def = { label = mapId } }, npcs = {}, entities = {}, player = {} }
+  local runner = ScriptRunner.new(game, overworld)
+  runner:run(rows, { npc = { def = {}, facePlayer = function() end }, overworld = overworld })
+  for _ = 1, 20 do
+    local reply = game.reply
+    game.reply = nil
+    if reply then reply() end
+    runner:update()
+  end
+  T.check(not runner:isRunning(), person .. " finishes talking")
+  return table.concat(said, " ")
+end
+
+local function salesman() return talk("MT_MOON_POKECENTER", "TEXT_MTMOONPOKECENTER_MAGIKARP_SALESMAN") end
+save.money = 499
+salesman()
+T.check(not save.inventory.OLD_ROD and save.money == 499, "no Old Rod without the money")
+save.money, answer = 600, false
+salesman()
+T.check(not save.inventory.OLD_ROD and save.money == 600, "or after a no")
+answer = true
+salesman()
+T.eq(save.inventory.OLD_ROD, 1, "the salesman sells the Old Rod")
+T.eq(save.money, 100, "for 500")
+T.eq(#save.party, 0, "and no Magikarp")
+save.money = 600
+T.check(salesman():find("refunds"), "he only sells one")
+T.check(save.inventory.OLD_ROD == 1 and save.money == 600, "and charges once")
+
+local function guru() return talk("VERMILION_OLD_ROD_HOUSE", "TEXT_VERMILIONOLDRODHOUSE_FISHING_GURU") end
+guru()
+T.eq(save.inventory.GOOD_ROD, 1, "the Guru in Vermilion gives the Good Rod, Old Rod or not")
+guru()
+T.eq(save.inventory.GOOD_ROD, 1, "once")
+
+local function brother() return talk("FUCHSIA_GOOD_ROD_HOUSE", "TEXT_FUCHSIAGOODRODHOUSE_FISHING_GURU") end
+local rattata, bird = Pokemon.new(data, "RATTATA", 30), Pokemon.new(data, "PIDGEOTTO", 33)
+save.party = { rattata, bird }
+answer = false
+brother()
+answer, chosen = true, nil
+brother()
+chosen = rattata
+T.check(brother():find("no\nPIDGEOTTO"), "he only wants a Pidgeotto")
+T.check(#save.party == 2 and save.party[1] == rattata and save.party[2] == bird, "and takes nothing else")
+chosen = bird
+brother()
+T.eq(#save.party, 2, "one for one")
+T.eq(save.party[2].species, "SEADRA", "Pidgeotto for Seadra")
+T.eq(save.party[2].level, 33, "at the same level")
+T.eq(save.inventory.GOOD_ROD, 1, "and he gives no rod")
+save.party[1] = Pokemon.new(data, "PIDGEOTTO", 20)
+chosen = save.party[1]
+T.check(brother():find("lunch"), "he visits his brothers")
+T.eq(save.party[1].species, "PIDGEOTTO", "and trades once")
+Commands.show_text, Commands.ask, Commands.text_sound, Screens.push = realShow, realAsk, realSound, realPush
+
+-- every line fits the text box
+do
+  local rows = {}
+  local function collect(value)
+    if type(value) == "string" and value:find("\n") then rows[#rows + 1] = value end
+    if type(value) == "table" then for _, inner in pairs(value) do collect(inner) end end
+  end
+  for _, id in ipairs({ "MT_MOON_POKECENTER", "FUCHSIA_GOOD_ROD_HOUSE" }) do collect(data.map_scripts[id]) end
+  collect(data.field.trades.KANTO_BIOMES_SEADRA)
+  T.check(#rows >= 7, "found the new lines")
+  for _, text in ipairs(rows) do
+    for line in (text:gsub("¥", "Y"):gsub("{PLAYER}", "ABCDEFG")):gmatch("[^\n\v\f]+") do
+      T.check(#line <= 18, "fits the box: " .. line)
+    end
+  end
+end
+
 -- ------- the preview agrees with the rolls
 
 near("ROUTE_1", "grass", r1, "ROUTE_1")
-near("ROUTE_7", "grass", r7, "ROUTE_7")
+near("ROUTE_16", "grass", r16, "ROUTE_16")
 options.share = 50
-local half = roll("ROUTE_7", "grass", N)
+local half = roll("ROUTE_16", "grass", N)
 T.check(math.abs(half.FIXMON_B / N - 0.5) < 0.02, "HALF keeps half the map's own species")
-near("ROUTE_7", "grass", half, "ROUTE_7 at HALF")
+near("ROUTE_16", "grass", half, "ROUTE_16 at HALF")
 options.share = 100
 
 -- ------- colors

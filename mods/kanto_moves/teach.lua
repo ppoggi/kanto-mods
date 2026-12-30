@@ -1,6 +1,6 @@
 -- Move tutors: one person per type teaches a Pokemon moves of that type, for a fee.
 return function(mod, given)
-  local moves, tutors = given.moves, given.tutors
+  local moves, tutors, learnsets = given.moves, given.tutors, given.learnsets
   local ListMenu = require("src.ui.ListMenu")
   local Screens = require("src.ui.Screens")
   local TextBox = require("src.render.TextBox")
@@ -56,6 +56,8 @@ return function(mod, given)
       local def = data.pokemon[species]
       for _, id in ipairs(def and def.level1Moves or {}) do offer(id, 1) end
       for _, row in ipairs(def and def.learnset or {}) do offer(row.move, row.level) end
+      local set = learnsets[species]
+      for _, row in ipairs(set and set.tutors or {}) do offer(row[2], row[1]) end
       species = before[species]
     end
     for id, species_ in pairs(suits) do
